@@ -1,0 +1,11 @@
+/* Scoped plugin palette, shared with the Color System. */
+body.theme-dark:not(.cn-plugins-classic) {
+  --cn-pl-primary: var(--cybr-p0, #F24848);
+  --cn-pl-accent: var(--cybr-s0, #29BECC);
+  --cn-pl-text: var(--cn-ui-text, #d5d9e2);
+  --cn-pl-muted: var(--cn-ui-muted, #9aa8b6);
+  --cn-pl-surface: var(--cn-color-ui-surface, #0b1118);
+  --cn-pl-raised: var(--cn-color-ui-raised, #101b24);
+  --cn-pl-field: var(--cn-color-ui-field, #10252d);
+  --cn-pl-border: color-mix(in srgb,var(--cn-pl-accent) 30%,var(--cn-pl-surface));
+}

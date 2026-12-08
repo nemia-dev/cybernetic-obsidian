@@ -1,0 +1,30 @@
+/* 0.10.8 — semantic validation feedback; independent of decorative accents. */
+body.theme-dark {
+  --cn-error-feedback-bg: #451B25;
+  --cn-error-feedback-fg: #FFF0EF;
+  --cn-error-feedback-edge: #F66B70;
+}
+body.theme-light {
+  --cn-error-feedback-bg: #F3D9DB;
+  --cn-error-feedback-fg: #781E2B;
+  --cn-error-feedback-edge: #9F3040;
+}
+/* Native filename validation uses .tooltip.mod-error. Scope the error token
+   to the feedback itself so unrelated buttons, callouts and inputs stay intact. */
+body:is(.theme-dark,.theme-light) :is(.tooltip,.notice,.message):is(.mod-error,.mod-warning,.mod-destructive,.is-warning) {
+  --background-modifier-error: var(--cn-error-feedback-bg);
+  --text-on-accent: var(--cn-error-feedback-fg);
+  color: var(--cn-error-feedback-fg) !important;
+  background-color: var(--cn-error-feedback-bg) !important;
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px var(--cn-error-feedback-edge);
+  font-weight: 600;
+  backdrop-filter: none;
+}
+body:is(.theme-dark,.theme-light) .tooltip:is(.mod-error,.mod-warning) {
+  font-size: max(13px, var(--font-ui-small, 13px));
+  line-height: 1.4;
+}
+body:is(.theme-dark,.theme-light) :is(.tooltip,.notice,.message):is(.mod-error,.mod-warning,.mod-destructive,.is-warning) :is(a,.svg-icon) {
+  color: var(--cn-error-feedback-fg) !important;
+}

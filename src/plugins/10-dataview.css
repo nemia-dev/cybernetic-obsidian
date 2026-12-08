@@ -1,0 +1,37 @@
+/* Cybernetic plugin integration: Dataview — 0.9.7 quiet data tables. */
+body.theme-dark:not(.cn-plugins-classic) :is(.table-view-table,.markdown-preview-view .table-view-table,.markdown-source-view .table-view-table) {
+  --cn-dv-surface: color-mix(in srgb, var(--cn-pl-accent) 3%, var(--cybr-no0));
+  --cn-dv-grid: color-mix(in srgb, var(--cn-pl-accent) 13%, var(--cn-dv-surface));
+  --cn-dv-stripe: color-mix(in srgb, var(--cn-pl-accent) 4%, var(--cn-dv-surface));
+  --cn-dv-hover: color-mix(in srgb, var(--cn-pl-accent) 10%, var(--cn-dv-surface));
+  --table-header-background: color-mix(in srgb, var(--cn-pl-accent) 12%, var(--cn-dv-surface));
+  --table-header-background-hover: var(--cn-dv-hover);
+  --table-header-color: var(--cn-pl-accent);
+  --table-header-border-color: var(--cn-dv-grid);
+  --table-border-color: var(--cn-dv-grid);
+  --table-row-alt-background: var(--cn-dv-stripe);
+  --table-row-background-hover: var(--cn-dv-hover);
+  background-color: var(--cn-dv-surface);
+}
+body.theme-dark:not(.cn-plugins-classic) :is(.table-view-table,.markdown-preview-view .table-view-table,.markdown-source-view .table-view-table) > thead > tr > th {
+  color: var(--cn-pl-accent);
+  background-color: var(--table-header-background);
+  border-color: var(--cn-dv-grid);
+  border-bottom: 1px solid color-mix(in srgb, var(--cn-pl-accent) 55%, var(--cn-dv-surface));
+}
+body.theme-dark:not(.cn-plugins-classic) :is(.table-view-table,.markdown-preview-view .table-view-table,.markdown-source-view .table-view-table) > tbody > tr > td {
+  border-color: var(--cn-dv-grid);
+  background-color: var(--cn-dv-surface);
+}
+body.theme-dark:not(.cn-plugins-classic) :is(.table-view-table,.markdown-preview-view .table-view-table,.markdown-source-view .table-view-table) > tbody > tr:nth-child(even) > td {
+  background-color: var(--cn-dv-stripe);
+}
+body.theme-dark:not(.cn-plugins-classic) :is(.table-view-table,.markdown-preview-view .table-view-table,.markdown-source-view .table-view-table) > tbody > tr:hover > td {
+  background-color: var(--cn-dv-hover);
+}
+body.theme-dark:not(.cn-plugins-classic) .dataview.inline-field-key { color: var(--cn-pl-accent); background-color: var(--cn-pl-field); box-shadow: inset 0 -1px var(--cn-pl-accent); }
+body.theme-dark:not(.cn-plugins-classic) :is(.dataview.inline-field-value,.dataview.inline-field-standalone-value) { color: var(--cn-pl-text); background-color: var(--cn-pl-raised); }
+body.theme-dark:not(.cn-plugins-classic) .dataview-error-box { background-color: var(--cn-pl-surface); border: 1px solid var(--cybr-re0); }
+body.theme-dark:not(.cn-plugins-classic) .dataview-error-message { color: var(--cybr-re0); }
+body.theme-dark:not(.cn-plugins-classic) .dataview.small-text { color: var(--cn-pl-muted); }
+body.theme-dark:not(.cn-plugins-classic) :is(.dataview.task-list-item,.dataview.task-list-basic-item):hover { background-color: var(--cn-pl-raised); box-shadow: none; }

@@ -1,0 +1,4 @@
+/* Optional compositor-friendly mode. Off by default; no geometry changes. */
+body.theme-dark.cn-reduced-effects :is(.modal-bg, .modal, .tooltip, .popover) {
+  backdrop-filter: none !important;
+}

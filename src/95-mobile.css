@@ -1,0 +1,647 @@
+
+
+/* #region CYBERNETIC MOBILE INTERFACE — 0.8.0 */
+/* Mobile-only. Keep native positions, scrolling, keyboard handling and gestures.
+   Tokens also feed Obsidian's native interface where supported. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic) {
+  --cn-mobile-surface: var(--cn-ui-surface, #0b1118);
+  --cn-mobile-raised: var(--cn-ui-raised, #101820);
+  --cn-mobile-field: var(--cn-ui-field, #10252d);
+  --cn-mobile-border: var(--cn-ui-border, #26434d);
+  --cn-mobile-accent: var(--cybr-s0);
+  --cn-mobile-touch: 44px;
+  --cn-mobile-gutter: clamp(12px, 4vw, 22px);
+  --background-secondary: var(--cn-mobile-surface);
+  --background-secondary-alt: var(--cn-mobile-raised);
+  --background-modifier-border: var(--cn-mobile-border);
+  --text-normal: var(--cn-ui-text, #d5d9e2);
+  --text-muted: var(--cn-ui-muted, #9aa8b6);
+  --text-faint: color-mix(in srgb, var(--text-muted) 78%, var(--cn-mobile-surface));
+  --interactive-normal: var(--cn-mobile-raised);
+  --interactive-accent: var(--cn-mobile-accent);
+  --modal-background: var(--cn-mobile-surface);
+  --modal-border-color: var(--cn-mobile-border);
+  --font-ui-smaller: 12px;
+  --font-ui-small: 13px;
+  --font-ui-medium: 15px;
+  --font-ui-large: 17px;
+  --line-height-normal: 1.5;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic).cn-mobile-compact {
+  --cn-mobile-touch: 38px;
+}
+body.theme-dark.is-phone:not(.cn-mobile-classic) {
+  --h1-size: 1.9em;
+  --h2-size: 1.55em;
+  --h3-size: 1.32em;
+  --h4-size: 1.17em;
+  --h5-size: 1.08em;
+  --inline-title-size: 1.85em;
+  --file-margins: var(--cn-mobile-gutter);
+  --p-spacing: .65em;
+}
+/* Native drawer panels: opaque surfaces prevent underlying content showing through. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic) .workspace-drawer {
+  background-color: var(--cn-mobile-surface);
+  color: var(--text-normal);
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic) :is(.workspace-drawer-header,.workspace-drawer-tab-options,.workspace-drawer-ribbon) {
+  background-color: var(--cn-mobile-surface);
+  border-color: var(--cn-mobile-border);
+  color: var(--cn-mobile-accent);
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic) .workspace-drawer :is(.nav-file-title,.nav-folder-title) {
+  min-height: var(--cn-mobile-touch);
+  box-sizing: border-box;
+}
+/* Keep folder colors and the existing file explorer chamfers. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic) .workspace-drawer .nav-files-container .nav-file-title:not(.is-active):not(:hover) {
+  color: var(--cn-ui-text, #d5d9e2);
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic) :is(.mobile-toolbar,.mobile-toolbar-floating-options,.mobile-navbar) {
+  --background-primary: var(--cn-mobile-surface);
+  --background-secondary: var(--cn-mobile-surface);
+  background-color: var(--cn-mobile-surface);
+  border-color: var(--cn-mobile-border);
+  color: var(--cn-mobile-accent);
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic) :is(.mobile-toolbar,.mobile-navbar,.workspace-drawer-header) .clickable-icon {
+  color: var(--cn-mobile-accent);
+}
+/* Dialogs must keep their native geometry and remain scrollable. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic) :is(.modal,.prompt) {
+  clip-path: none;
+  backdrop-filter: none;
+  background-color: var(--cn-mobile-surface) !important;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic) .modal-bg {
+  backdrop-filter: none;
+  background-color: rgba(3,5,10,.72) !important;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic) .prompt .suggestion-item {
+  min-height: var(--cn-mobile-touch);
+  box-sizing: border-box;
+  padding-block: 9px;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic) .menu .menu-item {
+  min-height: var(--cn-mobile-touch);
+  box-sizing: border-box;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic) .prompt .prompt-input {
+  font-size: max(16px, var(--font-ui-medium));
+}
+/* Respect configured document font size; adjust headings and margins, not body size. */
+body.theme-dark.is-phone:not(.cn-mobile-classic) :is(.markdown-preview-view,.markdown-source-view) .inline-title,
+body.theme-dark.is-phone:not(.cn-mobile-classic) .markdown-preview-view :is(h1,h2,h3,h4,h5,h6) {
+  overflow-wrap: anywhere;
+}
+body.theme-dark.is-phone:not(.cn-mobile-classic) :is(.markdown-preview-view,.markdown-source-view) .callout {
+  padding-inline: .75em;
+}
+body.theme-dark.is-phone:not(.cn-mobile-classic) :is(.markdown-preview-view,.markdown-source-view) .metadata-container {
+  --metadata-label-width: 7em;
+  padding-inline: .65em;
+}
+body.theme-dark.is-phone:not(.cn-mobile-classic) .markdown-preview-view :is(.table-wrapper,pre) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+body.theme-dark.is-phone:not(.cn-mobile-classic) .markdown-preview-view pre code {
+  white-space: pre;
+  overflow-wrap: normal;
+}
+/* Use the existing branding and palette-specific SVG; scale only the dimensions. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic):not(.cybernetic-landing-minimal) .workspace-leaf-content[data-type="empty"] .empty-state {
+  padding: 12px var(--cn-mobile-gutter) 20px;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic):not(.cybernetic-landing-minimal) .workspace-leaf-content[data-type="empty"] .empty-state-container {
+  width: min(100%, 460px);
+  margin: clamp(8px, 6vh, 60px) auto auto;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic):not(.cybernetic-landing-minimal) .workspace-leaf-content[data-type="empty"] .empty-state-container::before {
+  font-size: clamp(20px, 6vw, 36px);
+  letter-spacing: .18em;
+  padding-top: 82px;
+  --cn-logo-width: min(260px,100%); --cn-logo-height: 72px; background-size: var(--cn-logo-width) var(--cn-logo-height);
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic):not(.cybernetic-landing-minimal) .workspace-leaf-content[data-type="empty"] .empty-state-action-list {
+  width: min(100%, 360px);
+  gap: .15rem;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic):not(.cybernetic-landing-minimal) .workspace-leaf-content[data-type="empty"] .empty-state-action-list::before {
+  font-size: clamp(10px, 3vw, 13px);
+  letter-spacing: .08em;
+  margin-block: .4em .5em;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic) .workspace-leaf-content[data-type="empty"] .empty-state-action-list :is(.empty-state-action,button,a) {
+  min-height: var(--cn-mobile-touch);
+  font-size: var(--font-ui-medium);
+  box-sizing: border-box;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic).cn-mobile-compact:not(.cybernetic-interface-classic):not(.cybernetic-landing-minimal) .workspace-leaf-content[data-type="empty"] .empty-state-container::before {
+  padding-top: 64px;
+  --cn-logo-width: min(210px,100%); --cn-logo-height: 56px; background-size: var(--cn-logo-width) var(--cn-logo-height);
+}
+@media (max-height: 500px) {
+  body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic):not(.cybernetic-landing-minimal) .workspace-leaf-content[data-type="empty"] .empty-state-container {
+    margin-block-start: 4px;
+  }
+  body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic):not(.cybernetic-landing-minimal) .workspace-leaf-content[data-type="empty"] .empty-state-container::before {
+    padding-top: 60px;
+    --cn-logo-width: min(200px,100%); --cn-logo-height: 52px; background-size: var(--cn-logo-width) var(--cn-logo-height);
+    font-size: clamp(18px, 5vw, 28px);
+  }
+}
+/* #endregion */
+
+
+/* #region MOBILE TACTICAL REFINEMENT — 0.9.14 */
+/* Touch targets stay native-sized; avoid desktop clipping on mobile sheets. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic) {
+  --cybr-hover-bg: color-mix(in srgb, var(--cn-ui-accent) 15%, var(--cn-mobile-surface));
+  --cybr-hover-fg: var(--cn-ui-accent);
+  --cn-mobile-rule: color-mix(in srgb, var(--cn-ui-accent) 48%, var(--cn-mobile-surface));
+  --cn-mobile-cut: 8px;
+  --cn-mobile-rule-start: 52px;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic) :is(.mobile-navbar,.mobile-toolbar,.workspace-drawer-tab-options,.workspace-drawer-ribbon) {
+  background-color: var(--cn-mobile-surface) !important;
+  background-image: none;
+  border-color: var(--cn-mobile-border);
+  box-shadow: inset 0 1px var(--cn-mobile-border);
+  clip-path: none;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic) :is(.mobile-navbar,.mobile-toolbar,.view-header,.workspace-drawer-header,.workspace-drawer-tab-options,.workspace-drawer-ribbon,.mobile-tab-switcher) .clickable-icon {
+  color: var(--cn-ui-accent) !important;
+  background-color: transparent !important;
+  clip-path: none;
+  border-radius: 0;
+  /* Do not hardcode width/height of native navigation buttons. */
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic) :is(.mobile-navbar,.mobile-toolbar,.view-header,.workspace-drawer-header,.workspace-drawer-tab-options,.workspace-drawer-ribbon,.mobile-tab-switcher) .clickable-icon:is(.mobile-tap,:active,.has-active-menu) {
+  background-color: color-mix(in srgb, var(--cn-ui-accent) 14%, var(--cn-mobile-surface)) !important;
+  color: var(--cn-ui-accent) !important;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic) .mobile-navbar {
+  border-radius: 0;
+  box-shadow: inset 0 1px var(--cn-mobile-rule);
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic) .workspace-drawer .nav-buttons-container {
+  border-block-start: 1px solid var(--cn-mobile-border);
+  padding-block: 6px;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic) .menu {
+  clip-path: none !important;
+  background-image: none !important;
+  background-color: var(--cn-mobile-surface) !important;
+  border: 1px solid var(--cn-mobile-border) !important;
+  border-block-start-color: var(--cn-ui-accent) !important;
+  border-radius: 0;
+  box-shadow: none;
+  padding-block-end: max(8px, env(safe-area-inset-bottom, 0px));
+  scroll-padding-block-end: max(12px, env(safe-area-inset-bottom, 0px));
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic) .menu .menu-item {
+  background-color: transparent;
+  clip-path: none;
+  min-width: 0;
+  min-height: var(--cn-mobile-touch);
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic) .menu .menu-item:is(.selected,.mobile-tap,:active):not(.is-disabled,[aria-disabled="true"]) {
+  background-color: color-mix(in srgb, var(--cn-ui-accent) 16%, var(--cn-mobile-surface)) !important;
+  color: var(--cn-ui-text) !important;
+  clip-path: none;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic) .menu .menu-item:is(.mod-warning,.mod-destructive,.is-warning) { color: var(--cybr-re0) !important; }
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic) .menu .menu-item:is(.mod-warning,.mod-destructive,.is-warning) .menu-item-icon { color: var(--cybr-re0) !important; }
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic) .menu .menu-item:is(.mod-warning,.mod-destructive,.is-warning):is(.selected,.mobile-tap,:active):not(.is-disabled,[aria-disabled="true"]) {
+  background-color: color-mix(in srgb, var(--cybr-re0) 18%, var(--cn-mobile-surface)) !important;
+  color: var(--cybr-no0) !important;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic) .menu .menu-item:is(.mod-warning,.mod-destructive,.is-warning):is(.selected,.mobile-tap,:active):not(.is-disabled,[aria-disabled="true"]) .menu-item-icon { color: var(--cybr-no0) !important; }
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic) .menu .menu-item .menu-item-icon { color: var(--cn-ui-accent) !important; }
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic) .mobile-tab-switcher { background-color: var(--cn-mobile-surface); }
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic) .mobile-tab-preview { border-radius: 0; }
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic) .mobile-tab-title { white-space: normal; overflow-wrap: anywhere; color: var(--cn-ui-text); }
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic) .mobile-tab-switcher-scroll { scroll-padding-block-end: max(12px, env(safe-area-inset-bottom, 0px)); }
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic) .mobile-tab-switcher button { max-width: 100%; min-width: 0; }
+/* Landing positioning belongs to the scrollable pane, not a collapsible margin. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic):not(.cybernetic-landing-minimal) .workspace-leaf-content[data-type="empty"] .empty-state {
+  justify-content: flex-start !important;
+  padding-block-start: clamp(56px, 13vh, 112px) !important;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic):not(.cybernetic-landing-minimal) .workspace-leaf-content[data-type="empty"] .empty-state-container {
+  margin-block-start: 0 !important;
+  flex-shrink: 0;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic):not(.cybernetic-landing-minimal) .workspace-leaf-content[data-type="empty"] .empty-state-container::before {
+  --cn-logo-width: min(230px, 90%); --cn-logo-height: 64px; background-size: var(--cn-logo-width) var(--cn-logo-height);
+  padding-block-start: 80px;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic):not(.cybernetic-landing-minimal) .workspace-leaf-content[data-type="empty"] .empty-state-action-list {
+  width: min(100%, 340px);
+  gap: 4px;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic):not(.cybernetic-landing-minimal) .workspace-leaf-content[data-type="empty"] .empty-state-action-list :is(.empty-state-action,button,a) {
+  min-height: var(--cn-mobile-touch);
+  border-radius: 0;
+  background-color: var(--cn-mobile-raised) !important;
+  clip-path: var(--clip-m);
+  padding-inline: 12px;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic):not(.cybernetic-landing-minimal) .workspace-leaf-content[data-type="empty"] .empty-state-action-list :is(.empty-state-action,button,a):is(:active,.mobile-tap) {
+  color: var(--cn-ui-accent) !important;
+  background-color: color-mix(in srgb, var(--cn-ui-accent) 15%, var(--cn-mobile-surface)) !important;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic).cn-mobile-compact:not(.cybernetic-landing-minimal) .workspace-leaf-content[data-type="empty"] .empty-state-container::before { padding-block-start: 64px; --cn-logo-width: min(200px,90%); --cn-logo-height: 52px; background-size: var(--cn-logo-width) var(--cn-logo-height); }
+@media (max-height: 500px) {
+  body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic):not(.cybernetic-landing-minimal) .workspace-leaf-content[data-type="empty"] .empty-state { padding-block-start: 12px !important; }
+  body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic):not(.cybernetic-landing-minimal) .workspace-leaf-content[data-type="empty"] .empty-state-container::before { padding-block-start: 60px; --cn-logo-width: min(190px,90%); --cn-logo-height: 50px; background-size: var(--cn-logo-width) var(--cn-logo-height); }
+}
+/* Keep the native disclosure and title in one horizontal row, even when
+   the native disclosure is absolutely positioned or the heading is block-level. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic):not(.cn-document-interface-classic,.cybernetic-plain-document,.cybernetic-properties-classic) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view,.markdown-preview-view) .metadata-container:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-properties-heading {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 8px;
+  padding-inline-start: 8px;
+  min-height: 28px;
+  box-sizing: border-box;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic):not(.cn-document-interface-classic,.cybernetic-plain-document,.cybernetic-properties-classic) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view,.markdown-preview-view) .metadata-container:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-properties-heading .metadata-properties-title {
+  min-width: 0;
+  margin: 0;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic):not(.cn-document-interface-classic,.cybernetic-plain-document,.cybernetic-properties-classic) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view,.markdown-preview-view) .metadata-container:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-properties-heading .metadata-properties-title:has(.collapse-indicator) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic):not(.cn-document-interface-classic,.cybernetic-plain-document,.cybernetic-properties-classic) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view,.markdown-preview-view) .metadata-container:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-properties-heading .collapse-indicator {
+  position: static !important;
+  inset: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 24px;
+  box-sizing: border-box;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic):not(.cybrcore-hide-scrollbars) .workspace-leaf-content[data-type="markdown"] ::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--cybr-p0) 48%, transparent) !important;
+}
+/* Tactical explorer only; Minimal retains native markers and surfaces. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-drawer .workspace-leaf-content[data-type="file-explorer"] .nav-files-container::before {
+  content: "DATA DIRECTORY";
+  display: block;
+  margin: 0 8px 8px;
+  padding: 8px 10px 10px;
+  border-inline-start: 2px solid var(--cn-ui-accent);
+  border-block-end: 1px solid var(--cn-mobile-rule);
+  color: var(--cn-ui-accent);
+  font-size: var(--font-ui-smaller);
+  font-weight: 600;
+  letter-spacing: .10em;
+  pointer-events: none;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) :is(.nav-files-container > div > .nav-folder:not(.mod-root), .nav-folder.mod-root > .nav-folder-children > .nav-folder) > .nav-folder-title:not(:hover,:focus-visible,.is-active,.is-selected,.is-being-renamed,.is-being-dragged,.is-drag-over,.is-being-dropped,.has-focus) {
+  background-color: var(--cn-mobile-raised) !important;
+  background-image: none !important;
+  color: var(--folder-color, var(--cn-ui-accent)) !important;
+  box-shadow: inset 3px 0 var(--folder-color,var(--cn-ui-accent)), inset 0 -1px color-mix(in srgb,var(--folder-color,var(--cn-ui-accent)) 20%,transparent);
+  clip-path: var(--clip-m);
+  font-weight: 500;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title {
+  min-height: var(--cn-mobile-touch);
+  margin-block-end: 4px;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-children {
+  margin-inline-start: 7px;
+  padding-inline-start: 3px;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-file-title:not(.is-active,:hover,.is-selected) { color: var(--cn-ui-text) !important; }
+
+/* Repaint only the native folder disclosure SVG; keep its element and hit target.
+   Mask assets are monochrome vectors, not gradients. Iconize siblings are untouched. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] {
+  --cn-marker-sector-outline: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%221%202%2016%2012%22%3E%3Cpath%20d%3D%22M6%204%20H16%20L12%2012%20H2Z%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22miter%22%2F%3E%3C%2Fsvg%3E");
+  --cn-marker-sector-solid: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%221%202%2016%2012%22%3E%3Cpath%20d%3D%22M6%204%20H16%20L12%2012%20H2Z%22%20fill%3D%22white%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22miter%22%2F%3E%3C%2Fsvg%3E");
+  --cn-marker-diamond: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%222%202%2012%2012%22%3E%3Cpath%20d%3D%22M8%203%20L13%208%20L8%2013%20L3%208Z%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%2F%3E%3C%2Fsvg%3E");
+}
+
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title > .collapse-icon > svg.svg-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  background-color: currentColor !important;
+  mask: var(--cn-marker-sector-solid) center / contain no-repeat;
+  transform: none !important;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title > .collapse-icon > svg.svg-icon > * {
+  opacity: 0 !important;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root).is-collapsed > .nav-folder-title > .collapse-icon > svg.svg-icon,
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title > .collapse-icon.is-collapsed > svg.svg-icon,
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title[aria-expanded="false"] > .collapse-icon > svg.svg-icon,
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title > .collapse-icon[aria-expanded="false"] > svg.svg-icon {
+  mask-image: var(--cn-marker-sector-outline);
+}
+
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-file-title:not(.is-being-renamed,.is-being-dragged):not(:has([contenteditable="true"],input))::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 10px;
+  width: 10px;
+  height: 10px;
+  align-self: center;
+  margin-inline-end: 5px;
+  vertical-align: middle;
+  background-color: var(--cn-diamond-color, var(--folder-color, var(--cn-ui-accent)));
+  mask: var(--cn-marker-diamond) center / contain no-repeat;
+  pointer-events: none;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] :is(.nav-files-container > div > .nav-file, .nav-folder.mod-root > .nav-folder-children > .nav-file) > .nav-file-title {
+  --cn-diamond-color: var(--cn-ui-accent);
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-file-title:is(:hover,.is-active,.is-selected) {
+  --cn-diamond-color: currentColor;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] :is(.nav-files-container > div > .nav-file, .nav-folder.mod-root > .nav-folder-children > .nav-file) > .nav-file-title:is(:hover,.is-active,.is-selected) {
+  --cn-diamond-color: currentColor;
+}
+/* 0.9.13: native tree arrows may be absolutely positioned or use negative
+   margins and inline indentation. Place the disclosure back in normal flow;
+   nested indentation remains on .nav-folder-children, not the title row. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title:has(> .collapse-icon) {
+  display: flex !important;
+  align-items: center;
+  padding-inline-start: 8px !important;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title > .collapse-icon {
+  --cn-sector-inset: 0px;
+  --cn-sector-icon-gap: 6px;
+  --cn-sector-slot: calc(16px + var(--cn-sector-inset) + var(--cn-sector-icon-gap));
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  order: -1;
+  box-sizing: border-box;
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 0 0 var(--cn-sector-slot) !important;
+  width: var(--cn-sector-slot) !important;
+  min-width: var(--cn-sector-slot) !important;
+  max-width: var(--cn-sector-slot) !important;
+  padding-inline: var(--cn-sector-inset) var(--cn-sector-icon-gap) !important;
+  margin: 0 !important;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] :is(.nav-files-container > div > .nav-folder:not(.mod-root), .nav-folder.mod-root > .nav-folder-children > .nav-folder) > .nav-folder-title > .collapse-icon {
+  --cn-sector-inset: 4px;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title > .collapse-icon > svg.svg-icon {
+  position: static !important;
+  margin: 0 !important;
+  min-width: 16px;
+  max-width: 16px;
+}
+/* Cover both direct-sibling and title-contained Iconize markup, even if an
+   inline negative leading margin was used to compensate the native arrow. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title:has(> .collapse-icon) > .nav-folder-title-content,
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title:has(> .collapse-icon) > .iconize-icon,
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title:has(> .collapse-icon) > .nav-folder-title-content .iconize-icon {
+  margin-inline-start: 0 !important;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title > .iconize-icon,
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title > .nav-folder-title-content .iconize-icon {
+  flex-shrink: 0;
+}
+/* #endregion */
+
+
+/* #region MOBILE SHAPE LANGUAGE — 0.9.16 */
+/* Flat geometric paint. Hard stops form straight edges, not tonal gradients.
+   No layout, safe-area, hit-box, or scrolling changes; never clip live metadata or menus. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) {
+  --cn-shape-cut: 8px;
+  --cn-shape-frame: color-mix(in srgb, var(--cn-ui-accent) 46%, var(--cn-mobile-surface));
+  --cn-shape-fill: var(--cn-mobile-raised);
+  --cn-shape-top-fill: var(--cn-mobile-surface);
+  --cn-shape-corner-outer: 50%;
+  --cn-shape-corner-inner: calc(50% + .8px);
+
+}
+/* Resolve the paint templates on each surface, not on the body, so local
+   selected/focus/fill variables are applied before substitution. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) :is(.mobile-navbar,.mobile-toolbar,.workspace-drawer-tab-options,.workspace-drawer-ribbon,.mobile-tab-preview,.menu),
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) .workspace-drawer :is(.nav-buttons-container,.workspace-drawer-tab-select,.workspace-drawer-tab-selector,.workspace-drawer-tab-select-container,.workspace-drawer-active-tab-header),
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) .mobile-tab-switcher :is(.mobile-tab-switcher-bottom,.mobile-tab-switcher-footer,.mobile-tab-switcher-actions),
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal):not(.cybernetic-landing-minimal) .workspace-leaf-content[data-type="empty"] .empty-state-action-list :is(.empty-state-action,button,a),
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-document-interface-classic,.cybernetic-plain-document,.cybernetic-properties-classic) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-container:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) {
+  --cn-shape-double-paint:
+    linear-gradient(135deg, transparent 50%, var(--cn-shape-frame) 50% var(--cn-shape-corner-inner), var(--cn-shape-fill) var(--cn-shape-corner-inner)),
+    linear-gradient(315deg, transparent 50%, var(--cn-shape-frame) 50% var(--cn-shape-corner-inner), var(--cn-shape-fill) var(--cn-shape-corner-inner)),
+    linear-gradient(var(--cn-shape-frame),var(--cn-shape-frame)),
+    linear-gradient(var(--cn-shape-frame),var(--cn-shape-frame)),
+    linear-gradient(var(--cn-shape-frame),var(--cn-shape-frame)),
+    linear-gradient(var(--cn-shape-frame),var(--cn-shape-frame)),
+    linear-gradient(var(--cn-shape-fill),var(--cn-shape-fill)),
+    linear-gradient(var(--cn-shape-fill),var(--cn-shape-fill)),
+    linear-gradient(var(--cn-shape-fill),var(--cn-shape-fill));
+  --cn-shape-double-size:
+    var(--cn-shape-cut) var(--cn-shape-cut), var(--cn-shape-cut) var(--cn-shape-cut),
+    calc(100% - var(--cn-shape-cut)) 1px, calc(100% - var(--cn-shape-cut)) 1px,
+    1px calc(100% - var(--cn-shape-cut)), 1px calc(100% - var(--cn-shape-cut)),
+    calc(100% - var(--cn-shape-cut)) var(--cn-shape-cut),
+    100% calc(100% - 2 * var(--cn-shape-cut)),
+    calc(100% - var(--cn-shape-cut)) var(--cn-shape-cut);
+  --cn-shape-double-position: top left,bottom right,top right,bottom left,bottom left,top right,top right,center,bottom left;
+  --cn-shape-top-paint:
+    linear-gradient(135deg, transparent 50%, var(--cn-shape-frame) 50% var(--cn-shape-corner-inner), var(--cn-shape-top-fill) var(--cn-shape-corner-inner)),
+    linear-gradient(225deg, transparent 50%, var(--cn-shape-frame) 50% var(--cn-shape-corner-inner), var(--cn-shape-top-fill) var(--cn-shape-corner-inner)),
+    linear-gradient(var(--cn-shape-frame),var(--cn-shape-frame)),
+    linear-gradient(var(--cn-shape-top-fill),var(--cn-shape-top-fill)),
+    linear-gradient(var(--cn-shape-top-fill),var(--cn-shape-top-fill));
+  --cn-shape-top-size: var(--cn-shape-cut) var(--cn-shape-cut), var(--cn-shape-cut) var(--cn-shape-cut), calc(100% - 2 * var(--cn-shape-cut)) 1px, calc(100% - 2 * var(--cn-shape-cut)) var(--cn-shape-cut), 100% calc(100% - var(--cn-shape-cut));
+  --cn-shape-top-position: top left,top right,top center,top center,bottom center;
+}
+/* Navigation bars and drawer action strips use a matching top silhouette.
+   Background-only: native positions and overflow stay intact. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) :is(.mobile-navbar,.mobile-toolbar,.workspace-drawer-tab-options,.workspace-drawer-ribbon),
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) .workspace-drawer .nav-buttons-container,
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) .mobile-tab-switcher :is(.mobile-tab-switcher-bottom,.mobile-tab-switcher-footer,.mobile-tab-switcher-actions) {
+  background-color: transparent !important;
+  background-image: var(--cn-shape-top-paint) !important;
+  background-size: var(--cn-shape-top-size);
+  background-position: var(--cn-shape-top-position);
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  border-color: transparent !important;
+  border-radius: 0;
+  box-shadow: none !important;
+}
+/* Compact one-corner icon buttons, plus matching paired chamfers on view selectors. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) :is(.view-header,.workspace-drawer-header) :is(.clickable-icon,.view-action,.sidebar-toggle-button),
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) .workspace-drawer :is(.workspace-drawer-vault-switcher,.workspace-drawer-header) .clickable-icon {
+  --cn-shape-icon-cut: 5px;
+  background-color: transparent !important;
+  background-image: linear-gradient(315deg, transparent 50%, var(--cn-shape-fill) 50%), linear-gradient(var(--cn-shape-fill),var(--cn-shape-fill)), linear-gradient(var(--cn-shape-fill),var(--cn-shape-fill)) !important;
+  background-size: var(--cn-shape-icon-cut) var(--cn-shape-icon-cut), 100% calc(100% - var(--cn-shape-icon-cut)), calc(100% - var(--cn-shape-icon-cut)) var(--cn-shape-icon-cut);
+  background-position: bottom right, top left, bottom left;
+  background-repeat: no-repeat;
+  border-radius: 0;
+  clip-path: none !important;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) :is(.view-header,.workspace-drawer-header) :is(.clickable-icon,.view-action,.sidebar-toggle-button):is(:active,.mobile-tap,.has-active-menu):not(:disabled,[aria-disabled="true"]) {
+  --cn-shape-fill: color-mix(in srgb, var(--cn-ui-accent) 16%, var(--cn-mobile-raised));
+}
+/* Use the six-edge paint on landing actions and native drawer selectors. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal):not(.cybernetic-landing-minimal) .workspace-leaf-content[data-type="empty"] .empty-state-action-list :is(.empty-state-action,button,a),
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) .workspace-drawer :is(.workspace-drawer-tab-select,.workspace-drawer-tab-selector,.workspace-drawer-tab-select-container,.workspace-drawer-active-tab-header) {
+  background-color: transparent !important;
+  background-image: var(--cn-shape-double-paint) !important;
+  background-size: var(--cn-shape-double-size);
+  background-position: var(--cn-shape-double-position);
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  border-color: transparent !important;
+  border-radius: 0;
+  clip-path: none !important;
+  box-shadow: none !important;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal):not(.cybernetic-landing-minimal) .workspace-leaf-content[data-type="empty"] .empty-state-action-list :is(.empty-state-action,button,a):is(:active,.mobile-tap,:focus-visible):not(:disabled,[aria-disabled="true"]) {
+  --cn-shape-frame: var(--cn-ui-accent);
+  --cn-shape-fill: color-mix(in srgb,var(--cn-ui-accent) 15%,var(--cn-mobile-surface));
+  background-color: transparent !important;
+}
+/* The Data Directory header follows the existing stepped rule without changing its dimensions. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) .workspace-drawer .workspace-leaf-content[data-type="file-explorer"] .nav-files-container::before {
+  border-block-end-color: transparent;
+  background-image: linear-gradient(var(--cn-mobile-rule),var(--cn-mobile-rule)), linear-gradient(45deg, transparent calc(50% - .5px),var(--cn-mobile-rule) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)), linear-gradient(var(--cn-mobile-rule),var(--cn-mobile-rule));
+  background-size: var(--cn-mobile-rule-start) 1px, 8px 8px, calc(100% - var(--cn-mobile-rule-start) - 8px) 1px;
+  background-position: left bottom 7px, left var(--cn-mobile-rule-start) bottom, right bottom;
+  background-repeat: no-repeat;
+}
+/* Live Properties: paint only, never clip the controls or the external CONTENT label. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-document-interface-classic,.cybernetic-plain-document,.cybernetic-properties-classic) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-container:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) {
+  --cn-shape-fill: color-mix(in srgb,var(--cn-document-accent) 7%,var(--cn-ui-surface));
+  background-color: transparent;
+  box-shadow: none;
+  background-image:
+    linear-gradient(var(--cn-document-accent),var(--cn-document-accent)),
+    var(--cn-shape-double-paint);
+  background-size: 2px calc(100% - var(--cn-shape-cut)), var(--cn-shape-double-size);
+  background-position: left bottom, var(--cn-shape-double-position);
+  background-repeat: no-repeat;
+  clip-path: none;
+}
+/* A restrained stepped line on either side of the existing CONTENT label. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-document-interface-classic,.cybernetic-plain-document,.cybernetic-properties-classic) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-container:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *))::after {
+  background-image: linear-gradient(var(--cn-document-rule),var(--cn-document-rule)), linear-gradient(45deg,transparent calc(50% - .5px),var(--cn-document-rule) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)), linear-gradient(var(--cn-document-rule),var(--cn-document-rule)), linear-gradient(var(--cn-document-rule),var(--cn-document-rule)), linear-gradient(45deg,transparent calc(50% - .5px),var(--cn-document-rule) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)), linear-gradient(var(--cn-document-rule),var(--cn-document-rule));
+  background-size: calc(50% - 74px) 1px, 6px 6px, 12px 1px, 12px 1px, 6px 6px, calc(50% - 74px) 1px;
+  background-position: left 0 top calc(50% - 3px), left calc(50% - 74px) top 50%, left calc(50% - 68px) top calc(50% + 3px), right calc(50% - 68px) top calc(50% - 3px), right calc(50% - 74px) top 50%, right 0 top calc(50% + 3px);
+  background-repeat: no-repeat;
+}
+/* Context sheets keep the entire original scroll area; the frame is paint only. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) .menu {
+  --cn-shape-top-fill: var(--cn-mobile-surface);
+  background-color: transparent !important;
+  background-image: var(--cn-shape-top-paint) !important;
+  background-size: var(--cn-shape-top-size);
+  background-position: var(--cn-shape-top-position);
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  border-color: transparent !important;
+  clip-path: none !important;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) .menu .menu-item:is(.selected,.mobile-tap,:active):not(.is-disabled,[aria-disabled="true"]) {
+  clip-path: polygon(0 5px,5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%);
+}
+/* Tab thumbnails may be cropped at their outer corners; leave their native
+   sizing, placement, and close buttons alone. Paint all six edges in the border area. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) .mobile-tab-preview {
+  --cn-shape-cut: 8px;
+  --cn-shape-frame: var(--cn-mobile-border);
+  --cn-shape-fill: var(--cn-mobile-surface);
+  border-radius: 0;
+  clip-path: polygon(0 var(--cn-shape-cut),var(--cn-shape-cut) 0,100% 0,100% calc(100% - var(--cn-shape-cut)),calc(100% - var(--cn-shape-cut)) 100%,0 100%);
+  background-color: transparent;
+  background-image: var(--cn-shape-double-paint);
+  background-size: var(--cn-shape-double-size);
+  background-position: var(--cn-shape-double-position);
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  border-color: transparent;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) :is(.mobile-tab-preview:is(.is-active,.mod-active,.is-selected,[aria-selected="true"]),.mobile-tab:is(.is-active,.mod-active,.is-selected) .mobile-tab-preview,.mobile-tab-wrapper:is(.is-active,.mod-active,.is-selected) .mobile-tab-preview,.mobile-tab-preview-container:is(.is-active,.mod-active,.is-selected) .mobile-tab-preview) {
+  --cn-shape-frame: var(--cn-ui-primary);
+}
+/* Keep focus indication on full-sized, unclipped button hit targets. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) :is(.mobile-navbar,.mobile-toolbar,.view-header,.workspace-drawer) .clickable-icon:focus-visible {
+  outline: 1px solid var(--cn-ui-accent);
+  outline-offset: -2px;
+}
+/* #endregion */
+
+/* #region MOBILE BUTTON SHAPES HOTFIX — 0.9.17 */
+/* Recent phone headers place one or several controls inside .mod-raised.
+   Paint the outer surface once, not the rectangular children inside it.
+   Preserve native dimensions and touch targets; no clipping or layout changes. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) .view-header :is(.mod-raised,.view-header-icon,.sidebar-toggle-button,.view-action,.clickable-icon):not(:where(.view-header .mod-raised *)),
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) .workspace-drawer :is(.workspace-drawer-header-icon,.workspace-drawer-header .clickable-icon,.workspace-drawer-vault-switcher .clickable-icon),
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) :is(.mobile-navbar,.mobile-toolbar,.workspace-drawer .nav-buttons-container) :is(.mobile-navbar-action,.mobile-toolbar-option,.nav-action-button,.clickable-icon) {
+  --cn-button-cut: 6px;
+  --cn-button-frame: color-mix(in srgb,var(--cn-ui-accent) 46%,var(--cn-mobile-surface));
+  --cn-button-fill: var(--cn-mobile-raised);
+  background-color: transparent !important;
+  background-image:
+    linear-gradient(135deg,transparent 50%,var(--cn-button-frame) 50% calc(50% + .8px),var(--cn-button-fill) calc(50% + .8px)),
+    linear-gradient(315deg,transparent 50%,var(--cn-button-frame) 50% calc(50% + .8px),var(--cn-button-fill) calc(50% + .8px)),
+    linear-gradient(var(--cn-button-frame),var(--cn-button-frame)),
+    linear-gradient(var(--cn-button-frame),var(--cn-button-frame)),
+    linear-gradient(var(--cn-button-frame),var(--cn-button-frame)),
+    linear-gradient(var(--cn-button-frame),var(--cn-button-frame)),
+    linear-gradient(var(--cn-button-fill),var(--cn-button-fill)),
+    linear-gradient(var(--cn-button-fill),var(--cn-button-fill)),
+    linear-gradient(var(--cn-button-fill),var(--cn-button-fill)) !important;
+  background-size: var(--cn-button-cut) var(--cn-button-cut),var(--cn-button-cut) var(--cn-button-cut),calc(100% - var(--cn-button-cut)) 1px,calc(100% - var(--cn-button-cut)) 1px,1px calc(100% - var(--cn-button-cut)),1px calc(100% - var(--cn-button-cut)),calc(100% - var(--cn-button-cut)) var(--cn-button-cut),100% calc(100% - 2 * var(--cn-button-cut)),calc(100% - var(--cn-button-cut)) var(--cn-button-cut) !important;
+  background-position: top left,bottom right,top right,bottom left,bottom left,top right,top right,center,bottom left !important;
+  background-repeat: no-repeat !important;
+  background-origin: border-box;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  clip-path: none !important;
+  box-shadow: none !important;
+}
+/* The bottom strip already has its own outline; keep individual controls
+   quieter than the header and show the full shape on interaction. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) :is(.mobile-navbar,.mobile-toolbar,.workspace-drawer .nav-buttons-container) :is(.mobile-navbar-action,.mobile-toolbar-option,.nav-action-button,.clickable-icon) {
+  --cn-button-cut: 4px;
+  --cn-button-frame: transparent;
+  --cn-button-fill: color-mix(in srgb,var(--cn-mobile-raised) 40%,transparent);
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) .view-header .mod-raised :is(.clickable-icon,.view-action,.view-header-icon,.sidebar-toggle-button) {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  clip-path: none !important;
+}
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) .view-header :is(.mod-raised,.view-header-icon,.sidebar-toggle-button,.view-action,.clickable-icon):not(:where(.view-header .mod-raised *)):is(:active,.mobile-tap,.has-active-menu,:focus-visible,:has(> :is(.mobile-tap,.has-active-menu,:focus-visible))):not(:disabled,[aria-disabled="true"],.is-disabled),
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) :is(.mobile-navbar,.mobile-toolbar,.workspace-drawer .nav-buttons-container,.workspace-drawer-header,.workspace-drawer-vault-switcher) :is(.mobile-navbar-action,.mobile-toolbar-option,.nav-action-button,.clickable-icon,.workspace-drawer-header-icon):is(:active,.mobile-tap,.has-active-menu,:focus-visible):not(:disabled,[aria-disabled="true"],.is-disabled) {
+  --cn-button-frame: var(--cn-ui-accent);
+  --cn-button-fill: color-mix(in srgb,var(--cn-ui-accent) 16%,var(--cn-mobile-raised));
+  background-color: transparent !important;
+}
+/* Disabled navigation controls keep native icon opacity and no active frame. */
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic):not(.cybernetic-interface-classic,.cn-interface-minimal) :is(.mobile-navbar,.mobile-toolbar,.workspace-drawer .nav-buttons-container) :is(.mobile-navbar-action,.mobile-toolbar-option,.nav-action-button,.clickable-icon):is(:disabled,[aria-disabled="true"],.is-disabled,.mod-disabled) {
+  --cn-button-frame: transparent;
+  --cn-button-fill: transparent;
+}
+/* #endregion */

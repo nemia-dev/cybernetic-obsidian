@@ -1,0 +1,7 @@
+/* Cybernetic plugin integration: recent-files */
+body.theme-dark:not(.cn-plugins-classic) .recent-files-title:not(:hover):not(.is-active) { color: var(--cn-pl-text); }
+body.theme-dark:not(.cn-plugins-classic) .recent-files-title:hover { background-color: var(--cn-pl-field) !important; color: var(--cn-pl-accent) !important; }
+body.theme-dark:not(.cn-plugins-classic) .recent-files-title.is-active { color: var(--cybr-no0) !important; background-color: var(--cn-pl-accent) !important; }
+body.theme-dark:not(.cn-plugins-classic) .recent-files-title:hover .recent-files-file-delete { color: var(--cn-pl-muted); }
+body.theme-dark:not(.cn-plugins-classic) .recent-files-title .recent-files-file-delete:hover { color: var(--cybr-re0); }
+body.theme-dark:not(.cn-plugins-classic) .recent-files-title.is-active .recent-files-file-delete { color: var(--cybr-no0); }

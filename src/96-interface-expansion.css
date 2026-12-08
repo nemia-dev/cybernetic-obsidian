@@ -1,0 +1,376 @@
+/* #region CYBERNETIC INTERFACE EXPANSION — 0.8.2 */
+/* Shared geometry: the header and vault footer step down at the same x.
+   CSS background layers paint only a thin rule, not a surface gradient. */
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) {
+  --cn-directory-rule-start: 76px;
+  --cn-directory-rule-cut: 9px;
+  --cn-directory-rule-depth: calc(var(--cn-directory-rule-cut) - 1px);
+  --cn-directory-rule: color-mix(in srgb, var(--cn-ui-accent) 48%, var(--cn-ui-surface));
+  --cn-directory-rule-image: linear-gradient(var(--cn-directory-rule), var(--cn-directory-rule)),
+    linear-gradient(45deg, transparent calc(50% - .5px), var(--cn-directory-rule) calc(50% - .5px), var(--cn-directory-rule) calc(50% + .5px), transparent calc(50% + .5px)),
+    linear-gradient(var(--cn-directory-rule), var(--cn-directory-rule));
+  --cn-directory-rule-size: var(--cn-directory-rule-start) 1px, var(--cn-directory-rule-cut) var(--cn-directory-rule-cut), calc(100% - var(--cn-directory-rule-start) - var(--cn-directory-rule-cut)) 1px;
+}
+
+/* Desktop-only visual layer. Never changes native layout modes, hit targets,
+   drag/drop positions, actual counts, names, icon SVGs or window controls. */
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] {
+  --cn-sector-gap: 5px;
+  --cn-sector-surface: color-mix(in srgb, var(--cn-ui-raised) 80%, var(--cn-ui-surface));
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-header {
+  position: relative;
+  background-color: color-mix(in srgb, var(--cn-ui-surface) 60%, transparent);
+  background-image: var(--cn-directory-rule-image);
+  background-size: var(--cn-directory-rule-size);
+  background-position: left bottom var(--cn-directory-rule-depth), left var(--cn-directory-rule-start) bottom, right bottom;
+  background-repeat: no-repeat;
+  padding-block-end: var(--cn-directory-rule-cut);
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-header::before {
+  content: "DATA DIRECTORY";
+  display: block;
+  color: var(--cn-ui-accent);
+  font-size: var(--font-ui-smaller, 12px);
+  font-weight: 600;
+  letter-spacing: .10em;
+  text-align: start;
+  padding: 6px 8px 2px 17px;
+  background-image: linear-gradient(var(--cn-ui-accent), var(--cn-ui-accent));
+  background-size: 2px 12px;
+  background-position: left 8px center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-header .nav-buttons-container {
+  align-self: stretch;
+  justify-content: flex-end;
+  padding-block-start: 6px;
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) :is(.nav-files-container > div > .nav-folder:not(.mod-root), .nav-folder.mod-root > .nav-folder-children > .nav-folder) > .nav-folder-title:not(:hover,:focus-visible,.is-active,.is-selected,.is-being-renamed,.is-being-dragged,.is-drag-over,.is-being-dropped,.has-focus) {
+  --cn-sector-color: var(--folder-color, var(--cn-ui-accent));
+  background-color: var(--cn-sector-surface, var(--cn-ui-raised)) !important;
+  background-image: none;
+  color: var(--cn-sector-color) !important;
+  box-shadow: inset 3px 0 var(--cn-sector-color), inset 0 -1px color-mix(in srgb, var(--cn-sector-color) 20%, transparent);
+  font-weight: 500;
+  clip-path: var(--clip-m);
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) :is(.nav-files-container > div > .nav-folder:not(.mod-root), .nav-folder.mod-root > .nav-folder-children > .nav-folder) > .nav-folder-title:not(.is-being-renamed,.is-being-dragged,.is-drag-over,.is-being-dropped) {
+  padding-block: 6px;
+  margin-block-end: var(--cn-sector-gap, 5px);
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) :is(.nav-files-container > div > .nav-folder:not(.mod-root), .nav-folder.mod-root > .nav-folder-children > .nav-folder) > .nav-folder-title:not(:hover,:focus-visible,.is-active,.is-selected,.is-being-renamed,.is-being-dragged,.is-drag-over,.is-being-dropped,.has-focus) :is(.nav-folder-title-content,.tree-item-flair,.nav-folder-count,.nav-folder-title-count) {
+  color: var(--cn-sector-color) !important;
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) :is(.nav-files-container > div > .nav-folder:not(.mod-root), .nav-folder.mod-root > .nav-folder-children > .nav-folder) > .nav-folder-title:not(:hover,:focus-visible,.is-active,.is-selected,.is-being-renamed,.is-being-dragged,.is-drag-over,.is-being-dropped,.has-focus) :is(.tree-item-flair,.nav-folder-count,.nav-folder-title-count) {
+  font-variant-numeric: tabular-nums;
+  background-color: transparent;
+  border-radius: 0;
+  padding-inline: .4em;
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .nav-files-container .nav-folder:not(.mod-root) > .nav-folder-children {
+  /* Compact each nested level, leaving the root layout untouched. */
+  --nav-item-children-margin-start: 7px;
+  --nav-item-children-padding-start: 3px;
+  --nav-item-children-margin-left: 7px;
+  --nav-item-children-padding-left: 3px;
+  margin-inline-start: var(--nav-item-children-margin-start);
+  padding-inline-start: var(--nav-item-children-padding-start);
+  --nav-indentation-guide-width: 1px;
+  --nav-indentation-guide-color: color-mix(in srgb, var(--folder-color,var(--cn-ui-accent)) 44%, transparent) !important;
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .nav-files-container .nav-folder:not(.mod-root) > .nav-folder-children:has(.nav-file-title.is-active) {
+  --nav-indentation-guide-color: color-mix(in srgb, var(--folder-color,var(--cn-ui-accent)) 75%, transparent) !important;
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .nav-files-container .nav-folder:not(.mod-root) > .nav-folder-children .nav-folder-title:not(:hover,:focus-visible,.is-active,.is-selected,.is-being-renamed,.is-being-dragged,.is-drag-over,.is-being-dropped,.has-focus) {
+  color: color-mix(in srgb, var(--folder-color,var(--cn-ui-accent)) 80%, var(--cn-ui-text)) !important;
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-ribbon:not(.is-collapsed) {
+  box-shadow: inset -1px 0 color-mix(in srgb, var(--cn-ui-accent) 25%, transparent);
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-ribbon .side-dock-ribbon-action:not(:hover,:focus-visible,.is-active) {
+  color: var(--cn-ui-accent);
+  border-radius: 0;
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-ribbon .side-dock-ribbon-action:is(:hover,:focus-visible,.is-active) {
+  background-color: color-mix(in srgb, var(--cn-ui-primary) 14%, var(--cn-ui-surface)) !important;
+  color: var(--cn-ui-primary) !important;
+  box-shadow: inset 2px 0 var(--cn-ui-primary);
+  border-radius: 0;
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header:not(.is-active,:hover,.is-dragging,.is-being-dragged) {
+  background-color: var(--cn-ui-raised) !important;
+  box-shadow: inset 0 0 0 1px var(--cn-ui-border) !important;
+  clip-path: var(--clip-m);
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active,:hover) .workspace-tab-header-inner-title {
+  color: var(--cn-ui-text);
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container {
+  box-shadow: inset 0 -1px var(--cn-ui-border);
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-sidedock-vault-profile {
+  background-color: color-mix(in srgb, var(--cn-ui-surface) 75%, transparent);
+  box-shadow: inset 0 1px var(--cn-ui-border);
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .status-bar {
+  background-color: var(--cn-ui-surface) !important;
+  color: var(--cn-ui-text) !important;
+  box-shadow: inset 0 1px var(--cn-ui-accent);
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .status-bar .status-bar-item:not(:hover) {
+  color: var(--cn-ui-text) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .status-bar .status-bar-item:not(:hover) .svg-icon {
+  color: var(--cn-ui-accent);
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .status-bar .status-bar-item + .status-bar-item {
+  box-shadow: inset 1px 0 var(--cn-ui-border);
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .status-bar .status-bar-item:focus-visible {
+  outline: 1px solid var(--cn-ui-accent);
+  outline-offset: -2px;
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal).cn-interface-full-hud :is(.nav-files-container > div > .nav-folder:not(.mod-root), .nav-folder.mod-root > .nav-folder-children > .nav-folder) > .nav-folder-title:not(:hover,:focus-visible,.is-active,.is-selected,.is-being-renamed,.is-being-dragged,.is-drag-over,.is-being-dropped,.has-focus) {
+  background-color: color-mix(in srgb, var(--cn-sector-color) 12%, var(--cn-ui-surface)) !important;
+  box-shadow: inset 3px 0 var(--cn-sector-color), inset 0 0 0 1px color-mix(in srgb, var(--cn-sector-color) 60%, transparent);
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal).cn-interface-full-hud .workspace-ribbon .side-dock-ribbon-action:not(:hover,:focus-visible,.is-active) {
+  background-color: var(--cn-ui-raised);
+  box-shadow: inset 0 0 0 1px var(--cn-ui-border);
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal).cn-interface-full-hud .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header:not(.is-active,:hover,.is-dragging,.is-being-dragged) {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cn-ui-accent) 65%, transparent) !important;
+}
+
+/* #endregion */
+
+/* #region STRUCTURAL REFINEMENT — 0.9.2 */
+/* Tint the existing sidebar surface; do not introduce a wrapper or alter layout. */
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace > .workspace-split:is(.mod-left-split,.mod-right-split):not(.is-sidedock-collapsed) {
+  background-color: color-mix(in srgb, var(--cn-ui-surface) 30%, transparent) !important;
+}
+
+/* Native resize handles retain their position, width, height and hit area. */
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-split:is(.mod-left-split,.mod-right-split):not(.is-sidedock-collapsed) > .workspace-leaf-resize-handle {
+  --divider-color: color-mix(in srgb, var(--cn-ui-accent) 36%, var(--cn-ui-surface));
+  --divider-color-hover: color-mix(in srgb, var(--cn-ui-accent) 80%, var(--cn-ui-surface));
+  border-color: var(--divider-color);
+  border-top: 0;
+  background-image: linear-gradient(var(--cn-ui-accent), var(--cn-ui-accent));
+  background-size: 2px 28px;
+  background-repeat: no-repeat;
+}
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-split.mod-left-split:not(.is-sidedock-collapsed) > .workspace-leaf-resize-handle {
+  background-position: right center;
+}
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-split.mod-right-split:not(.is-sidedock-collapsed) > .workspace-leaf-resize-handle {
+  background-position: left center;
+}
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-split:is(.mod-left-split,.mod-right-split):not(.is-sidedock-collapsed) > .workspace-leaf-resize-handle:is(:hover,:active) {
+  border-color: var(--divider-color-hover);
+}
+
+/* Folder counts: keep the actual native/plugin value; only refine its paint.
+   ::after support deliberately does not set content or affect positioning. */
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) :is(.nav-files-container > div > .nav-folder:not(.mod-root), .nav-folder.mod-root > .nav-folder-children > .nav-folder) > .nav-folder-title:not(:hover,:focus-visible,.is-active,.is-selected,.is-being-renamed,.is-being-dragged,.is-drag-over,.is-being-dropped,.has-focus) :is(.tree-item-flair,.nav-folder-count,.nav-folder-title-count),
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) :is(.nav-files-container > div > .nav-folder:not(.mod-root), .nav-folder.mod-root > .nav-folder-children > .nav-folder) > .nav-folder-title:not(:hover,:focus-visible,.is-active,.is-selected,.is-being-renamed,.is-being-dragged,.is-drag-over,.is-being-dropped,.has-focus)::after {
+  background-color: transparent !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Preserve the current ribbon, tab and vault-profile geometry. */
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-ribbon:not(.is-collapsed) {
+  box-shadow: inset -1px 0 color-mix(in srgb, var(--cn-ui-accent) 30%, transparent);
+}
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-sidedock-vault-profile {
+  box-shadow: inset 0 1px color-mix(in srgb, var(--cn-ui-accent) 32%, var(--cn-ui-surface));
+}
+/* #endregion */
+
+
+/* #region INTERFACE CONSISTENCY — 0.9.3 */
+/* Right-side headings use native panel headers where available. */
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-split.mod-right-split .workspace-leaf-content:is([data-type="backlink"],[data-type="outgoing-link"],[data-type="outline"],[data-type="tag"],[data-type="all-properties"],[data-type="file-properties"],[data-type="bookmarks"]) .nav-header {
+  background-color: color-mix(in srgb, var(--cn-ui-surface) 60%, transparent);
+  box-shadow: inset 0 -1px var(--cn-ui-border);
+}
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-split.mod-right-split .workspace-leaf-content[data-type="backlink"] .nav-header { --cn-sidebar-label: "BACKLINKS"; }
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-split.mod-right-split .workspace-leaf-content[data-type="outgoing-link"] .nav-header { --cn-sidebar-label: "OUTGOING LINKS"; }
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-split.mod-right-split .workspace-leaf-content[data-type="outline"] .nav-header { --cn-sidebar-label: "OUTLINE"; }
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-split.mod-right-split .workspace-leaf-content[data-type="tag"] .nav-header { --cn-sidebar-label: "TAGS"; }
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-split.mod-right-split .workspace-leaf-content[data-type="all-properties"] .nav-header { --cn-sidebar-label: "ALL PROPERTIES"; }
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-split.mod-right-split .workspace-leaf-content[data-type="file-properties"] .nav-header { --cn-sidebar-label: "FILE PROPERTIES"; }
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-split.mod-right-split .workspace-leaf-content[data-type="bookmarks"] .nav-header { --cn-sidebar-label: "BOOKMARKS"; }
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-split.mod-right-split .workspace-leaf-content:is([data-type="backlink"],[data-type="outgoing-link"],[data-type="outline"],[data-type="tag"],[data-type="all-properties"],[data-type="file-properties"],[data-type="bookmarks"]) .nav-header::before,
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal):not(.cybernetic-calendar-classic) .workspace-split.mod-right-split #calendar-container::before {
+  content: var(--cn-sidebar-label);
+  display: block;
+  color: var(--cn-ui-accent);
+  font-size: var(--font-ui-smaller, 12px);
+  font-weight: 600;
+  letter-spacing: .10em;
+  text-align: start;
+  padding: 6px 8px 8px 17px;
+  background-image: linear-gradient(var(--cn-ui-accent),var(--cn-ui-accent));
+  background-size: 2px 12px;
+  background-position: left 8px center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal):not(.cybernetic-calendar-classic) .workspace-split.mod-right-split #calendar-container {
+  --cn-sidebar-label: "CALENDAR //";
+}
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal):not(.cybernetic-calendar-classic) .workspace-split.mod-right-split #calendar-container::before {
+  margin-block-end: 8px;
+  border-block-end: 1px solid var(--cn-ui-border);
+}
+/* A stepped top rule echoes Data Directory, without changing vault controls. */
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-sidedock-vault-profile {
+  box-shadow: none;
+  background-image: var(--cn-directory-rule-image);
+  background-size: var(--cn-directory-rule-size);
+  background-position: left top, left var(--cn-directory-rule-start) top, right top var(--cn-directory-rule-depth);
+  background-repeat: no-repeat;
+  /* Reserve actual space below the stepped rule even with a fixed native footer. */
+  padding-block-start: calc(var(--cn-directory-rule-cut) + 15px);
+  padding-block-end: 10px;
+  box-sizing: border-box;
+  height: auto;
+  min-height: 62px;
+  flex-shrink: 0;
+}
+/* Only main Markdown scrollbars: keep native size and hidden-scrollbar settings. */
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal):not(.cybrcore-hide-scrollbars) .mod-root .workspace-leaf-content[data-type="markdown"] :is(.view-content,.markdown-preview-view,.cm-scroller)::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--cn-ui-primary) 60%, var(--cn-ui-surface)) !important;
+}
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal):not(.cybrcore-hide-scrollbars) .mod-root .workspace-leaf-content[data-type="markdown"] :is(.view-content,.markdown-preview-view,.cm-scroller)::-webkit-scrollbar-thumb:hover {
+  background: var(--cn-ui-primary) !important;
+}
+/* #endregion */
+
+/* #region HIERARCHY REFINEMENT — 0.9.9 */
+/* Repaint only the native folder disclosure SVG; keep its element and hit target.
+   Mask assets are monochrome vectors, not gradients. Iconize siblings are untouched. */
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] {
+  --cn-marker-sector-outline: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%221%202%2016%2012%22%3E%3Cpath%20d%3D%22M6%204%20H16%20L12%2012%20H2Z%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22miter%22%2F%3E%3C%2Fsvg%3E");
+  --cn-marker-sector-solid: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%221%202%2016%2012%22%3E%3Cpath%20d%3D%22M6%204%20H16%20L12%2012%20H2Z%22%20fill%3D%22white%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22miter%22%2F%3E%3C%2Fsvg%3E");
+  --cn-marker-diamond: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%222%202%2012%2012%22%3E%3Cpath%20d%3D%22M8%203%20L13%208%20L8%2013%20L3%208Z%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%2F%3E%3C%2Fsvg%3E");
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title > .collapse-icon > svg.svg-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  background-color: currentColor !important;
+  mask: var(--cn-marker-sector-solid) center / contain no-repeat;
+  transform: none !important;
+}
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title > .collapse-icon > svg.svg-icon > * {
+  opacity: 0 !important;
+}
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root).is-collapsed > .nav-folder-title > .collapse-icon > svg.svg-icon,
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title > .collapse-icon.is-collapsed > svg.svg-icon,
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title[aria-expanded="false"] > .collapse-icon > svg.svg-icon,
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title > .collapse-icon[aria-expanded="false"] > svg.svg-icon {
+  mask-image: var(--cn-marker-sector-outline);
+}
+
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-file-title:not(.is-being-renamed,.is-being-dragged):not(:has([contenteditable="true"],input))::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 12px;
+  width: 12px;
+  height: 12px;
+  align-self: center;
+  margin-inline-end: 5px;
+  vertical-align: middle;
+  background-color: var(--cn-diamond-color, var(--folder-color, var(--cn-ui-accent)));
+  mask: var(--cn-marker-diamond) center / contain no-repeat;
+  pointer-events: none;
+}
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] :is(.nav-files-container > div > .nav-file, .nav-folder.mod-root > .nav-folder-children > .nav-file) > .nav-file-title {
+  --cn-diamond-color: var(--cn-ui-accent);
+}
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-file-title:is(:hover,.is-active,.is-selected) {
+  --cn-diamond-color: currentColor;
+}
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] :is(.nav-files-container > div > .nav-file, .nav-folder.mod-root > .nav-folder-children > .nav-file) > .nav-file-title:is(:hover,.is-active,.is-selected) {
+  --cn-diamond-color: currentColor;
+}
+/* 0.9.13: native tree arrows may be absolutely positioned or use negative
+   margins and inline indentation. Place the disclosure back in normal flow;
+   nested indentation remains on .nav-folder-children, not the title row. */
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title:has(> .collapse-icon) {
+  display: flex !important;
+  align-items: center;
+  padding-inline-start: 4px !important;
+}
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title > .collapse-icon {
+  --cn-sector-inset: 0px;
+  --cn-sector-icon-gap: 6px;
+  --cn-sector-slot: calc(18px + var(--cn-sector-inset) + var(--cn-sector-icon-gap));
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  order: -1;
+  box-sizing: border-box;
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 0 0 var(--cn-sector-slot) !important;
+  width: var(--cn-sector-slot) !important;
+  min-width: var(--cn-sector-slot) !important;
+  max-width: var(--cn-sector-slot) !important;
+  padding-inline: var(--cn-sector-inset) var(--cn-sector-icon-gap) !important;
+  margin: 0 !important;
+}
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] :is(.nav-files-container > div > .nav-folder:not(.mod-root), .nav-folder.mod-root > .nav-folder-children > .nav-folder) > .nav-folder-title > .collapse-icon {
+  --cn-sector-inset: 4px;
+}
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title > .collapse-icon > svg.svg-icon {
+  position: static !important;
+  margin: 0 !important;
+  min-width: 18px;
+  max-width: 18px;
+}
+/* Cover both direct-sibling and title-contained Iconize markup, even if an
+   inline negative leading margin was used to compensate the native arrow. */
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title:has(> .collapse-icon) > .nav-folder-title-content,
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title:has(> .collapse-icon) > .iconize-icon,
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title:has(> .collapse-icon) > .nav-folder-title-content .iconize-icon {
+  margin-inline-start: 0 !important;
+}
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title > .iconize-icon,
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title > .nav-folder-title-content .iconize-icon {
+  flex-shrink: 0;
+}
+/* #endregion */

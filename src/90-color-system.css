@@ -1,0 +1,197 @@
+
+
+/* #region CYBERNETIC COLOR SYSTEM — 0.6.0 */
+
+/* Default mode retains all 0.5.8 visual values and legacy controls. */
+
+body.theme-dark.cn-scheme-netrunner {
+  --cn-primary: #29BECC; --cn-secondary: #30F291; --cn-tertiary: #A6E5ED;
+  --cn-background: #04090C; --cn-ambient-top: #102B35;
+  --cn-heading-four: #E3CC71; --cn-heading-five: #9FADFA;
+  --cn-landing-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 80'%3E%3Cg fill='%2330F291'%3E%3Cpath d='M8 9H49L51 10.6H9.6V30L8 28.4Z M8 51.6L9.6 50V69.4H51L49 71H8Z M189 10.6L191 9H232V28.4L230.4 30V10.6Z M189 69.4H230.4V50L232 51.6V71H191Z'/%3E%3C/g%3E%3Cg fill='none' stroke='%2330F291' stroke-width='1.5' stroke-linejoin='miter'%3E%3Cpath d='M93 9H147L164 26V54L147 71H93L76 54V26Z'/%3E%3Cpath d='M109 9L112 12H128L131 9 M109 71L112 68H128L131 71'/%3E%3Cpath d='M49 40H74 M166 40H191' stroke-dasharray='3.2 3.8'/%3E%3C/g%3E%3Cpath d='M99 21H141L154 34V46L141 59H99L86 46V34Z' fill='none' stroke='%2329BECC' stroke-width='1.35'/%3E%3Cpath d='M103 30.5H137L144 37.5V42.5L137 49.5H103L96 42.5V37.5Z' fill='%2329BECC'/%3E%3C/svg%3E");
+}
+
+body.theme-dark.cn-scheme-arasaka {
+  --cn-primary: #F04444; --cn-secondary: #D3D7DF; --cn-tertiary: #E09A85;
+  --cn-background: #070708; --cn-ambient-top: #301014;
+  --cn-heading-four: #E4C37C; --cn-heading-five: #C8A6D8;
+  --cn-landing-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 80'%3E%3Cg fill='%23D3D7DF'%3E%3Cpath d='M8 9H49L51 10.6H9.6V30L8 28.4Z M8 51.6L9.6 50V69.4H51L49 71H8Z M189 10.6L191 9H232V28.4L230.4 30V10.6Z M189 69.4H230.4V50L232 51.6V71H191Z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23D3D7DF' stroke-width='1.5' stroke-linejoin='miter'%3E%3Cpath d='M93 9H147L164 26V54L147 71H93L76 54V26Z'/%3E%3Cpath d='M109 9L112 12H128L131 9 M109 71L112 68H128L131 71'/%3E%3Cpath d='M49 40H74 M166 40H191' stroke-dasharray='3.2 3.8'/%3E%3C/g%3E%3Cpath d='M99 21H141L154 34V46L141 59H99L86 46V34Z' fill='none' stroke='%23F04444' stroke-width='1.35'/%3E%3Cpath d='M103 30.5H137L144 37.5V42.5L137 49.5H103L96 42.5V37.5Z' fill='%23F04444'/%3E%3C/svg%3E");
+}
+
+body.theme-dark.cn-scheme-militech {
+  --cn-primary: #E5C451; --cn-secondary: #91AD8B; --cn-tertiary: #EACDA0;
+  --cn-background: #090B08; --cn-ambient-top: #292719;
+  --cn-heading-four: #EACDA0; --cn-heading-five: #BAC4A3;
+  --cn-landing-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 80'%3E%3Cg fill='%2391AD8B'%3E%3Cpath d='M8 9H49L51 10.6H9.6V30L8 28.4Z M8 51.6L9.6 50V69.4H51L49 71H8Z M189 10.6L191 9H232V28.4L230.4 30V10.6Z M189 69.4H230.4V50L232 51.6V71H191Z'/%3E%3C/g%3E%3Cg fill='none' stroke='%2391AD8B' stroke-width='1.5' stroke-linejoin='miter'%3E%3Cpath d='M93 9H147L164 26V54L147 71H93L76 54V26Z'/%3E%3Cpath d='M109 9L112 12H128L131 9 M109 71L112 68H128L131 71'/%3E%3Cpath d='M49 40H74 M166 40H191' stroke-dasharray='3.2 3.8'/%3E%3C/g%3E%3Cpath d='M99 21H141L154 34V46L141 59H99L86 46V34Z' fill='none' stroke='%23E5C451' stroke-width='1.35'/%3E%3Cpath d='M103 30.5H137L144 37.5V42.5L137 49.5H103L96 42.5V37.5Z' fill='%23E5C451'/%3E%3C/svg%3E");
+}
+
+body.theme-dark.cn-scheme-cyber-goth {
+  --cn-primary: #C17CEB; --cn-secondary: #F064A0; --cn-tertiary: #73D9D0;
+  --cn-background: #09060D; --cn-ambient-top: #28132E;
+  --cn-heading-four: #F2C97C; --cn-heading-five: #B7A7FF;
+  --cn-landing-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 80'%3E%3Cg fill='%23F064A0'%3E%3Cpath d='M8 9H49L51 10.6H9.6V30L8 28.4Z M8 51.6L9.6 50V69.4H51L49 71H8Z M189 10.6L191 9H232V28.4L230.4 30V10.6Z M189 69.4H230.4V50L232 51.6V71H191Z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23F064A0' stroke-width='1.5' stroke-linejoin='miter'%3E%3Cpath d='M93 9H147L164 26V54L147 71H93L76 54V26Z'/%3E%3Cpath d='M109 9L112 12H128L131 9 M109 71L112 68H128L131 71'/%3E%3Cpath d='M49 40H74 M166 40H191' stroke-dasharray='3.2 3.8'/%3E%3C/g%3E%3Cpath d='M99 21H141L154 34V46L141 59H99L86 46V34Z' fill='none' stroke='%23C17CEB' stroke-width='1.35'/%3E%3Cpath d='M103 30.5H137L144 37.5V42.5L137 49.5H103L96 42.5V37.5Z' fill='%23C17CEB'/%3E%3C/svg%3E");
+}
+
+body.theme-dark.cn-scheme-ghost {
+  --cn-primary: #D5D9E2; --cn-secondary: #91A6B8; --cn-tertiary: #B1D7CA;
+  --cn-background: #07090C; --cn-ambient-top: #212730;
+  --cn-heading-four: #E1D2B0; --cn-heading-five: #B9B2D0;
+  --cn-landing-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 80'%3E%3Cg fill='%2391A6B8'%3E%3Cpath d='M8 9H49L51 10.6H9.6V30L8 28.4Z M8 51.6L9.6 50V69.4H51L49 71H8Z M189 10.6L191 9H232V28.4L230.4 30V10.6Z M189 69.4H230.4V50L232 51.6V71H191Z'/%3E%3C/g%3E%3Cg fill='none' stroke='%2391A6B8' stroke-width='1.5' stroke-linejoin='miter'%3E%3Cpath d='M93 9H147L164 26V54L147 71H93L76 54V26Z'/%3E%3Cpath d='M109 9L112 12H128L131 9 M109 71L112 68H128L131 71'/%3E%3Cpath d='M49 40H74 M166 40H191' stroke-dasharray='3.2 3.8'/%3E%3C/g%3E%3Cpath d='M99 21H141L154 34V46L141 59H99L86 46V34Z' fill='none' stroke='%23D5D9E2' stroke-width='1.35'/%3E%3Cpath d='M103 30.5H137L144 37.5V42.5L137 49.5H103L96 42.5V37.5Z' fill='%23D5D9E2'/%3E%3C/svg%3E");
+}
+
+body.theme-dark.cn-scheme-amber-terminal {
+  --cn-primary: #FFB454; --cn-secondary: #E8CE86; --cn-tertiary: #A8CB83;
+  --cn-background: #0B0805; --cn-ambient-top: #302113;
+  --cn-heading-four: #F7DB9A; --cn-heading-five: #CEAD8C;
+  --cn-landing-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 80'%3E%3Cg fill='%23E8CE86'%3E%3Cpath d='M8 9H49L51 10.6H9.6V30L8 28.4Z M8 51.6L9.6 50V69.4H51L49 71H8Z M189 10.6L191 9H232V28.4L230.4 30V10.6Z M189 69.4H230.4V50L232 51.6V71H191Z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23E8CE86' stroke-width='1.5' stroke-linejoin='miter'%3E%3Cpath d='M93 9H147L164 26V54L147 71H93L76 54V26Z'/%3E%3Cpath d='M109 9L112 12H128L131 9 M109 71L112 68H128L131 71'/%3E%3Cpath d='M49 40H74 M166 40H191' stroke-dasharray='3.2 3.8'/%3E%3C/g%3E%3Cpath d='M99 21H141L154 34V46L141 59H99L86 46V34Z' fill='none' stroke='%23FFB454' stroke-width='1.35'/%3E%3Cpath d='M103 30.5H137L144 37.5V42.5L137 49.5H103L96 42.5V37.5Z' fill='%23FFB454'/%3E%3C/svg%3E");
+}
+
+body.theme-dark.cn-scheme-white-protocol {
+  --cn-primary: #E9E5DC; --cn-secondary: #D8B66A; --cn-tertiary: #9CB9CB;
+  --cn-background: #09090B; --cn-ambient-top: #292721;
+  --cn-heading-four: #F2D899; --cn-heading-five: #C4B6D8;
+  --cn-landing-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 80'%3E%3Cg fill='%23D8B66A'%3E%3Cpath d='M8 9H49L51 10.6H9.6V30L8 28.4Z M8 51.6L9.6 50V69.4H51L49 71H8Z M189 10.6L191 9H232V28.4L230.4 30V10.6Z M189 69.4H230.4V50L232 51.6V71H191Z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23D8B66A' stroke-width='1.5' stroke-linejoin='miter'%3E%3Cpath d='M93 9H147L164 26V54L147 71H93L76 54V26Z'/%3E%3Cpath d='M109 9L112 12H128L131 9 M109 71L112 68H128L131 71'/%3E%3Cpath d='M49 40H74 M166 40H191' stroke-dasharray='3.2 3.8'/%3E%3C/g%3E%3Cpath d='M99 21H141L154 34V46L141 59H99L86 46V34Z' fill='none' stroke='%23E9E5DC' stroke-width='1.35'/%3E%3Cpath d='M103 30.5H137L144 37.5V42.5L137 49.5H103L96 42.5V37.5Z' fill='%23E9E5DC'/%3E%3C/svg%3E");
+}
+
+body.theme-dark.cn-scheme-custom {
+  --cn-primary: var(--cn-custom-primary, #F24848);
+  --cn-secondary: var(--cn-custom-secondary, #29BECC);
+  --cn-tertiary: var(--cn-custom-tertiary, #30F291);
+  --cn-background: #050609;
+  --cn-ambient-top: var(--cn-custom-background, #39151D);
+  --cn-heading-four: color-mix(in srgb, var(--cn-primary) 48%, #F2D230);
+  --cn-heading-five: color-mix(in srgb, var(--cn-secondary) 45%, #C79AF4);
+}
+
+body.theme-dark:is(.cn-scheme-netrunner, .cn-scheme-arasaka, .cn-scheme-militech, .cn-scheme-cyber-goth, .cn-scheme-ghost, .cn-scheme-amber-terminal, .cn-scheme-white-protocol, .cn-scheme-custom) {
+  --cybr-p0: var(--cn-primary); --cybr-p1: color-mix(in srgb, var(--cn-primary) 40%, transparent); --cybr-p2: color-mix(in srgb, var(--cn-primary) 20%, transparent);
+  --cybr-s0: var(--cn-secondary); --cybr-s1: color-mix(in srgb, var(--cn-secondary) 40%, transparent); --cybr-s2: color-mix(in srgb, var(--cn-secondary) 20%, transparent);
+  --cybr-t0: var(--cn-tertiary); --cybr-t1: color-mix(in srgb, var(--cn-tertiary) 40%, transparent); --cybr-t2: color-mix(in srgb, var(--cn-tertiary) 20%, transparent);
+  --cybr-no0: var(--cn-background); --cybr-no1: color-mix(in srgb, var(--cn-background) 96%, var(--cn-secondary)); --cybr-no2: color-mix(in srgb, var(--cn-background) 92%, var(--cn-secondary));
+  --cybr-h1: var(--cybr-p0); --cybr-h2: var(--cybr-s0); --cybr-h3: var(--cybr-t0); --cybr-h4: var(--cn-heading-four); --cybr-h5: var(--cn-heading-five); --cybr-h6: #9BA5B5;
+  --cybr-prop0: var(--cybr-p0); --cybr-prop1: var(--cybr-p1); --cybr-prop2: var(--cybr-p2);
+  --cybr-bq0: var(--cybr-s0); --cybr-bq2: var(--cybr-s2);
+  --cybr-hr: var(--cybr-p0); --cybr-status-bg: var(--cybr-p0); --cybr-caret: var(--cybr-t0);
+  --cybr-hover-fg: var(--cybr-s0); --cybr-hover-bg: var(--cybr-s2);
+  --cn-ambient-mid: color-mix(in srgb, var(--cn-ambient-top) 30%, var(--cn-background));
+  --cn-ambient-base: var(--cn-background);
+  --cn-color-inline-code: color-mix(in srgb, var(--cn-secondary) 70%, #e6eaf2);
+  --cn-color-syntax-keyword: var(--cn-heading-five);
+  --cn-color-syntax-function: color-mix(in srgb, var(--cn-secondary) 82%, #e6eaf2);
+  --cn-color-syntax-string: color-mix(in srgb, var(--cn-tertiary) 75%, #e6eaf2);
+  --cn-color-syntax-operator: color-mix(in srgb, var(--cn-primary) 75%, #e6eaf2);
+  --cn-color-syntax-comment: color-mix(in srgb, var(--cn-secondary) 38%, #9ba5b5);
+  --cn-color-graph-node: color-mix(in srgb, var(--cn-secondary) 87%, #e6eaf2);
+  --cn-color-graph-edge: color-mix(in srgb, var(--cn-secondary) 40%, var(--cn-background));
+  --cn-color-graph-attachment: var(--cn-heading-five);
+  --cn-color-graph-surface: color-mix(in srgb, var(--cn-secondary) 3%, var(--cn-background));
+  --cn-color-graph-grid: color-mix(in srgb, var(--cn-secondary) 12%, var(--cn-background));
+  --cn-color-graph-grid-major: color-mix(in srgb, var(--cn-secondary) 20%, var(--cn-background));
+  --cn-color-graph-panel: color-mix(in srgb, var(--cn-secondary) 9%, var(--cn-background));
+  --cn-color-graph-border: color-mix(in srgb, var(--cn-secondary) 32%, var(--cn-background));
+  --cn-color-document-panel: color-mix(in srgb, var(--cn-secondary) 6%, var(--cn-background));
+  --cn-color-inline-panel: color-mix(in srgb, var(--cn-secondary) 15%, var(--cn-background));
+  --cn-color-inline-border: color-mix(in srgb, var(--cn-secondary) 35%, var(--cn-background));
+  --cn-color-surface: color-mix(in srgb, var(--cn-secondary) 5%, var(--cn-background));
+  --cn-color-ui-surface: color-mix(in srgb, var(--cn-secondary) 4%, var(--cn-background));
+  --cn-color-ui-raised: color-mix(in srgb, var(--cn-secondary) 8%, var(--cn-background));
+  --cn-color-ui-field: color-mix(in srgb, var(--cn-secondary) 14%, var(--cn-background));
+  --cn-color-settings-sidebar: color-mix(in srgb, var(--cn-secondary) 3%, var(--cn-background));
+  --cn-color-canvas-surface: color-mix(in srgb, var(--cn-secondary) 3%, var(--cn-background));
+  --cn-color-canvas-control: color-mix(in srgb, var(--cn-secondary) 8%, var(--cn-background));
+  --cn-color-registry-border: color-mix(in srgb, var(--cn-secondary) 30%, var(--cn-background));
+  --cn-color-registry-card-border: color-mix(in srgb, var(--cn-secondary) 28%, var(--cn-background));
+  --cn-color-registry-grid: color-mix(in srgb, var(--cn-secondary) 22%, var(--cn-background));
+  --cn-color-registry-heading: color-mix(in srgb, var(--cn-secondary) 15%, var(--cn-background));
+  --cn-color-registry-heading-hover: color-mix(in srgb, var(--cn-secondary) 22%, var(--cn-background));
+  --cn-color-registry-row-hover: color-mix(in srgb, var(--cn-secondary) 13%, var(--cn-background));
+  --cn-color-registry-active: color-mix(in srgb, var(--cn-secondary) 18%, var(--cn-background));
+  --cn-color-registry-cover: color-mix(in srgb, var(--cn-secondary) 9%, var(--cn-background));
+  --cn-color-registry-toolbar: color-mix(in srgb, var(--cn-secondary) 7%, var(--cn-background));
+  --cn-color-registry-surface: color-mix(in srgb, var(--cn-secondary) 4%, var(--cn-background));
+  --cn-color-registry-row-alt: color-mix(in srgb, var(--cn-secondary) 7%, var(--cn-background));
+  --cn-color-calendar-hover: color-mix(in srgb, var(--cn-secondary) 19%, var(--cn-background));
+  --cn-color-canvas-cyan-14: color-mix(in srgb, var(--cn-secondary) 14%, transparent);
+  --cn-color-canvas-cyan-22: color-mix(in srgb, var(--cn-secondary) 22%, transparent);
+  --cn-color-canvas-cyan-24: color-mix(in srgb, var(--cn-secondary) 24%, transparent);
+  --cn-color-canvas-cyan-38: color-mix(in srgb, var(--cn-secondary) 38%, transparent);
+  --cn-color-canvas-cyan-7: color-mix(in srgb, var(--cn-secondary) 7%, transparent);
+  --cn-color-canvas-red-4: color-mix(in srgb, var(--cn-primary) 4%, transparent);
+  --cn-color-canvas-red-72: color-mix(in srgb, var(--cn-primary) 72%, transparent);
+  --cn-color-canvas-red-8: color-mix(in srgb, var(--cn-primary) 8%, transparent);
+}
+
+body.theme-dark:is(.cn-scheme-netrunner, .cn-scheme-arasaka, .cn-scheme-militech, .cn-scheme-cyber-goth, .cn-scheme-ghost, .cn-scheme-amber-terminal, .cn-scheme-white-protocol, .cn-scheme-custom) .markdown-source-view.mod-cm6 .HyperMD-codeblock :is(.cm-comment) { color: var(--cn-color-syntax-comment) !important; }
+body.theme-dark:is(.cn-scheme-netrunner, .cn-scheme-arasaka, .cn-scheme-militech, .cn-scheme-cyber-goth, .cn-scheme-ghost, .cn-scheme-amber-terminal, .cn-scheme-white-protocol, .cn-scheme-custom) .markdown-source-view.mod-cm6 .HyperMD-codeblock :is(.cm-keyword,.cm-atom,.cm-builtin) { color: var(--cn-color-syntax-keyword); }
+body.theme-dark:is(.cn-scheme-netrunner, .cn-scheme-arasaka, .cn-scheme-militech, .cn-scheme-cyber-goth, .cn-scheme-ghost, .cn-scheme-amber-terminal, .cn-scheme-white-protocol, .cn-scheme-custom) .markdown-source-view.mod-cm6 .HyperMD-codeblock :is(.cm-def,.cm-variable,.cm-variable-2,.cm-property,.cm-type) { color: var(--cn-color-syntax-function); }
+body.theme-dark:is(.cn-scheme-netrunner, .cn-scheme-arasaka, .cn-scheme-militech, .cn-scheme-cyber-goth, .cn-scheme-ghost, .cn-scheme-amber-terminal, .cn-scheme-white-protocol, .cn-scheme-custom) .markdown-source-view.mod-cm6 .HyperMD-codeblock :is(.cm-string,.cm-string-2) { color: var(--cn-color-syntax-string); }
+body.theme-dark:is(.cn-scheme-netrunner, .cn-scheme-arasaka, .cn-scheme-militech, .cn-scheme-cyber-goth, .cn-scheme-ghost, .cn-scheme-amber-terminal, .cn-scheme-white-protocol, .cn-scheme-custom) .markdown-source-view.mod-cm6 .HyperMD-codeblock .cm-operator { color: var(--cn-color-syntax-operator); }
+
+
+/* Independent ambient shape. Defaults match Crimson Horizon exactly. */
+body.theme-dark {
+  --cybernetic-ambient: linear-gradient(to bottom, var(--cn-ambient-top, #39151D) 0%, var(--cn-ambient-mid, #0D090F) 27.5%, var(--cn-ambient-base, #050609) 55%, var(--cn-ambient-base, #050609) 100%);
+}
+:where(body.theme-dark) { --cybr-wp-url: var(--cybernetic-ambient); }
+body.theme-dark.cn-gradient-diagonal {
+  --cybernetic-ambient: linear-gradient(135deg, var(--cn-ambient-top, #39151D) 0%, var(--cn-ambient-mid, #0D090F) 32%, var(--cn-ambient-base, #050609) 72%);
+}
+body.theme-dark.cn-gradient-radial {
+  --cybernetic-ambient: radial-gradient(ellipse at 50% 0%, var(--cn-ambient-top, #39151D) 0%, var(--cn-ambient-mid, #0D090F) 35%, var(--cn-ambient-base, #050609) 75%);
+}
+body.theme-dark.cn-gradient-solid { --cybernetic-ambient: linear-gradient(var(--cn-ambient-base, #050609), var(--cn-ambient-base, #050609)); }
+body.theme-dark.cn-gradient-dual {
+  --cybernetic-ambient: linear-gradient(135deg, var(--cn-ambient-top, #39151D) 0%, var(--cn-ambient-base, #050609) 52%, color-mix(in srgb, var(--cn-secondary, var(--cybr-s0)) 9%, var(--cn-ambient-base, #050609)) 100%);
+}
+body.theme-dark.cn-gradient-blackout { --cybernetic-ambient: linear-gradient(#000, #000); }
+/* Blackout must remain black even with reduced wallpaper intensity. Respect explicitly selected wallpaper and solid-background modes. */
+body.theme-dark.cn-gradient-blackout:is(.cybernetic-wp-local,.cybr-wp-samurai):not(.cybrcore-solid-bg)::before,
+body.theme-dark.cn-gradient-blackout:not([class*="cybr-wp-"]):not(.cybrcore-solid-bg)::before { opacity: 1; }
+/* #endregion */
+
+
+/* #region FOLDER COLOR SYSTEM — 0.9.23 */
+/* Independent from global theme schemes. Presets affect folder accents only.
+   Count folders rather than all tree items, including the native root placeholder.
+   Individual mode leaves all legacy classes and rules intact. */
+body.theme-dark {
+  --cn-folder-spectrum-1: #39F5A0;
+  --cn-folder-spectrum-2: #35D4E5;
+  --cn-folder-spectrum-3: #648CFF;
+  --cn-folder-spectrum-4: #FFAB61;
+  --cn-folder-spectrum-5: #C477FF;
+  --cn-folder-spectrum-6: #F8DF58;
+}
+body.theme-dark.cn-folder-palette-tactical {
+  --cn-folder-spectrum-1: #4EDBA5;
+  --cn-folder-spectrum-2: #46BCCB;
+  --cn-folder-spectrum-3: #6C91DE;
+  --cn-folder-spectrum-4: #DFA477;
+  --cn-folder-spectrum-5: #B38ADB;
+  --cn-folder-spectrum-6: #DCC765;
+}
+body.theme-dark.cn-folder-palette-cyberpunk {
+  --cn-folder-spectrum-1: #00F5A0;
+  --cn-folder-spectrum-2: #00D9ED;
+  --cn-folder-spectrum-3: #7080FF;
+  --cn-folder-spectrum-4: #FF935C;
+  --cn-folder-spectrum-5: #DA65F4;
+  --cn-folder-spectrum-6: #F5E642;
+}
+body.theme-dark.cn-folder-palette-original {
+  --cn-folder-spectrum-1: #30F291;
+  --cn-folder-spectrum-2: #29BECC;
+  --cn-folder-spectrum-3: #3061F2;
+  --cn-folder-spectrum-4: #F2A65A;
+  --cn-folder-spectrum-5: #A130F2;
+  --cn-folder-spectrum-6: #F2D230;
+}
+body.theme-dark:not(.cn-folder-palette-individual) .workspace-leaf-content[data-type="file-explorer"] :is(.nav-files-container > div > .nav-folder:nth-child(1 of .nav-folder:not(.mod-root)), .nav-files-container > div > .nav-folder.mod-root > .nav-folder-children > .nav-folder:nth-child(1 of .nav-folder:not(.mod-root))) { --folder-color: var(--cn-folder-spectrum-1); }
+body.theme-dark:not(.cn-folder-palette-individual) .workspace-leaf-content[data-type="file-explorer"] :is(.nav-files-container > div > .nav-folder:nth-child(2 of .nav-folder:not(.mod-root)), .nav-files-container > div > .nav-folder.mod-root > .nav-folder-children > .nav-folder:nth-child(2 of .nav-folder:not(.mod-root))) { --folder-color: var(--cn-folder-spectrum-2); }
+body.theme-dark:not(.cn-folder-palette-individual) .workspace-leaf-content[data-type="file-explorer"] :is(.nav-files-container > div > .nav-folder:nth-child(3 of .nav-folder:not(.mod-root)), .nav-files-container > div > .nav-folder.mod-root > .nav-folder-children > .nav-folder:nth-child(3 of .nav-folder:not(.mod-root))) { --folder-color: var(--cn-folder-spectrum-3); }
+body.theme-dark:not(.cn-folder-palette-individual) .workspace-leaf-content[data-type="file-explorer"] :is(.nav-files-container > div > .nav-folder:nth-child(4 of .nav-folder:not(.mod-root)), .nav-files-container > div > .nav-folder.mod-root > .nav-folder-children > .nav-folder:nth-child(4 of .nav-folder:not(.mod-root))) { --folder-color: var(--cn-folder-spectrum-4); }
+body.theme-dark:not(.cn-folder-palette-individual) .workspace-leaf-content[data-type="file-explorer"] :is(.nav-files-container > div > .nav-folder:nth-child(5 of .nav-folder:not(.mod-root)), .nav-files-container > div > .nav-folder.mod-root > .nav-folder-children > .nav-folder:nth-child(5 of .nav-folder:not(.mod-root))) { --folder-color: var(--cn-folder-spectrum-5); }
+body.theme-dark:not(.cn-folder-palette-individual) .workspace-leaf-content[data-type="file-explorer"] :is(.nav-files-container > div > .nav-folder:nth-child(6 of .nav-folder:not(.mod-root)), .nav-files-container > div > .nav-folder.mod-root > .nav-folder-children > .nav-folder:nth-child(6 of .nav-folder:not(.mod-root))) { --folder-color: var(--cn-folder-spectrum-6); }
+/* Match the native mobile count to its row accent, not the global muted flair. */
+body.theme-dark:not(.cn-folder-palette-individual):is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] :is(.nav-files-container > div > .nav-folder:nth-child(-n+6 of .nav-folder:not(.mod-root)), .nav-files-container > div > .nav-folder.mod-root > .nav-folder-children > .nav-folder:nth-child(-n+6 of .nav-folder:not(.mod-root))) > .nav-folder-title:not(:hover,:focus-visible,.is-active,.is-selected,.is-being-renamed,.is-being-dragged,.is-drag-over,.is-being-dropped,.has-focus) :is(.tree-item-flair,.nav-folder-count,.nav-folder-title-count,.nav-folder-title-content) { color: var(--folder-color, var(--cn-ui-accent)) !important; }
+/* #endregion */

@@ -1,0 +1,7 @@
+/* Cybernetic plugin integration: advanced-tables */
+body.theme-dark:not(.cn-plugins-classic) [data-type="advanced-tables-toolbar"] .advanced-tables-buttons > div > .title { color: var(--cn-pl-accent); text-decoration: none; box-shadow: inset 0 -1px var(--cn-pl-border); }
+body.theme-dark:not(.cn-plugins-classic) [data-type="advanced-tables-toolbar"] .nav-buttons-container::before { color: var(--cn-pl-muted); }
+body.theme-dark:not(.cn-plugins-classic) [data-type="advanced-tables-toolbar"] .nav-action-button { color: var(--cn-pl-accent); background-color: var(--cn-pl-raised); border-radius: 0; box-shadow: inset 0 0 0 1px var(--cn-pl-border); }
+body.theme-dark:not(.cn-plugins-classic) [data-type="advanced-tables-toolbar"] .nav-action-button:hover:not(.is-disabled) { color: var(--cybr-no0) !important; background-color: var(--cn-pl-accent) !important; }
+body.theme-dark:not(.cn-plugins-classic) [data-type="advanced-tables-toolbar"] .nav-action-button:focus-visible { outline: 1px solid var(--cn-pl-accent); outline-offset: -1px; }
+body.theme-dark:not(.cn-plugins-classic) .advanced-tables-csv-export textarea { color: var(--cn-pl-text); background-color: var(--cn-pl-surface); }

@@ -1,0 +1,125 @@
+/* #region CYBERNETIC NETRUNNER NETWORK — 0.2.0, 2026-12-06
+   Native graph and local graph. Obsidian's graph renderer consumes CSS colors;
+   no DOM assumptions about individual nodes, no JS, no changes to graph settings. */
+body.theme-dark:not(.cybernetic-graph-classic) {
+  --cn-graph-surface: var(--cn-color-graph-surface, #070B11);
+  --cn-graph-grid: var(--cn-color-graph-grid, #101C24);
+  --cn-graph-grid-major: var(--cn-color-graph-grid-major, #1B2C35);
+  --cn-graph-panel: var(--cn-color-graph-panel, #0B161E);
+  --cn-graph-border: var(--cn-color-graph-border, #24515B);
+  --cn-graph-note: var(--cn-color-graph-node, #55C4D0);
+  --cn-graph-edge: var(--cn-color-graph-edge, #365761);
+  --cn-graph-focus: var(--cybr-p0);
+  --cn-graph-tag: var(--cybr-gr0);
+  --cn-graph-attachment: var(--cn-color-graph-attachment, #B39AE7);
+  --cn-graph-unresolved: #D68D92;
+  --cn-graph-label: #D5D9E2;
+  --graph-node: var(--cn-graph-note);
+  --graph-line: var(--cn-graph-edge);
+  --graph-text: var(--cn-graph-label);
+  --graph-node-focused: var(--cn-graph-focus);
+  --graph-node-tag: var(--cn-graph-tag);
+  --graph-node-attachment: var(--cn-graph-attachment);
+  --graph-node-unresolved: var(--cn-graph-unresolved);
+  --cn-graph-grid-image:
+    linear-gradient(var(--cn-graph-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cn-graph-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--cn-graph-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cn-graph-grid) 1px, transparent 1px);
+}
+body.theme-dark.cybernetic-graph-no-grid:not(.cybernetic-graph-classic) {
+  --cn-graph-grid-image: none;
+}
+/* Native graph renderer's CSS color bridge. No opacity on the render canvas. */
+body.theme-dark:not(.cybernetic-graph-classic) .graph-view.color-fill { color: var(--graph-node); }
+body.theme-dark:not(.cybernetic-graph-classic) .graph-view.color-fill-focused { color: var(--graph-node-focused); }
+body.theme-dark:not(.cybernetic-graph-classic) .graph-view.color-fill-tag { color: var(--graph-node-tag); }
+body.theme-dark:not(.cybernetic-graph-classic) .graph-view.color-fill-attachment { color: var(--graph-node-attachment); }
+body.theme-dark:not(.cybernetic-graph-classic) .graph-view.color-fill-unresolved { color: var(--graph-node-unresolved); opacity: 1; }
+body.theme-dark:not(.cybernetic-graph-classic) .graph-view.color-line { color: var(--graph-line); }
+body.theme-dark:not(.cybernetic-graph-classic) .graph-view.color-text { color: var(--graph-text); }
+body.theme-dark:not(.cybernetic-graph-classic) .graph-view.color-fill-highlight { color: var(--cybr-gr0); }
+body.theme-dark:not(.cybernetic-graph-classic) .graph-view.color-line-highlight { color: var(--cybr-s0); }
+
+/* Fine, static HUD grid. Keep background on the graph's own surface, not on
+   global workspace elements or Obsidian Canvas. No overlay intercepts input. */
+body.theme-dark:not(.cybernetic-graph-classic) .workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) > .view-content {
+  --background-primary: var(--cn-graph-surface);
+  --background-secondary: var(--cn-graph-panel);
+  --text-normal: var(--cn-graph-label);
+  --text-muted: #9BAAB5;
+  --text-faint: #8293A0;
+  background-color: var(--cn-graph-surface) !important;
+  background-image: var(--cn-graph-grid-image);
+  background-size: 128px 128px, 128px 128px, 32px 32px, 32px 32px;
+  /* Shared origin: each major line coincides with every fourth minor line. */
+  background-position: 0 0;
+  background-repeat: repeat;
+}
+/* Graph render surface is normally transparent; explicitly remove CSS fills
+   while leaving the WebGL framebuffer and all input handling untouched. */
+body.theme-dark:not(.cybernetic-graph-classic) .workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) .graph-view:not([class*="color-"]) {
+  background-color: transparent !important;
+}
+body.theme-dark:not(.cybernetic-graph-classic) .workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) canvas {
+  background-color: transparent !important;
+}
+/* Controls: opaque enough for labels over the graph; no clipping or fixed size,
+   so native scrolling, popovers, mobile layout and hit targets remain intact. */
+body.theme-dark:not(.cybernetic-graph-classic) .graph-controls {
+  --background-primary: var(--cn-graph-panel);
+  --background-secondary: var(--cn-graph-panel);
+  --background-modifier-border: var(--cn-graph-border);
+  --background-modifier-border-hover: var(--cybr-s0);
+  --text-normal: var(--cn-graph-label);
+  --text-muted: #9BAAB5;
+  --text-faint: #8293A0;
+  --interactive-normal: #10232B;
+  --interactive-hover: #18323A;
+  --interactive-accent: var(--cybr-s0);
+  --interactive-accent-hover: var(--cybr-gr0);
+  background: var(--cn-graph-panel) !important;
+  border: 1px solid var(--cn-graph-border) !important;
+  border-top: 2px solid var(--cybr-s0) !important;
+  box-shadow: 0 6px 20px #0007;
+}
+body.theme-dark:not(.cybernetic-graph-classic) .graph-controls.is-close {
+  border-color: transparent !important;
+  border-top-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none;
+}
+body.theme-dark:not(.cybernetic-graph-classic) .graph-controls .tree-item-self {
+  color: var(--cybr-s0);
+}
+body.theme-dark:not(.cybernetic-graph-classic) .graph-controls .setting-item {
+  border-color: var(--cn-graph-border);
+}
+body.theme-dark:not(.cybernetic-graph-classic) .graph-controls .setting-item-name {
+  color: var(--cn-graph-label);
+}
+body.theme-dark:not(.cybernetic-graph-classic) .graph-controls .setting-item-description {
+  color: #9BAAB5 !important;
+}
+body.theme-dark:not(.cybernetic-graph-classic) .graph-controls :is(input[type="text"], input[type="search"], select) {
+  background-color: #101F28;
+  border-color: var(--cn-graph-border);
+  color: var(--cn-graph-label);
+}
+body.theme-dark:not(.cybernetic-graph-classic) .graph-controls .graph-controls-button {
+  color: var(--cybr-s0) !important;
+  border: 1px solid var(--cn-graph-border) !important;
+  background: var(--cn-graph-panel) !important;
+  clip-path: var(--clip-s);
+}
+body.theme-dark:not(.cybernetic-graph-classic) .graph-controls .graph-controls-button:hover {
+  color: var(--cybr-no0) !important;
+  background: var(--cybr-s0) !important;
+}
+body.theme-dark:not(.cybernetic-graph-classic) .graph-controls :is(button, input, select, .clickable-icon):focus-visible {
+  outline: 2px solid var(--cybr-s0);
+  outline-offset: -2px;
+}
+/* #endregion */
+
+

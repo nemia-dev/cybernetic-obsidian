@@ -1,0 +1,6 @@
+/* Cybernetic plugin integration: outliner */
+body.theme-dark:not(.cn-plugins-classic) .outliner-plugin-list-line { background-image: linear-gradient(to right, var(--cn-pl-border) 1px, transparent 1px); }
+body.theme-dark:not(.cn-plugins-classic) .outliner-plugin-list-line:hover { background-color: var(--cn-pl-accent); }
+body.theme-dark:not(.cn-plugins-classic) .outliner-plugin-dropping-line { background-color: color-mix(in srgb,var(--cn-pl-accent) 28%,transparent); }
+body.theme-dark:not(.cn-plugins-classic) .outliner-plugin-dragging-line { background-color: color-mix(in srgb,var(--cn-pl-accent) 14%,transparent); }
+body.theme-dark:not(.cn-plugins-classic) .outliner-plugin-drop-zone { background-color: var(--cn-pl-accent); }

@@ -1,0 +1,2 @@
+/* Cybernetic plugin integration: excalidraw */
+body.theme-dark:not(.cn-plugins-classic):not(.cn-excalidraw-classic) .excalidraw.theme--dark { --color-primary: var(--cn-pl-accent); --color-primary-darker: color-mix(in srgb,var(--cn-pl-accent) 78%,var(--cybr-no0)); --color-primary-darkest: color-mix(in srgb,var(--cn-pl-accent) 60%,var(--cybr-no0)); --color-primary-light: color-mix(in srgb,var(--cn-pl-accent) 20%,var(--cn-pl-surface)); --color-primary-contrast-offset: var(--cn-pl-accent); }

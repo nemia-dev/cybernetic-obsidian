@@ -1,0 +1,132 @@
+/* #region CYBERNETIC TYPOGRAPHY */
+body.theme-dark:not(.cybernetic-native-fonts) {
+  --cn-font-display: "Cybernetic Display", "Cybernetic Sans", sans-serif;
+  --cn-font-body: "Cybernetic Sans", sans-serif;
+  --cn-font-mono: "Cybernetic Mono", monospace;
+  --font-interface-theme: var(--cn-font-body);
+  --font-text-theme: var(--cn-font-body);
+  --font-monospace-theme: var(--cn-font-mono);
+}
+/* Rajdhani is the default; explicit existing profiles retain their behavior. */
+body.theme-dark:not(.cybernetic-native-fonts,.cn-type-original) {
+  --cn-font-system: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --cn-font-body: var(--cn-font-system);
+  --cn-font-display: var(--cn-font-body);
+  --cn-font-interface: var(--cn-font-system);
+  /* Explicit profile selection takes priority over an old native font override. */
+  --font-interface-theme: var(--cn-font-interface);
+  --font-text-theme: var(--cn-font-body);
+  --font-interface: var(--cn-font-interface);
+  --font-text: var(--cn-font-body);
+  --font-monospace: var(--cn-font-mono);
+}
+/* Default Rajdhani profile, independent of the effective color protocol. */
+body.theme-dark:not(.cybernetic-native-fonts,.cn-type-original,.cn-type-system,.cn-type-industrial,.cn-type-terminal) {
+  --cn-font-body: "Rajdhani", "Cybernetic Sans", var(--cn-font-system);
+  --cn-font-display: var(--cn-font-body);
+  --cn-font-interface: var(--cn-font-body);
+  --inline-title-weight: 600;
+  --h1-weight: 600;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+}
+body.theme-dark.cn-type-industrial:not(.cybernetic-native-fonts,.cn-type-original) {
+  --cn-font-body: "Cybernetic Sans", var(--cn-font-system);
+  --cn-font-display: var(--cn-font-body);
+  --cn-font-interface: var(--cn-font-body);
+}
+body.theme-dark.cn-type-terminal:not(.cybernetic-native-fonts,.cn-type-original) {
+  --cn-font-body: var(--cn-font-mono);
+  --cn-font-display: var(--cn-font-body);
+}
+/* Explicit reading font, independently of native font overrides on the pane.
+   Do not target source-mode Markdown or reset the font size/line height. */
+body.theme-dark:not(.cybernetic-native-fonts,.cn-type-original) :is(.markdown-preview-view,.markdown-rendered) {
+  font-family: var(--cn-font-body);
+}
+body.theme-dark:not(.cybernetic-native-fonts,.cn-type-original).cybernetic-native-headings {
+  --h1-font: var(--cn-font-body);
+  --h2-font: var(--cn-font-body);
+  --h3-font: var(--cn-font-body);
+  --h4-font: var(--cn-font-body);
+  --h5-font: var(--cn-font-body);
+  --h6-font: var(--cn-font-body);
+  --inline-title-font: var(--cn-font-body);
+}
+body.theme-dark:not(.cybernetic-native-fonts):not(.cybernetic-native-headings) {
+  --h1-font: var(--cn-font-display);
+  --h2-font: var(--cn-font-display);
+  --h3-font: var(--cn-font-display);
+  --h4-font: var(--cn-font-display);
+  --h5-font: var(--cn-font-display);
+  --h6-font: var(--cn-font-display);
+  --inline-title-font: var(--cn-font-display);
+}
+body.theme-dark:not(.cybernetic-native-fonts):not(.cybernetic-native-headings) :is(.markdown-preview-view,.markdown-rendered) :is(h1,h2,h3,h4,h5,h6),
+body.theme-dark:not(.cybernetic-native-fonts):not(.cybernetic-native-headings) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header,
+body.theme-dark:not(.cybernetic-native-fonts):not(.cybernetic-native-headings) .markdown-source-view.mod-cm6 .cm-header,
+body.theme-dark:not(.cybernetic-native-fonts):not(.cybernetic-native-headings) .inline-title,
+body.theme-dark:not(.cybernetic-native-fonts):not(.cybernetic-native-headings) .callout-title-inner,
+body.theme-dark:not(.cybernetic-native-fonts):not(.cybernetic-native-headings) .modal-title,
+body.theme-dark:not(.cybernetic-native-fonts):not(.cybernetic-native-headings) .prompt::before,
+body.theme-dark:not(.cybernetic-native-fonts):not(.cybernetic-native-headings) .workspace-leaf-content[data-type="empty"] .empty-state-container::before,
+body.theme-dark:not(.cybernetic-native-fonts):not(.cybernetic-native-headings) .workspace-leaf-content[data-type="empty"] .empty-state-action-list::before {
+  font-family: var(--cn-font-display);
+}
+/* Retain legacy Nerd Font glyphs in special task icons. */
+body.theme-dark:not(.cybernetic-native-fonts) :is(kbd,.cm-lineNumbers) {
+  font-family: var(--font-monospace);
+}
+
+
+/* Live Preview typography: prose is proportional; code remains monospaced. */
+body.theme-dark:not(.cybernetic-native-fonts) .markdown-source-view.mod-cm6.is-live-preview :is(.cm-scroller, .cm-content) {
+  font-family: var(--cn-font-body);
+}
+body.theme-dark:not(.cybernetic-native-fonts) .markdown-source-view.mod-cm6.is-live-preview .cm-line:not(.HyperMD-header, .HyperMD-codeblock, .HyperMD-frontmatter) {
+  font-family: var(--cn-font-body);
+}
+body.theme-dark:not(.cybernetic-native-fonts) .markdown-source-view.mod-cm6.is-live-preview :is(.HyperMD-codeblock, .HyperMD-frontmatter, .cm-inline-code, .cm-hmd-codeblock, .code-block-flair, .cm-lineNumbers) {
+  font-family: var(--font-monospace);
+}
+/* Match native editor selectors while keeping code tokens monospaced. */
+body.theme-dark:not(.cybernetic-native-fonts,.cn-type-original) .markdown-source-view.mod-cm6.is-live-preview :is(.cm-scroller,.cm-content,.cm-line:not(.HyperMD-header,.HyperMD-codeblock,.HyperMD-frontmatter)) {
+  font-family: var(--cn-font-body) !important;
+}
+body.theme-dark:not(.cybernetic-native-fonts,.cn-type-original) .markdown-source-view.mod-cm6.is-live-preview :is(.HyperMD-codeblock,.HyperMD-frontmatter,.cm-inline-code,.cm-hmd-codeblock,.code-block-flair,.cm-lineNumbers) {
+  font-family: var(--cn-font-mono) !important;
+}
+body.theme-dark:not(.cybernetic-native-fonts,.cn-type-original) :is(.markdown-preview-view,.markdown-rendered) :is(code,pre,kbd) {
+  font-family: var(--cn-font-mono) !important;
+}
+body.theme-dark:not(.cybernetic-native-fonts,.cn-type-original) :is(.markdown-preview-view,.markdown-rendered) :is(h1,h2,h3,h4,h5,h6),
+body.theme-dark:not(.cybernetic-native-fonts,.cn-type-original) .markdown-source-view.mod-cm6.is-live-preview :is(.cm-line.HyperMD-header,.cm-header),
+body.theme-dark:not(.cybernetic-native-fonts,.cn-type-original) .inline-title {
+  font-family: var(--cn-font-display) !important;
+}
+body.theme-dark:not(.cybernetic-native-fonts,.cn-type-original,.cn-type-system,.cn-type-industrial,.cn-type-terminal) :is(.markdown-preview-view,.markdown-rendered,.markdown-source-view.mod-cm6.is-live-preview .cm-content) {
+  font-weight: 500;
+}
+body.theme-dark:not(.cybernetic-native-fonts,.cn-type-original,.cn-type-system,.cn-type-industrial,.cn-type-terminal) :is(.markdown-preview-view,.markdown-rendered) :is(code,pre,kbd),
+body.theme-dark:not(.cybernetic-native-fonts,.cn-type-original,.cn-type-system,.cn-type-industrial,.cn-type-terminal) .markdown-source-view.mod-cm6.is-live-preview :is(.HyperMD-codeblock,.HyperMD-frontmatter,.cm-inline-code,.cm-hmd-codeblock) {
+  font-weight: 400;
+}
+/* #endregion */
+
+
+/* #region CYBERNETIC HEADING SPACING */
+/* Padding (rather than margins) on CodeMirror lines keeps the extra space
+   in the measured line box. Keep the H2 decoration next to its heading. */
+body.theme-dark .markdown-source-view.is-live-preview.mod-cm6 .cm-line:is(.HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4) {
+  padding-bottom: 0.45rem;
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .cm-line.HyperMD-header-2 {
+  background-position: left bottom 0.45rem;
+}
+body.theme-dark .markdown-preview-view :is(h2, h3, h4) {
+  margin-block-end: 0.45rem;
+}
+/* #endregion */

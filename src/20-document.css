@@ -1,0 +1,695 @@
+/* Cybernetic 0.1.5 — modified 2026-12-06. Based on cybrcore 1.1.0 by scherrer-txt.
+   GPL-3.0; see LICENSE. Original aesthetic restored; targeted usability changes only. */
+body.cybr-refined-wp-soft { --cybr-refined-wp-opacity: 0.40; }
+body.cybr-refined-wp-medium { --cybr-refined-wp-opacity: 0.65; }
+body.cybr-refined-wp-full { --cybr-refined-wp-opacity: 1; }
+body.cybernetic-wp-local { --cybr-wp-url: var(--cybernetic-ambient); }
+
+/* Cybernetic semantic Markdown palette: applies automatically in editor and reading view.
+   Keep the existing UI palette and heading/quote customization intact. */
+body.theme-dark :is(.markdown-source-view, .markdown-preview-view) {
+  --text-normal: #D5D9E2;
+  --bold-color: var(--cn-heading-four, #F2D230);
+  --italic-color: var(--cn-color-syntax-keyword, #C79AF4);
+  --code-normal: var(--cn-color-inline-code, #83D6DF);
+  --code-background: var(--cybr-s2);
+}
+body.theme-dark .markdown-source-view.mod-cm6 .cm-content {
+  color: var(--text-normal);
+}
+body.theme-dark .markdown-preview-view { color: var(--text-normal); }
+body.theme-dark .markdown-preview-view :is(strong, b) { color: var(--bold-color); }
+body.theme-dark .markdown-preview-view :is(em, i) { color: var(--italic-color); }
+body.theme-dark .markdown-source-view.mod-cm6 .cm-strong { color: var(--bold-color); }
+body.theme-dark .markdown-source-view.mod-cm6 .cm-em { color: var(--italic-color); }
+body.theme-dark .markdown-source-view.mod-cm6 .cm-inline-code:not(.cm-formatting),
+body.theme-dark .markdown-preview-view code:not(pre code) {
+  color: var(--code-normal) !important;
+  background-color: var(--code-background) !important;
+}
+body.theme-dark :is(.markdown-source-view, .markdown-preview-view) ::selection {
+  color: #E6EAF2 !important;
+}
+
+/* Preserve native controls without adding opaque sidebar surfaces or borders. */
+body.theme-dark .titlebar-button { color: var(--cybr-s0); }
+body.theme-dark .titlebar-button:hover { color: var(--cybr-p0); }
+body.theme-dark .titlebar-button.mod-close:hover { background-color: var(--cybr-re0); color: var(--cybr-no0); }
+
+/* File explorer geometry — keep both chamfers within the scroll viewport.
+   Applies to files and folders, including keyboard/multi-selection. */
+body.theme-dark .nav-files-container {
+  padding-inline-start: var(--n-m) !important;
+  padding-inline-end: var(--n-s) !important;
+}
+body.theme-dark .nav-files-container :is(.nav-file-title, .nav-folder-title) {
+  margin-inline-start: 0 !important;
+  margin-inline-end: 0 !important;
+  border-radius: 0 !important;
+}
+body.theme-dark .nav-files-container :is(.nav-file-title, .nav-folder-title):is(:hover, :focus-visible, .is-active, .is-selected, .is-being-dragged, .is-being-renamed) {
+  clip-path: var(--clip-m) !important;
+}
+
+/* Keep the original solid cyan hover; ensure nested folder labels and icons remain readable. */
+body.theme-dark .nav-files-container :is(.nav-file-title, .nav-folder-title):hover,
+body.theme-dark .nav-files-container :is(.nav-file-title, .nav-folder-title):hover .collapse-icon svg.svg-icon {
+  color: var(--cybr-no0) !important;
+}
+
+
+/* #region CYBERNETIC DOCUMENT SYSTEM — 0.1.6
+   Reading View + CodeMirror 6. Source Mode keeps literal Markdown delimiters.
+   No generated document content, JS, remote assets, or layout-changing editor overlays.
+   All decoration rules are scoped to Markdown views in dark mode. */
+
+/* Semantic palette independent of the decoration toggle. */
+body.theme-dark :is(.markdown-preview-view, .markdown-source-view) {
+  --cn-doc-content: #D5D9E2;
+  --cn-doc-muted: #9BA5B5;
+  --cn-doc-code: var(--cn-color-inline-code, #83D6DF);
+  --cn-doc-panel: var(--cn-color-document-panel, #0B141B);
+  --cn-doc-grid: color-mix(in srgb, var(--cybr-s0) 27%, transparent);
+  --cn-doc-soft: color-mix(in srgb, var(--cybr-s0) 9%, transparent);
+  --cn-doc-quote: var(--cybr-bq0);
+  --cn-doc-heading-5: color-mix(in srgb, var(--cybr-h5) 65%, #E6EAF2);
+  --cn-doc-heading-6: color-mix(in srgb, var(--cybr-h6) 65%, #D5D9E2);
+  --h5-color: var(--cn-doc-heading-5);
+  --h6-color: var(--cn-doc-heading-6);
+  --list-marker-color: var(--cybr-s0) !important;
+  --code-comment: var(--cn-color-syntax-comment, #8395A5);
+  --code-keyword: var(--cn-color-syntax-keyword, #C79AF4);
+  --code-function: var(--cn-color-syntax-function, #65D8E5);
+  --code-string: var(--cn-color-syntax-string, #8CE8AC);
+  --code-value: #F2D230;
+  --code-number: #F2D230;
+  --code-operator: var(--cn-color-syntax-operator, #F47777);
+  --code-punctuation: #A7B5C4;
+}
+body.theme-dark .markdown-preview-view h5 { color: var(--h5-color); }
+body.theme-dark .markdown-preview-view h6 { color: var(--h6-color); }
+body.theme-dark .markdown-source-view.mod-cm6 .cm-header-5:not(.cm-formatting) { color: var(--h5-color); }
+body.theme-dark .markdown-source-view.mod-cm6 .cm-header-6:not(.cm-formatting) { color: var(--h6-color); }
+
+/* HEADINGS — shape, not fake numbering. Decorations do not affect text metrics. */
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view :is(h1,h2,h3,h4,h5,h6),
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .HyperMD-header {
+  background-repeat: no-repeat;
+  background-position: left bottom;
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view h1,
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .HyperMD-header-1 {
+  background-image: linear-gradient(90deg, var(--h1-color) 0 42px, transparent 42px 49px, color-mix(in srgb, var(--h1-color) 38%, transparent) 49px, transparent 100%);
+  background-size: 100% 1px;
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view h2,
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .HyperMD-header-2 {
+  background-image: linear-gradient(90deg, var(--h2-color) 0 22px, transparent 22px 27px, color-mix(in srgb, var(--h2-color) 34%, transparent) 27px, transparent 100%);
+  background-size: min(100%, 16rem) 1px;
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view h3,
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .HyperMD-header-3 {
+  background-image: repeating-linear-gradient(110deg, var(--h3-color) 0 3px, transparent 3px 6px);
+  background-size: 24px 2px;
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view h4,
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .HyperMD-header-4 {
+  background-image: linear-gradient(90deg, var(--h4-color) 0 8px, transparent 8px 12px, var(--h4-color) 12px 20px);
+  background-size: 20px 2px;
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view h5,
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .HyperMD-header-5 {
+  background-image: linear-gradient(90deg, var(--h5-color) 0 100%);
+  background-size: 13px 1px;
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view h6,
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .HyperMD-header-6 {
+  background-image: repeating-linear-gradient(90deg, var(--h6-color) 0 2px, transparent 2px 5px);
+  background-size: 12px 1px;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view :is(h1,h2,h3,h4,h5,h6) { padding-bottom: .28em; }
+/* Keep the visible # syntax intact while editing, including Source Mode. */
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.mod-cm6 .cm-formatting-header { color: var(--cybr-s0); opacity: .8; }
+
+/* CALLOUTS — existing semantic types, title band and technical footer.
+   No invented status words; retain Obsidian's titles, icons, fold buttons. */
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) .callout {
+  position: relative;
+  padding: .8em 1em .9em;
+  border: none !important;
+  clip-path: var(--clip-m);
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--cybr-cc-vivid, var(--cybr-s0)) 60%, transparent), transparent 75%);
+  background-size: 100% 1px;
+  background-position: left bottom;
+  background-repeat: no-repeat;
+}
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) .callout-title {
+  padding-bottom: .42em;
+  margin-bottom: .35em;
+  border-bottom: 1px solid color-mix(in srgb, var(--cybr-cc-vivid, var(--cybr-s0)) 30%, transparent);
+}
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) .callout.is-collapsed .callout-title { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) .callout:is([data-callout="note"],[data-callout="info"],[data-callout="todo"],[data-callout="abstract"],[data-callout="summary"],[data-callout="tldr"],[data-callout="tip"],[data-callout="hint"],[data-callout="important"],[data-callout="example"],[data-callout="success"],[data-callout="check"],[data-callout="done"],[data-callout="question"],[data-callout="help"],[data-callout="faq"],[data-callout="warning"],[data-callout="caution"],[data-callout="attention"],[data-callout="failure"],[data-callout="fail"],[data-callout="missing"],[data-callout="danger"],[data-callout="error"],[data-callout="bug"],[data-callout="quote"]) {
+  --cybr-cc-fg: var(--cybr-cc-vivid, var(--cybr-s0));
+  background-color: color-mix(in srgb, var(--cybr-cc-vivid, var(--cybr-s0)) 10%, #090D12) !important;
+  box-shadow: inset 2px 0 var(--cybr-cc-vivid, var(--cybr-s0));
+}
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) .callout:is([data-callout="note"],[data-callout="info"],[data-callout="todo"],[data-callout="abstract"],[data-callout="summary"],[data-callout="tldr"],[data-callout="tip"],[data-callout="hint"],[data-callout="important"],[data-callout="example"],[data-callout="success"],[data-callout="check"],[data-callout="done"],[data-callout="question"],[data-callout="help"],[data-callout="faq"],[data-callout="warning"],[data-callout="caution"],[data-callout="attention"],[data-callout="failure"],[data-callout="fail"],[data-callout="missing"],[data-callout="danger"],[data-callout="error"],[data-callout="bug"],[data-callout="quote"]) .callout-content :is(p,li,td) { color: var(--cn-doc-content) !important; }
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) .callout:is([data-callout="note"],[data-callout="info"],[data-callout="todo"],[data-callout="abstract"],[data-callout="summary"],[data-callout="tldr"],[data-callout="tip"],[data-callout="hint"],[data-callout="important"],[data-callout="example"],[data-callout="success"],[data-callout="check"],[data-callout="done"],[data-callout="question"],[data-callout="help"],[data-callout="faq"],[data-callout="warning"],[data-callout="caution"],[data-callout="attention"],[data-callout="failure"],[data-callout="fail"],[data-callout="missing"],[data-callout="danger"],[data-callout="error"],[data-callout="bug"],[data-callout="quote"]) .callout-content :is(strong,b) { color: var(--bold-color) !important; }
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) .callout:is([data-callout="note"],[data-callout="info"],[data-callout="todo"],[data-callout="abstract"],[data-callout="summary"],[data-callout="tldr"],[data-callout="tip"],[data-callout="hint"],[data-callout="important"],[data-callout="example"],[data-callout="success"],[data-callout="check"],[data-callout="done"],[data-callout="question"],[data-callout="help"],[data-callout="faq"],[data-callout="warning"],[data-callout="caution"],[data-callout="attention"],[data-callout="failure"],[data-callout="fail"],[data-callout="missing"],[data-callout="danger"],[data-callout="error"],[data-callout="bug"],[data-callout="quote"]) .callout-content :is(em,i) { color: var(--italic-color) !important; }
+
+/* QUOTES — keep user-selected quote color as accent, text stays readable. */
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view blockquote {
+  background-color: color-mix(in srgb, var(--cn-doc-quote) 8%, transparent);
+  border-inline-start: 2px solid var(--cn-doc-quote);
+  padding: .55em .85em;
+  color: var(--cn-doc-content);
+  clip-path: var(--clip-s);
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .HyperMD-quote {
+  background-color: color-mix(in srgb, var(--cn-doc-quote) 8%, transparent);
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.mod-cm6 .cm-quote:not(.cm-formatting):not(.cm-inline-code) { color: var(--cn-doc-content); }
+
+/* INLINE — keep selection, hyperlinks and Markdown delimiters intact. */
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view a.internal-link:not(.tag),
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.mod-cm6 .cm-hmd-internal-link:not(.cm-formatting) {
+  text-decoration-color: var(--cybr-s0);
+  text-underline-offset: .2em;
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view a.internal-link:hover,
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view a.external-link:hover { text-decoration: underline; }
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view code:not(pre code) {
+  border: 1px solid var(--cn-doc-grid);
+  padding: .08em .3em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.mod-cm6 .cm-inline-code:not(.cm-formatting) {
+  box-shadow: inset 0 -1px var(--cn-doc-grid);
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view mark,
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.mod-cm6 .cm-highlight:not(.cm-formatting) {
+  background-color: color-mix(in srgb, var(--cybr-ye0) 24%, transparent) !important;
+  box-shadow: inset 0 -1px var(--cybr-ye0);
+}
+
+/* CODE — terminal panels, using the native language/copy controls if present. */
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) pre {
+  background-color: var(--cn-doc-panel) !important;
+  border: 1px solid var(--cn-doc-grid) !important;
+  border-top: 2px solid var(--cybr-s0) !important;
+  clip-path: none; /* keep horizontal scrolling and copy buttons usable */
+}
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) pre code {
+  color: var(--cn-doc-content) !important;
+  background: transparent !important;
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.mod-cm6 .HyperMD-codeblock {
+  background-color: var(--cn-doc-panel) !important;
+  box-shadow: inset 2px 0 var(--cn-doc-grid), inset -1px 0 var(--cn-doc-grid);
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin {
+  height: auto; min-height: 0;
+  background-color: color-mix(in srgb, var(--cybr-s0) 13%, var(--cn-color-document-panel, #0B141B)) !important;
+  box-shadow: inset 0 1px var(--cybr-s0), inset 2px 0 var(--cn-doc-grid);
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.mod-cm6 .HyperMD-codeblock-end {
+  box-shadow: inset 0 -1px var(--cn-doc-grid), inset 2px 0 var(--cn-doc-grid);
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.mod-cm6 .code-block-flair {
+  background-color: var(--cybr-s0) !important;
+  color: var(--cybr-no0) !important;
+  font-family: var(--font-monospace);
+  letter-spacing: .04em;
+}
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) pre code :is(.token.comment,.token.prolog,.token.doctype,.token.cdata) { color: var(--cn-color-syntax-comment, #8395A5) !important; }
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) pre code :is(.token.keyword,.token.atrule) { color: var(--cn-color-syntax-keyword, #C79AF4) !important; }
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) pre code :is(.token.function,.token.class-name) { color: var(--cn-color-syntax-function, #65D8E5) !important; }
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) pre code :is(.token.string,.token.char,.token.attr-value) { color: var(--cn-color-syntax-string, #8CE8AC) !important; }
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) pre code :is(.token.number,.token.boolean,.token.constant) { color: #F2D230 !important; }
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) pre code :is(.token.operator) { color: var(--cn-color-syntax-operator, #F47777) !important; }
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) pre code :is(.token.punctuation) { color: #A7B5C4 !important; }
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) pre code :is(.token.property,.token.tag,.token.attr-name) { color: var(--cn-color-syntax-function, #65D8E5) !important; }
+
+/* LISTS — native marker widgets, task states and nested guides remain functional. */
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) .list-bullet::after {
+  width: 5px; height: 5px;
+  border-radius: 0 !important;
+  background-color: var(--cybr-s0);
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view ol > li::marker { color: var(--cybr-p0); font-variant-numeric: tabular-nums; }
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) input.task-list-item-checkbox:not(:checked) {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--cybr-s0);
+  clip-path: var(--clip-xs);
+}
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) input.task-list-item-checkbox:not(:checked):hover {
+  background-color: var(--cn-doc-soft);
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view .task-list-item:not(.is-checked):is([data-task=" "],[data-task=""],:not([data-task])),
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.mod-cm6 .HyperMD-task-line:has(input.task-list-item-checkbox:not(:checked)) {
+  color: var(--cn-doc-content) !important;
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view .task-list-item.is-checked:is([data-task="x"],[data-task="X"]) { color: var(--cn-doc-muted); }
+
+/* SEPARATORS — same actual HR element in reading view and rendered Live Preview.
+   Clear inherited EOL text; leave raw --- in Source Mode. */
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view hr,
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .cm-line hr {
+  border: none;
+  height: 12px;
+  background-image: linear-gradient(90deg, var(--cybr-hr), transparent),
+                    repeating-linear-gradient(120deg, var(--cybr-hr) 0 2px, transparent 2px 5px),
+                    linear-gradient(270deg, var(--cybr-hr), transparent);
+  background-size: calc(50% - 23px) 1px, 30px 7px, calc(50% - 23px) 1px;
+  background-position: left center, center, right center;
+  background-repeat: no-repeat;
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .cm-line hr::before { content: none; }
+
+/* TABLES — native Markdown table / CM6 table widget, not Bases or arbitrary plugins. */
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) {
+  --table-header-color: var(--cybr-s0);
+  --table-header-background: var(--cn-color-registry-heading, #10272E);
+  --table-header-background-hover: #15343D;
+  --table-header-border-color: var(--cn-doc-grid);
+  --table-border-color: var(--cn-doc-grid);
+  --table-row-alt-background: var(--cn-doc-soft);
+}
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) .table-wrapper { clip-path: none; }
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) table th {
+  border-bottom: 2px solid var(--cybr-s0);
+  color: var(--cybr-s0);
+  background-color: var(--table-header-background);
+  letter-spacing: .025em;
+}
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) table td {
+  border-color: var(--cn-doc-grid);
+  color: var(--cn-doc-content);
+}
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) table tbody tr:nth-child(even) td { background-color: var(--cn-doc-soft); }
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view table tbody tr:hover td { background-color: color-mix(in srgb, var(--cybr-s0) 13%, transparent); }
+
+/* #endregion */
+
+/* #region CYBERNETIC HUD TYPOGRAPHY — 0.1.7, modified 2026-12-06 */
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view h1,
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .HyperMD-header-1 {
+  background-image: linear-gradient(var(--h1-color),var(--h1-color)), linear-gradient(45deg, transparent calc(50% - .75px), var(--h1-color) calc(50% - .75px) calc(50% + .75px), transparent calc(50% + .75px)), linear-gradient(var(--h1-color),var(--h1-color));
+  background-size: calc(20% + 1px) 2px, 12px 12px, calc(80% - 11px) 2px;
+  background-position: 0 calc(100% - 10px), calc(20% + 2.4px) 100%, 100% 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 14px;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view :is(h2,h3,h4,h5,h6) {
+  background-image: none; padding-bottom: 0;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view h2::before {
+  content: "[ // ]"; display: inline-block; margin-inline-end: .45em; color: var(--h2-color); font-weight: 400; font-family: var(--font-monospace); font-size: .78em;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view h3::before {
+  content: "///"; display: inline-block; margin-inline-end: .45em; color: var(--h3-color); font-weight: 400; font-family: var(--font-monospace); font-size: .78em;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view h4::before {
+  content: "▰"; display: inline-block; margin-inline-end: .45em; color: var(--h4-color); font-weight: 400; font-family: var(--font-monospace); font-size: .78em;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view h5::before {
+  content: "›"; display: inline-block; margin-inline-end: .45em; color: var(--h5-color); font-weight: 400; font-family: var(--font-monospace); font-size: .78em;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view h6::before {
+  content: "::"; display: inline-block; margin-inline-end: .45em; color: var(--h6-color); font-weight: 400; font-family: var(--font-monospace); font-size: .78em;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) .callout:is([data-callout="note"],[data-callout="info"],[data-callout="todo"]) {
+  --cybr-cc-vivid: #29BECC; --cybr-cc-fg: #29BECC; --cn-callout-prefix: "SYS.INFO // ";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) .callout:is([data-callout="note"],[data-callout="info"],[data-callout="todo"]) .callout-title-inner::before {
+  content: var(--cn-callout-prefix); font-weight: inherit;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) .callout:is([data-callout="warning"],[data-callout="caution"],[data-callout="attention"]) {
+  --cybr-cc-vivid: #EACB65; --cybr-cc-fg: #EACB65; --cn-callout-prefix: "SYS.WARN // ";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) .callout:is([data-callout="warning"],[data-callout="caution"],[data-callout="attention"]) .callout-title-inner::before {
+  content: var(--cn-callout-prefix); font-weight: inherit;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) .callout:is([data-callout="failure"],[data-callout="fail"],[data-callout="missing"],[data-callout="danger"],[data-callout="error"],[data-callout="bug"]) {
+  --cybr-cc-vivid: #F24848; --cybr-cc-fg: #F24848; --cn-callout-prefix: "SYS.ERR // ";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) .callout:is([data-callout="failure"],[data-callout="fail"],[data-callout="missing"],[data-callout="danger"],[data-callout="error"],[data-callout="bug"]) .callout-title-inner::before {
+  content: var(--cn-callout-prefix); font-weight: inherit;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) .callout:is([data-callout="success"],[data-callout="check"],[data-callout="done"]) {
+  --cybr-cc-vivid: #30F291; --cybr-cc-fg: #30F291; --cn-callout-prefix: "SYS.OK // ";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) .callout:is([data-callout="success"],[data-callout="check"],[data-callout="done"]) .callout-title-inner::before {
+  content: var(--cn-callout-prefix); font-weight: inherit;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) .callout {
+  background-image: none; clip-path: none; border-radius: 0; padding: 1em 1em .9em; box-shadow: none;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) .callout .callout-title {
+  border: none; padding-bottom: 0; margin-bottom: .65em;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) .callout:not(.is-collapsed)::after {
+  content: ""; display: block; width: 7em; height: 12px; margin-top: .75em;
+  background: linear-gradient(var(--cybr-cc-vivid, var(--cybr-s0)),var(--cybr-cc-vivid, var(--cybr-s0))) left center / calc(100% - 16px) 1px no-repeat;
+  background: var(--cybr-cc-vivid, var(--cybr-s0)); mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2012%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%206H84%20M90%206L95%201L100%206L95%2011Z%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%2F%3E%3C%2Fsvg%3E") left center / 100% 100% no-repeat;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) .callout:is([data-callout="note"],[data-callout="info"],[data-callout="todo"],[data-callout="abstract"],[data-callout="summary"],[data-callout="tldr"],[data-callout="tip"],[data-callout="hint"],[data-callout="important"],[data-callout="example"],[data-callout="success"],[data-callout="check"],[data-callout="done"],[data-callout="question"],[data-callout="help"],[data-callout="faq"],[data-callout="warning"],[data-callout="caution"],[data-callout="attention"],[data-callout="failure"],[data-callout="fail"],[data-callout="missing"],[data-callout="danger"],[data-callout="error"],[data-callout="bug"],[data-callout="quote"]) {
+  background-color: color-mix(in srgb, var(--cybr-cc-vivid) 15%, #090D12) !important; box-shadow: none;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view a.internal-link:not(.tag):not(.is-unresolved) {
+  color: var(--cybr-s0); text-decoration: none;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view a.internal-link:not(.tag):not(.is-unresolved)::before {
+  content: "⟦"; margin-inline-end: .14em; color: inherit;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view a.internal-link:not(.tag):not(.is-unresolved)::after {
+  content: "⟧"; margin-inline-start: .14em; color: inherit;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view a.external-link {
+  color: var(--cybr-t0); text-decoration: underline; text-underline-offset: .22em;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view mark,
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.mod-cm6 .cm-highlight:not(.cm-formatting) {
+  background-color: #EACB65 !important; color: #08090D !important; box-shadow: none;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view code:not(pre code) {
+  border: 1px solid var(--cn-color-inline-border, #24606A); background-color: var(--cn-color-inline-panel, #10282D) !important; padding: .12em .35em;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view a.tag {
+  display: inline-block; background: var(--cybr-s0); color: var(--cybr-no0) !important; clip-path: var(--clip-xs); text-decoration: none;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view a.tag:is([href="#classified"],[href^="#classified/"]) {
+  background: var(--cybr-p0);
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code) {
+  position: relative; padding-top: 3.15em !important; padding-bottom: 2.7em !important; border-radius: 0; --cn-code-title: "CODE // SOURCE";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code.language-python) {
+  --cn-code-title: "PYTHON // SOURCE";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code.language-py) {
+  --cn-code-title: "PYTHON // SOURCE";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code.language-rust) {
+  --cn-code-title: "RUST // SOURCE";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code.language-rs) {
+  --cn-code-title: "RUST // SOURCE";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code.language-javascript) {
+  --cn-code-title: "JAVASCRIPT // SOURCE";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code.language-js) {
+  --cn-code-title: "JAVASCRIPT // SOURCE";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code.language-typescript) {
+  --cn-code-title: "TYPESCRIPT // SOURCE";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code.language-ts) {
+  --cn-code-title: "TYPESCRIPT // SOURCE";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code.language-bash) {
+  --cn-code-title: "BASH // SOURCE";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code.language-sh) {
+  --cn-code-title: "SHELL // SOURCE";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code.language-powershell) {
+  --cn-code-title: "POWERSHELL // SOURCE";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code.language-json) {
+  --cn-code-title: "JSON // SOURCE";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code.language-yaml) {
+  --cn-code-title: "YAML // SOURCE";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code.language-yml) {
+  --cn-code-title: "YAML // SOURCE";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code.language-sql) {
+  --cn-code-title: "SQL // SOURCE";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code.language-html) {
+  --cn-code-title: "HTML // SOURCE";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code.language-css) {
+  --cn-code-title: "CSS // SOURCE";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code.language-java) {
+  --cn-code-title: "JAVA // SOURCE";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code.language-cpp) {
+  --cn-code-title: "C++ // SOURCE";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code.language-c) {
+  --cn-code-title: "C // SOURCE";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code.language-go) {
+  --cn-code-title: "GO // SOURCE";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code.language-toml) {
+  --cn-code-title: "TOML // SOURCE";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code.language-text) {
+  --cn-code-title: "TEXT // SOURCE";
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code)::before {
+  content: "›_  " var(--cn-code-title); position: absolute; inset: 0 0 auto 0; box-sizing: border-box; height: 2.5em; padding: .65em 4.5em .5em .85em; background: #123038; color: var(--cybr-s0); font: 600 .85em/1.3 var(--font-monospace); letter-spacing: .03em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre:has(> code)::after {
+  content: "SOURCE BUFFER                                      EOF ▰"; position: absolute; bottom: .65em; left: .85em; right: .85em; color: #83A4AE; font: .72em/1.3 var(--font-monospace); white-space: pre; overflow: hidden; pointer-events: none;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view pre .copy-code-button {
+  z-index: 1; color: var(--cybr-s0);
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .HyperMD-codeblock-begin {
+  background-color: #123038 !important;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .HyperMD-codeblock-end {
+  background-color: #102028 !important;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) input.task-list-item-checkbox:is(:checked,:not(:checked)) {
+  border-radius: 0; clip-path: var(--clip-xs);
+}
+
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) input.task-list-item-checkbox:checked:is([data-task="x"],[data-task="X"],:not([data-task])) {
+  background-color: var(--cybr-gr0);
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view .task-list-item.is-checked:is([data-task="x"],[data-task="X"]),
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view .task-list-item.is-checked:is([data-task="x"],[data-task="X"]) .task-list-item-checkbox ~ * {
+  color: #83988F !important; text-decoration: line-through;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .HyperMD-task-line:is([data-task="x"],[data-task="X"]) {
+  --checklist-done-color: #83988F;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view ol {
+  list-style-type: decimal-leading-zero;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) .list-bullet::after {
+  background: transparent; border: 1px solid var(--cybr-s0); box-sizing: border-box; width: 7px; height: 7px; transform: rotate(45deg);
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view hr,
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .cm-line hr,
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 hr {
+  height: 24px; border: 0; background-image: none; background-color: var(--cybr-hr); mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%2024%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2013H390L410%205H590L610%2013H1000%22%20stroke%3D%22white%22%20stroke-width%3D%221.6%22%20fill%3D%22none%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3Cpath%20d%3D%22M489%2022L496%2015M500%2022L507%2015M511%2022L518%2015%22%20stroke%3D%22white%22%20stroke-width%3D%221.4%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+}
+
+body.theme-dark:not(.cybernetic-plain-document).cybernetic-divider-label .markdown-preview-view hr,
+body.theme-dark:not(.cybernetic-plain-document).cybernetic-divider-label .markdown-source-view.is-live-preview.mod-cm6 .cm-line hr,
+body.theme-dark:not(.cybernetic-plain-document).cybernetic-divider-label .markdown-source-view.is-live-preview.mod-cm6 hr {
+  background-color: var(--cybr-s0); mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%2024%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2012H360M640%2012H1000%22%20stroke%3D%22white%22%20stroke-width%3D%221.5%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3Ctext%20x%3D%22500%22%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22white%22%3EEND%20OF%20SECTION%3C%2Ftext%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+}
+
+body.theme-dark:not(.cybernetic-plain-document).cybernetic-divider-hazard .markdown-preview-view hr,
+body.theme-dark:not(.cybernetic-plain-document).cybernetic-divider-hazard .markdown-source-view.is-live-preview.mod-cm6 .cm-line hr,
+body.theme-dark:not(.cybernetic-plain-document).cybernetic-divider-hazard .markdown-source-view.is-live-preview.mod-cm6 hr {
+  height: 12px; mask: none; background: repeating-linear-gradient(115deg, #EACB65 0 3px, transparent 3px 12px);
+}
+
+body.theme-dark:not(.cybernetic-plain-document).cybernetic-divider-diamonds .markdown-preview-view hr,
+body.theme-dark:not(.cybernetic-plain-document).cybernetic-divider-diamonds .markdown-source-view.is-live-preview.mod-cm6 .cm-line hr,
+body.theme-dark:not(.cybernetic-plain-document).cybernetic-divider-diamonds .markdown-source-view.is-live-preview.mod-cm6 hr {
+  background-color: #B38BE0; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%2024%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2012H460M540%2012H1000M460%2012L480%202L500%2012L480%2022ZM500%2012L520%202L540%2012L520%2022Z%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.5%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+}
+
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view hr::before,
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .cm-line hr::before,
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 hr::before {
+  content: none;
+}
+
+/* #endregion */
+
+/* #region CYBERNETIC LIVE PREVIEW REFINEMENTS — 0.1.8, 2026-12-06 */
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .HyperMD-header-3 {
+  background-image: none;
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .HyperMD-header-3:not(.cm-active)::before {
+  content: "///";
+  display: inline-block;
+  margin-inline-end: .45em;
+  color: var(--h3-color);
+  font: 400 .78em/1 var(--font-monospace);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* CM6 splits tags into # and label spans. Color both, with a matching cut
+   at the outer edges only. Keep spans inline to preserve cursor behavior. */
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .cm-hashtag {
+  --cn-tag-fill: var(--cybr-s0);
+  color: var(--cybr-no0) !important;
+  background: var(--cn-tag-fill) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  text-decoration: none !important;
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .cm-hashtag.cm-hashtag-begin {
+  padding: .08em 0 .08em .45em !important;
+  background: linear-gradient(135deg, transparent 4px, var(--cn-tag-fill) 4px) !important;
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .cm-hashtag.cm-hashtag-end {
+  padding: .08em .45em .08em 0 !important;
+  background: linear-gradient(315deg, transparent 4px, var(--cn-tag-fill) 4px) !important;
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .cm-hashtag:not(.cm-hashtag-begin):not(.cm-hashtag-end),
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .cm-hashtag.cm-hashtag-begin.cm-hashtag-end {
+  padding: .08em .45em !important;
+  background: linear-gradient(135deg, transparent 4px, var(--cn-tag-fill) 4px) left / 51% 100% no-repeat,
+              linear-gradient(315deg, transparent 4px, var(--cn-tag-fill) 4px) right / 51% 100% no-repeat !important;
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .cm-hashtag:hover {
+  --cn-tag-fill: var(--cybr-gr0);
+  color: var(--cybr-no0) !important;
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view a.tag {
+  padding: .12em .5em;
+}
+/* Give the native language label room inside the code block header. */
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .HyperMD-codeblock-begin {
+  min-height: 2em;
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .code-block-flair {
+  line-height: 1.25;
+  padding-block: .1em;
+}
+/* #endregion */
+
+
+/* #region CYBERNETIC LINK AND H4 REFINEMENTS — 0.1.9, 2026-12-06 */
+/* Use an opaque, readable error accent instead of the upstream 40% tint. */
+body.theme-dark :is(.markdown-preview-view, .markdown-source-view) {
+  --cn-link-missing: #F08B8F;
+  --link-unresolved-color: var(--cn-link-missing);
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-color: var(--cn-link-missing);
+}
+body.theme-dark .markdown-preview-view a.internal-link.is-unresolved:not(.tag),
+body.theme-dark .markdown-source-view.mod-cm6 .cm-hmd-internal-link.is-unresolved:not(.cm-formatting),
+body.theme-dark .markdown-source-view.mod-cm6 .is-unresolved .cm-hmd-internal-link:not(.cm-formatting),
+body.theme-dark .markdown-source-view.mod-cm6 .cm-hmd-internal-link .is-unresolved:not(.cm-formatting) {
+  color: var(--cn-link-missing) !important;
+  opacity: 1;
+}
+body.theme-dark .markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link.is-unresolved, .is-unresolved .cm-hmd-internal-link) .cm-underline {
+  color: var(--cn-link-missing) !important;
+  opacity: 1;
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view a.internal-link.is-unresolved:not(.tag),
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link.is-unresolved, .is-unresolved .cm-hmd-internal-link) .cm-underline,
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.mod-cm6 .cm-hmd-internal-link .is-unresolved.cm-underline,
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link.is-unresolved, .is-unresolved .cm-hmd-internal-link):not(:has(.cm-underline)):not(.cm-formatting) {
+  text-decoration: underline dashed var(--cn-link-missing) !important;
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+}
+/* H4: same compact geometric marker in Reading View and inactive Live Preview.
+   The active editor line retains literal Markdown, with no generated prefix. */
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .HyperMD-header-4 {
+  background-image: none;
+}
+body.theme-dark:not(.cybernetic-plain-document) .markdown-preview-view h4::before,
+body.theme-dark:not(.cybernetic-plain-document) .markdown-source-view.is-live-preview.mod-cm6 .HyperMD-header-4:not(.cm-active)::before {
+  content: "";
+  display: inline-block;
+  width: .76em;
+  height: .46em;
+  margin-inline: .09em .43em;
+  vertical-align: .08em;
+  background-color: var(--h4-color);
+  transform: skewX(-17deg);
+  font-size: 1em;
+  pointer-events: none;
+  user-select: none;
+}
+/* #endregion */
+
+

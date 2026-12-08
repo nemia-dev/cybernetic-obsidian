@@ -1,0 +1,153 @@
+/* Cybernetic 0.9.22 — optional motion; no native layout overrides. */
+@property --cn-button-frame { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --cn-button-fill { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --cn-shape-frame { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --cn-shape-fill { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --cn-action-frame { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --cn-action-fill { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@keyframes cn-motion-enter { from { opacity: .08; } to { opacity: 1; } }
+@keyframes cn-motion-menu { from { opacity: .12; translate: 0 7px; } to { opacity: 1; translate: 0 0; } }
+@keyframes cn-motion-brand {
+  0% {
+    background-image: var(--cn-landing-parts, var(--cn-landing-parts-fallback));
+    background-size: 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px;
+    background-position: center calc(var(--cn-logo-height) * 0.5000), center calc(var(--cn-logo-height) * 0.5000), center calc(var(--cn-logo-height) * 0.5000), center calc(var(--cn-logo-height) * 0.5000), center calc(var(--cn-logo-height) * 0.5000);
+    color: transparent;
+  }
+  12% {
+    background-image: var(--cn-landing-parts, var(--cn-landing-parts-fallback));
+    background-size: 0px 0px, 0px 0px, 0px 0px, 0px 0px, calc(var(--cn-logo-width) * 0.92) calc(var(--cn-logo-height) * 0.92);
+    background-position: center calc(var(--cn-logo-height) * 0.5000), center calc(var(--cn-logo-height) * 0.5000), center calc(var(--cn-logo-height) * 0.5000), center calc(var(--cn-logo-height) * 0.5000), center calc(var(--cn-logo-height) * 0.0400);
+    color: transparent;
+  }
+  26% {
+    background-image: var(--cn-landing-parts, var(--cn-landing-parts-fallback));
+    background-size: 0px 0px, 0px 0px, 0px 0px, calc(var(--cn-logo-width) * 0.93) calc(var(--cn-logo-height) * 0.93), var(--cn-logo-width) var(--cn-logo-height);
+    background-position: center calc(var(--cn-logo-height) * 0.5000), center calc(var(--cn-logo-height) * 0.5000), center calc(var(--cn-logo-height) * 0.5000), center calc(var(--cn-logo-height) * 0.0350), center top;
+    color: transparent;
+  }
+  40% {
+    background-image: var(--cn-landing-parts, var(--cn-landing-parts-fallback));
+    background-size: 0px 0px, 0px 0px, calc(var(--cn-logo-width) * 0.95) calc(var(--cn-logo-height) * 0.95), var(--cn-logo-width) var(--cn-logo-height), var(--cn-logo-width) var(--cn-logo-height);
+    background-position: center calc(var(--cn-logo-height) * 0.5000), center calc(var(--cn-logo-height) * 0.5000), center calc(var(--cn-logo-height) * 0.0250), center top, center top;
+    color: transparent;
+  }
+  54% {
+    background-image: var(--cn-landing-parts, var(--cn-landing-parts-fallback));
+    background-size: 0px 0px, calc(var(--cn-logo-width) * 0.94) calc(var(--cn-logo-height) * 0.94), var(--cn-logo-width) var(--cn-logo-height), var(--cn-logo-width) var(--cn-logo-height), var(--cn-logo-width) var(--cn-logo-height);
+    background-position: center calc(var(--cn-logo-height) * 0.5000), center calc(var(--cn-logo-height) * 0.0300), center top, center top, center top;
+    color: transparent;
+  }
+  66% {
+    background-image: var(--cn-landing-parts, var(--cn-landing-parts-fallback));
+    background-size: calc(var(--cn-logo-width) * 0.82) calc(var(--cn-logo-height) * 0.82), var(--cn-logo-width) var(--cn-logo-height), var(--cn-logo-width) var(--cn-logo-height), var(--cn-logo-width) var(--cn-logo-height), var(--cn-logo-width) var(--cn-logo-height);
+    background-position: center calc(var(--cn-logo-height) * 0.0900), center top, center top, center top, center top;
+    color: transparent;
+  }
+  80% {
+    background-image: var(--cn-landing-parts, var(--cn-landing-parts-fallback));
+    background-size: var(--cn-logo-width) var(--cn-logo-height), var(--cn-logo-width) var(--cn-logo-height), var(--cn-logo-width) var(--cn-logo-height), var(--cn-logo-width) var(--cn-logo-height), var(--cn-logo-width) var(--cn-logo-height);
+    background-position: center top, center top, center top, center top, center top;
+    color: color-mix(in srgb,var(--cn-ui-primary) 65%,transparent);
+  }
+  100% {
+    background-image: var(--cn-landing-parts, var(--cn-landing-parts-fallback));
+    background-size: var(--cn-logo-width) var(--cn-logo-height), var(--cn-logo-width) var(--cn-logo-height), var(--cn-logo-width) var(--cn-logo-height), var(--cn-logo-width) var(--cn-logo-height), var(--cn-logo-width) var(--cn-logo-height);
+    background-position: center top, center top, center top, center top, center top;
+    color: var(--cn-ui-primary);
+  }
+}
+@keyframes cn-motion-tree { from { opacity: .12; } to { opacity: 1; } }
+@keyframes cn-glitch-rare {
+  0.00000% { translate: none; text-shadow: none; }
+  99.25000% { translate: var(--cn-glitch-shift) 0; text-shadow: var(--cn-glitch-shadow) 0 var(--cn-glitch-cyan), calc(-.6 * var(--cn-glitch-shadow)) 0 var(--cn-glitch-red); }
+  99.50000% { translate: calc(-1 * var(--cn-glitch-shift)) 0; text-shadow: calc(-1 * var(--cn-glitch-shadow)) 0 var(--cn-glitch-cyan), calc(-.6 * calc(-1 * var(--cn-glitch-shadow))) 0 var(--cn-glitch-red); }
+  99.75000% { translate: calc(.5 * var(--cn-glitch-shift)) 0; text-shadow: calc(.5 * var(--cn-glitch-shadow)) 0 var(--cn-glitch-cyan), calc(-.6 * calc(.5 * var(--cn-glitch-shadow))) 0 var(--cn-glitch-red); }
+  100.00000% { translate: none; text-shadow: none; }
+}
+@keyframes cn-glitch-normal {
+  0.00000% { translate: none; text-shadow: none; }
+  98.50000% { translate: var(--cn-glitch-shift) 0; text-shadow: var(--cn-glitch-shadow) 0 var(--cn-glitch-cyan), calc(-.6 * var(--cn-glitch-shadow)) 0 var(--cn-glitch-red); }
+  99.00000% { translate: calc(-1 * var(--cn-glitch-shift)) 0; text-shadow: calc(-1 * var(--cn-glitch-shadow)) 0 var(--cn-glitch-cyan), calc(-.6 * calc(-1 * var(--cn-glitch-shadow))) 0 var(--cn-glitch-red); }
+  99.50000% { translate: calc(.5 * var(--cn-glitch-shift)) 0; text-shadow: calc(.5 * var(--cn-glitch-shadow)) 0 var(--cn-glitch-cyan), calc(-.6 * calc(.5 * var(--cn-glitch-shadow))) 0 var(--cn-glitch-red); }
+  100.00000% { translate: none; text-shadow: none; }
+}
+@keyframes cn-glitch-often {
+  0.00000% { translate: none; text-shadow: none; }
+  97.00000% { translate: var(--cn-glitch-shift) 0; text-shadow: var(--cn-glitch-shadow) 0 var(--cn-glitch-cyan), calc(-.6 * var(--cn-glitch-shadow)) 0 var(--cn-glitch-red); }
+  98.00000% { translate: calc(-1 * var(--cn-glitch-shift)) 0; text-shadow: calc(-1 * var(--cn-glitch-shadow)) 0 var(--cn-glitch-cyan), calc(-.6 * calc(-1 * var(--cn-glitch-shadow))) 0 var(--cn-glitch-red); }
+  99.00000% { translate: calc(.5 * var(--cn-glitch-shift)) 0; text-shadow: calc(.5 * var(--cn-glitch-shadow)) 0 var(--cn-glitch-cyan), calc(-.6 * calc(.5 * var(--cn-glitch-shadow))) 0 var(--cn-glitch-red); }
+  100.00000% { translate: none; text-shadow: none; }
+}
+/* Respect the OS preference, including dynamic changes. No override of native motion. */
+@media (prefers-reduced-motion: no-preference) {
+  body.theme-dark:not(.cn-motion-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)) { --cn-motion-factor: 1; --cn-motion-ease: cubic-bezier(.2,.7,.25,1); }
+  body.theme-dark:not(.cn-motion-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)).cn-motion-fast { --cn-motion-factor: .7; }
+  body.theme-dark:not(.cn-motion-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)).cn-motion-slow { --cn-motion-factor: 1.5; }
+  body.theme-dark:not(.cn-motion-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-motion-buttons-off) :is(.clickable-icon,.view-action,.view-header-icon,.sidebar-toggle-button,.mobile-navbar-action,.mobile-toolbar-option,.nav-action-button,.workspace-drawer-header-icon,.menu-item,.mobile-toolbar-button,.empty-state-action,.modal-button-container button,.empty-state-action-list button,.empty-state-action-list a):not(:disabled,[aria-disabled="true"],.is-disabled,.mod-disabled) {
+    transition: color calc(220ms * var(--cn-motion-factor)) var(--cn-motion-ease), background-color calc(220ms * var(--cn-motion-factor)) var(--cn-motion-ease), border-color calc(220ms * var(--cn-motion-factor)) var(--cn-motion-ease), box-shadow calc(220ms * var(--cn-motion-factor)) var(--cn-motion-ease), filter calc(220ms * var(--cn-motion-factor)) var(--cn-motion-ease), scale calc(160ms * var(--cn-motion-factor)) var(--cn-motion-ease), --cn-button-frame calc(220ms * var(--cn-motion-factor)) var(--cn-motion-ease), --cn-button-fill calc(220ms * var(--cn-motion-factor)) var(--cn-motion-ease), --cn-shape-frame calc(220ms * var(--cn-motion-factor)) var(--cn-motion-ease), --cn-shape-fill calc(220ms * var(--cn-motion-factor)) var(--cn-motion-ease), --cn-action-frame calc(220ms * var(--cn-motion-factor)) var(--cn-motion-ease), --cn-action-fill calc(220ms * var(--cn-motion-factor)) var(--cn-motion-ease) !important;
+  }
+  @media (hover: hover) {
+    body.theme-dark:not(.cn-motion-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-motion-buttons-off) :is(.clickable-icon,.view-action,.view-header-icon,.sidebar-toggle-button,.mobile-navbar-action,.mobile-toolbar-option,.nav-action-button,.workspace-drawer-header-icon,.menu-item,.mobile-toolbar-button,.empty-state-action,.modal-button-container button,.empty-state-action-list button,.empty-state-action-list a):not(:disabled,[aria-disabled="true"],.is-disabled,.mod-disabled):hover { filter: brightness(1.15); }
+  }
+  body.theme-dark:not(.cn-motion-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-motion-buttons-off):is(.is-mobile,.is-phone,.is-tablet) :is(.clickable-icon,.view-action,.view-header-icon,.sidebar-toggle-button,.mobile-navbar-action,.mobile-toolbar-option,.nav-action-button,.workspace-drawer-header-icon,.menu-item,.mobile-toolbar-button,.empty-state-action,.modal-button-container button,.empty-state-action-list button,.empty-state-action-list a):not(:disabled,[aria-disabled="true"],.is-disabled,.mod-disabled):is(:active,.mobile-tap) { scale: .96; filter: brightness(1.18); }
+  body.theme-dark:not(.cn-motion-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-motion-buttons-off) :is(.workspace-tab-header,.nav-folder-title,.nav-file-title) { transition: color calc(240ms * var(--cn-motion-factor)) var(--cn-motion-ease), background-color calc(240ms * var(--cn-motion-factor)) var(--cn-motion-ease), box-shadow calc(240ms * var(--cn-motion-factor)) var(--cn-motion-ease); }
+  /* Keep the native SVG's outline as the base and fade a solid mask over it.
+     The overlay does not occupy layout space or accept pointer events. */
+  body.theme-dark:not(.cn-motion-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-motion-buttons-off) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title > .collapse-icon:has(> svg.svg-icon) > svg.svg-icon { mask-image: var(--cn-marker-sector-outline) !important; }
+  body.theme-dark:not(.cn-motion-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-motion-buttons-off) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title > .collapse-icon:has(> svg.svg-icon)::after {
+    content: ""; position: absolute; inset-inline-start: var(--cn-sector-inset,0px); top: 50%; translate: 0 -50%;
+    width: 18px; height: 18px; background-color: currentColor;
+    mask: var(--cn-marker-sector-solid) center / contain no-repeat;
+    pointer-events: none; opacity: 1;
+    transition: opacity calc(240ms * var(--cn-motion-factor)) var(--cn-motion-ease);
+  }
+  body.theme-dark:not(.cn-motion-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-motion-buttons-off):is(.is-mobile,.is-phone,.is-tablet) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title > .collapse-icon:has(> svg.svg-icon)::after { width: 16px; height: 16px; }
+  body.theme-dark:not(.cn-motion-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-motion-buttons-off) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root).is-collapsed > .nav-folder-title > .collapse-icon::after,
+  body.theme-dark:not(.cn-motion-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-motion-buttons-off) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title:is([aria-expanded="false"]) > .collapse-icon::after,
+  body.theme-dark:not(.cn-motion-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-motion-buttons-off) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-title > .collapse-icon:is(.is-collapsed,[aria-expanded="false"])::after { opacity: 0 !important; }
+  body.theme-dark:not(.cn-motion-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-motion-buttons-off) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root):not(.is-collapsed):not(:has(> .nav-folder-title[aria-expanded="false"], > .nav-folder-title > .collapse-icon:is(.is-collapsed,[aria-expanded="false"]))) > .nav-folder-children { animation: cn-motion-tree calc(280ms * var(--cn-motion-factor)) var(--cn-motion-ease); }
+  body.theme-dark:not(.cn-motion-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-motion-buttons-off):not(.cybernetic-plain-document) :is(.markdown-preview-view,.markdown-source-view) .callout-title { transition: color calc(240ms * var(--cn-motion-factor)) var(--cn-motion-ease), background-color calc(240ms * var(--cn-motion-factor)) var(--cn-motion-ease); }
+  body.theme-dark:not(.cn-motion-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-motion-panels-off) .menu { animation: cn-motion-menu calc(160ms * var(--cn-motion-factor)) var(--cn-motion-ease); }
+  body.theme-dark:not(.cn-motion-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-motion-panels-off) :is(.modal,.prompt) { animation: cn-motion-enter calc(280ms * var(--cn-motion-factor)) var(--cn-motion-ease); }
+  /* Drawer positioning and swipe transforms belong to Obsidian. Fade only its content. */
+  body.theme-dark:not(.cn-motion-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-motion-panels-off) .workspace-drawer .workspace-leaf-content { animation: cn-motion-enter calc(280ms * var(--cn-motion-factor)) var(--cn-motion-ease); }
+  /* Five independent SVG background layers assemble on each empty-tab creation.
+     The unchanged original SVG returns at the end; no DOM or native layout changes. */
+  body.theme-dark:not(.cn-motion-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-motion-boot-off,.cybernetic-landing-minimal) .workspace-leaf-content[data-type="empty"] .empty-state-container::before { animation: cn-motion-brand calc(820ms * var(--cn-motion-factor)) linear; }
+  body.theme-dark:not(.cn-motion-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-motion-boot-off,.cybernetic-landing-minimal) .workspace-leaf-content[data-type="empty"] .empty-state-action-list::before { animation: cn-motion-enter calc(400ms * var(--cn-motion-factor)) var(--cn-motion-ease) calc(700ms * var(--cn-motion-factor)) backwards; }
+  body.theme-dark:not(.cn-motion-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-motion-boot-off,.cybernetic-landing-minimal) .workspace-leaf-content[data-type="empty"] .empty-state-action-list :is(.empty-state-action,button,a) { animation: cn-motion-tree calc(400ms * var(--cn-motion-factor)) var(--cn-motion-ease) calc(820ms * var(--cn-motion-factor)) backwards; }
+  /* The geometric frame lives on the raised header group, not on its children. */
+  body.theme-dark:not(.cn-motion-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-motion-buttons-off):is(.is-mobile,.is-phone,.is-tablet) .view-header .mod-raised {
+    transition: --cn-button-frame calc(220ms * var(--cn-motion-factor)) var(--cn-motion-ease), --cn-button-fill calc(220ms * var(--cn-motion-factor)) var(--cn-motion-ease) !important;
+  }
+  /* A short, deterministic text pulse, staggered across document chrome. */
+  body.theme-dark:not(.cn-motion-off,.cn-motion-text-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-document-interface-classic,.cybernetic-plain-document) {
+    --cn-glitch-name: cn-glitch-normal;
+    --cn-glitch-period: 16s;
+    --cn-glitch-shift: 1.5px;
+    --cn-glitch-shadow: 2px;
+    --cn-glitch-cyan: color-mix(in srgb, var(--cybr-s0) 72%, transparent);
+    --cn-glitch-red: color-mix(in srgb, var(--cybr-p0) 55%, transparent);
+  }
+  body.theme-dark:not(.cn-motion-off,.cn-motion-text-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-document-interface-classic,.cybernetic-plain-document).cn-glitch-rare { --cn-glitch-name: cn-glitch-rare; --cn-glitch-period: 32s; }
+  body.theme-dark:not(.cn-motion-off,.cn-motion-text-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-document-interface-classic,.cybernetic-plain-document).cn-glitch-often { --cn-glitch-name: cn-glitch-often; --cn-glitch-period: 8s; }
+  body.theme-dark:not(.cn-motion-off,.cn-motion-text-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-document-interface-classic,.cybernetic-plain-document).cn-glitch-subtle { --cn-glitch-shift: .75px; --cn-glitch-shadow: 1px; }
+  body.theme-dark:not(.cn-motion-off,.cn-motion-text-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-document-interface-classic,.cybernetic-plain-document).cn-glitch-strong { --cn-glitch-shift: 3px; --cn-glitch-shadow: 4px; }
+  body.theme-dark:not(.cn-motion-off,.cn-motion-text-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-document-interface-classic,.cybernetic-plain-document) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .inline-title:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)):not(:focus,:focus-within),
+  body.theme-dark:not(.cybernetic-properties-classic):not(.cn-motion-off,.cn-motion-text-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-document-interface-classic,.cybernetic-plain-document) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-container:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-properties-heading .metadata-properties-title:not(:focus,:focus-within,:hover),
+  body.theme-dark:not(.cybernetic-properties-classic):not(.cn-motion-off,.cn-motion-text-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-document-interface-classic,.cybernetic-plain-document) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-container:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *))::after {
+    animation: var(--cn-glitch-name) var(--cn-glitch-period) steps(1,end) infinite;
+  }
+  body.theme-dark:not(.cn-motion-off,.cn-motion-text-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-document-interface-classic,.cybernetic-plain-document) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .inline-title:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)):not(:focus,:focus-within) { animation-delay: calc(-.2 * var(--cn-glitch-period)); }
+  body.theme-dark:not(.cybernetic-properties-classic):not(.cn-motion-off,.cn-motion-text-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-document-interface-classic,.cybernetic-plain-document) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-container:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-properties-heading .metadata-properties-title:not(:focus,:focus-within,:hover) { --cn-glitch-shift: 0px; animation-delay: calc(-.47 * var(--cn-glitch-period)); }
+  body.theme-dark:not(.cybernetic-properties-classic):not(.cn-motion-off,.cn-motion-text-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-document-interface-classic,.cybernetic-plain-document) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-container:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *))::after { --cn-glitch-shift: 0px; animation-delay: calc(-.72 * var(--cn-glitch-period)); }
+  body.theme-dark:not(.cybernetic-properties-classic):not(.cn-motion-off,.cn-motion-text-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-document-interface-classic,.cybernetic-plain-document) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-container:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)):focus-within::after,
+  body.theme-dark:not(.cybernetic-properties-classic):not(.cn-motion-off,.cn-motion-text-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-document-interface-classic,.cybernetic-plain-document) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-container:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-properties-heading .metadata-properties-title:is(:focus,:focus-within,:hover),
+  body.theme-dark:not(.cn-motion-off,.cn-motion-text-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-document-interface-classic,.cybernetic-plain-document) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .inline-title:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)):is(:focus,:focus-within) { animation: none; }
+  body.theme-dark:not(.cn-motion-off,.cn-motion-text-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-document-interface-classic,.cybernetic-plain-document) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .inline-title:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *))::before { animation: none; }
+  /* Native tab labels and folder names often have explicit colors, not inherited ones. */
+  body.theme-dark:not(.cn-motion-off,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-motion-buttons-off) :is(.workspace-tab-header-inner-title,.workspace-tab-header-inner-icon,.nav-file-title-content,.nav-folder-title-content,.tree-item-flair) {
+    transition: color calc(240ms * var(--cn-motion-factor)) var(--cn-motion-ease) !important;
+  }
+}

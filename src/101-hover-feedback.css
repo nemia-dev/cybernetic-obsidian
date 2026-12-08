@@ -1,0 +1,49 @@
+/* Cybernetic 0.10.7 — Tactical hover feedback. Paint only; no layout or new assets. */
+@media (hover: hover) and (pointer: fine) {
+  body:is(.theme-dark,.theme-light):not(.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.is-mobile,.is-phone,.is-tablet) .workspace-leaf-content[data-type="file-explorer"] .nav-files-container :is(.nav-folder-title,.nav-file-title):not(.is-active,.is-selected,.is-being-renamed,.is-being-dragged,.is-drag-over,.is-being-dropped,.has-focus,.is-disabled,[aria-disabled="true"]):not(:has(input,[contenteditable="true"])):is(:hover,:focus-visible):not(:active) {
+    --cn-hover-ink: var(--folder-color, var(--cn-ui-accent));
+    background-color: color-mix(in srgb,var(--cn-hover-ink) 13%,var(--cn-ui-surface)) !important;
+    color: var(--cn-hover-ink) !important;
+    box-shadow: inset 2px 0 var(--cn-hover-ink), inset 0 -1px color-mix(in srgb,var(--cn-hover-ink) 55%,transparent) !important;
+    clip-path: var(--clip-m);
+  }
+  body:is(.theme-dark,.theme-light):not(.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.is-mobile,.is-phone,.is-tablet) .workspace-leaf-content[data-type="file-explorer"] :is(.nav-files-container > div > .nav-folder:not(.mod-root), .nav-folder.mod-root > .nav-folder-children > .nav-folder) > .nav-folder-title:not(.is-active,.is-selected,.is-being-renamed,.is-being-dragged,.is-drag-over,.is-being-dropped,.has-focus,.is-disabled,[aria-disabled="true"]):not(:has(input,[contenteditable="true"])):is(:hover,:focus-visible):not(:active) {
+    background-color: color-mix(in srgb,var(--cn-hover-ink) 13%,var(--cn-sector-surface,var(--cn-ui-raised))) !important;
+    background-image: none !important;
+    box-shadow: inset 3px 0 var(--cn-hover-ink), inset 0 -1px color-mix(in srgb,var(--cn-hover-ink) 65%,transparent) !important;
+    font-weight: 500;
+  }
+  body:is(.theme-dark,.theme-light):not(.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.is-mobile,.is-phone,.is-tablet) .workspace-leaf-content[data-type="file-explorer"] .nav-files-container :is(.nav-folder-title,.nav-file-title):not(.is-active,.is-selected,.is-being-renamed,.is-being-dragged,.is-drag-over,.is-being-dropped,.has-focus,.is-disabled,[aria-disabled="true"]):not(:has(input,[contenteditable="true"])):is(:hover,:focus-visible):not(:active) :is(.nav-file-title-content,.nav-folder-title-content,.tree-item-flair,.nav-file-tag,.nav-folder-count,.nav-folder-title-count,.collapse-icon,.svg-icon,.iconize-icon) {
+    color: var(--cn-hover-ink) !important;
+  }
+  body:is(.theme-dark,.theme-light):not(.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.is-mobile,.is-phone,.is-tablet) .workspace-leaf-content[data-type="file-explorer"] :is(.nav-files-container > div > .nav-folder:not(.mod-root), .nav-folder.mod-root > .nav-folder-children > .nav-folder) > .nav-folder-title:not(.is-active,.is-selected,.is-being-renamed,.is-being-dragged,.is-drag-over,.is-being-dropped,.has-focus,.is-disabled,[aria-disabled="true"]):not(:has(input,[contenteditable="true"])):is(:hover,:focus-visible):not(:active) :is(.tree-item-flair,.nav-folder-count,.nav-folder-title-count) {
+    background-color: transparent !important; border-radius: 0; padding-inline: .4em;
+    font-variant-numeric: tabular-nums;
+  }
+  body:is(.theme-dark,.theme-light):not(.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.is-mobile,.is-phone,.is-tablet) .workspace-leaf-content[data-type="file-explorer"] .nav-files-container :is(.nav-folder-title,.nav-file-title):not(.is-active,.is-selected,.is-being-renamed,.is-being-dragged,.is-drag-over,.is-being-dropped,.has-focus,.is-disabled,[aria-disabled="true"]):not(:has(input,[contenteditable="true"])):is(:hover,:focus-visible):not(:active).nav-file-title { --cn-diamond-color: currentColor; }
+  body:is(.theme-dark,.theme-light):not(.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.is-mobile,.is-phone,.is-tablet) .workspace-leaf-content[data-type="file-explorer"] :is(.nav-files-container > div > .nav-file, .nav-folder.mod-root > .nav-folder-children > .nav-file) > .nav-file-title:not(.is-active,.is-selected,.is-being-renamed,.is-being-dragged,.is-drag-over,.is-being-dropped,.has-focus,.is-disabled,[aria-disabled="true"]):not(:has(input,[contenteditable="true"])):is(:hover,:focus-visible):not(:active) { --cn-hover-ink: var(--cn-ui-accent); }
+  body:is(.theme-dark,.theme-light):not(.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.is-mobile,.is-phone,.is-tablet) .workspace-leaf-content[data-type="file-explorer"] .nav-files-container :is(.nav-folder-title,.nav-file-title):not(.is-active,.is-selected,.is-being-renamed,.is-being-dragged,.is-drag-over,.is-being-dropped,.has-focus,.is-disabled,[aria-disabled="true"]):not(:has(input,[contenteditable="true"])):is(:hover,:focus-visible):not(:active):focus-visible { outline: 1px solid var(--cn-hover-ink); outline-offset: -2px; }
+  body:is(.theme-dark,.theme-light):not(.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.is-mobile,.is-phone,.is-tablet) :is(.workspace-ribbon,.workspace-tab-header-container,.view-header,.workspace-sidedock-vault-profile,.workspace-leaf-content[data-type="file-explorer"] .nav-header,.workspace-leaf-content[data-type="outline"] .nav-header) :is(.clickable-icon,.view-action,.view-header-icon,.sidebar-toggle-button,.nav-action-button,.side-dock-ribbon-action):not(.is-active,.mod-active,.has-active-menu,.mod-cta,.mod-warning,.mod-destructive,.is-disabled,.mod-disabled,[disabled],[aria-disabled="true"],[aria-pressed="true"],[aria-selected="true"]):not(:active):is(:hover,:focus-visible) {
+    color: var(--cn-ui-accent) !important;
+    background-color: color-mix(in srgb,var(--cn-ui-accent) 15%,var(--cn-ui-surface)) !important;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--cn-ui-accent) 65%,transparent) !important;
+    filter: none;
+  }
+  body:is(.theme-dark,.theme-light):not(.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.is-mobile,.is-phone,.is-tablet) :is(.workspace-ribbon,.workspace-tab-header-container,.view-header,.workspace-sidedock-vault-profile,.workspace-leaf-content[data-type="file-explorer"] .nav-header,.workspace-leaf-content[data-type="outline"] .nav-header) :is(.clickable-icon,.view-action,.view-header-icon,.sidebar-toggle-button,.nav-action-button,.side-dock-ribbon-action):not(.is-active,.mod-active,.has-active-menu,.mod-cta,.mod-warning,.mod-destructive,.is-disabled,.mod-disabled,[disabled],[aria-disabled="true"],[aria-pressed="true"],[aria-selected="true"]):not(:active):is(:hover,:focus-visible) .svg-icon { color: inherit !important; }
+  body:is(.theme-dark,.theme-light):not(.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-plugins-classic) [data-type="advanced-tables-toolbar"] .nav-action-button:not(:disabled,.is-disabled,.mod-disabled,[disabled],[aria-disabled="true"]):not(.is-active,.mod-active,[aria-pressed="true"]):is(:hover,:focus-visible):not(:active) {
+    color: var(--cn-pl-accent) !important;
+    background-color: color-mix(in srgb,var(--cn-pl-accent) 15%,var(--cn-pl-raised)) !important;
+    box-shadow: inset 0 0 0 1px var(--cn-pl-accent) !important;
+    filter: none;
+  }
+  body:is(.theme-dark,.theme-light):not(.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-plugins-classic) [data-type="advanced-tables-toolbar"] .nav-action-button:not(:disabled,.is-disabled,.mod-disabled,[disabled],[aria-disabled="true"]):not(.is-active,.mod-active,[aria-pressed="true"]):is(:hover,:focus-visible):not(:active) :is(.svg-icon,svg) { color: inherit !important; }
+}
+/* Pressed toolbar actions use a solid accent and its matching contrast ink. */
+body:is(.theme-dark,.theme-light):not(.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)) { --cn-hover-on-accent: var(--cybr-no0); }
+body.theme-light:not(.cybernetic-interface-classic,.cn-interface-minimal) { --cn-hover-on-accent: var(--cn-light-on-accent); }
+body:is(.theme-dark,.theme-light):not(.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-plugins-classic) [data-type="advanced-tables-toolbar"] .nav-action-button:not(:disabled,.is-disabled,.mod-disabled,[disabled],[aria-disabled="true"]):is(:active,.mobile-tap,.is-active,.mod-active,[aria-pressed="true"]) {
+  color: var(--cn-hover-on-accent) !important;
+  background-color: var(--cn-pl-accent) !important;
+  box-shadow: inset 0 0 0 1px var(--cn-pl-accent) !important;
+}
+body:is(.theme-dark,.theme-light):not(.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-mobile-classic:is(.is-mobile,.is-phone,.is-tablet)):not(.cn-plugins-classic) [data-type="advanced-tables-toolbar"] .nav-action-button:not(:disabled,.is-disabled,.mod-disabled,[disabled],[aria-disabled="true"]):is(:active,.mobile-tap,.is-active,.mod-active,[aria-pressed="true"]) :is(.svg-icon,svg) { color: inherit !important; }

@@ -1,0 +1,173 @@
+/* #region CYBERNETIC DOCUMENT INTERFACE — 0.8.3 */
+/* Tactical Division: identity, metadata, content. All decorations are CSS;
+   no file text, DOM ordering, metadata controls or CodeMirror positioning changed. */
+body.theme-dark:not(:is(.is-mobile,.is-phone,.is-tablet).cn-mobile-classic):not(.cn-document-interface-classic,.cybernetic-plain-document) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) {
+  --cn-document-primary: var(--cybr-p0);
+  --cn-document-accent: var(--cybr-s0);
+  --cn-document-rule: color-mix(in srgb, var(--cn-document-accent) 32%, transparent);
+  --cn-document-step: 76px;
+}
+body.theme-dark:not(:is(.is-mobile,.is-phone,.is-tablet).cn-mobile-classic):not(.cn-document-interface-classic,.cybernetic-plain-document) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .inline-title:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) {
+  position: relative;
+  color: var(--cn-document-primary);
+  padding-block-start: 1.55rem;
+  padding-block-end: 1rem;
+  margin-block-end: .85rem;
+  overflow-wrap: anywhere;
+  background-image: linear-gradient(var(--cn-document-primary),var(--cn-document-primary)),
+    linear-gradient(45deg, transparent calc(50% - .8px), var(--cn-document-primary) calc(50% - .8px), var(--cn-document-primary) calc(50% + .8px), transparent calc(50% + .8px)),
+    linear-gradient(var(--cn-document-primary),var(--cn-document-primary));
+  background-size: var(--cn-document-step) 1px, 9px 9px, calc(100% - var(--cn-document-step) - 8px) 1px;
+  background-position: left bottom 8px, left var(--cn-document-step) bottom 0, right bottom;
+  background-repeat: no-repeat;
+}
+body.theme-dark:not(:is(.is-mobile,.is-phone,.is-tablet).cn-mobile-classic):not(.cn-document-interface-classic,.cybernetic-plain-document) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .inline-title:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *))::before {
+  content: "DOCUMENT //";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  font: 500 11px/1.25 var(--font-interface);
+  letter-spacing: .13em;
+  color: var(--cn-document-accent);
+  pointer-events: none;
+  user-select: none;
+}
+/* Keep the real editable title and its caret unobstructed. */
+body.theme-dark:not(:is(.is-mobile,.is-phone,.is-tablet).cn-mobile-classic):not(.cn-document-interface-classic,.cybernetic-plain-document) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .inline-title:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)):focus::before { visibility: hidden; }
+body.theme-dark:not(:is(.is-mobile,.is-phone,.is-tablet).cn-mobile-classic):not(.cn-document-interface-classic,.cybernetic-plain-document,.cybernetic-properties-classic) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-container:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) {
+  position: relative;
+  background-color: color-mix(in srgb, var(--cn-document-accent) 7%, var(--cn-ui-surface, #0b1118));
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 2px 0 var(--cn-document-accent);
+  clip-path: none;
+  margin-block-end: 2.7rem !important;
+}
+body.theme-dark:not(:is(.is-mobile,.is-phone,.is-tablet).cn-mobile-classic):not(.cn-document-interface-classic,.cybernetic-plain-document,.cybernetic-properties-classic) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-container:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-properties-heading {
+  color: var(--cn-document-accent) !important;
+  border-bottom-color: var(--cn-document-rule);
+  font-size: .9em;
+  letter-spacing: .08em;
+}
+body.theme-dark:not(:is(.is-mobile,.is-phone,.is-tablet).cn-mobile-classic):not(.cn-document-interface-classic,.cybernetic-plain-document,.cybernetic-properties-classic) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-container:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-properties-heading :is(.metadata-properties-title,.collapse-indicator,.svg-icon) { color: var(--cn-document-accent) !important; }
+body.theme-dark:not(:is(.is-mobile,.is-phone,.is-tablet).cn-mobile-classic):not(.cn-document-interface-classic,.cybernetic-plain-document,.cybernetic-properties-classic) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-container:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)).is-collapsed .metadata-properties-heading { border-bottom: none; padding-block-end: 0; }
+/* Reserve normal-flow space for a non-interactive separator after visible metadata. */
+body.theme-dark:not(:is(.is-mobile,.is-phone,.is-tablet).cn-mobile-classic):not(.cn-document-interface-classic,.cybernetic-plain-document,.cybernetic-properties-classic) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-container:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *))::after {
+  content: "CONTENT //";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(100% + .55rem);
+  height: 1.15rem;
+  line-height: 1.15rem;
+  font: 500 10px/1.15rem var(--font-interface);
+  letter-spacing: .16em;
+  text-align: center;
+  color: var(--cn-ui-accent, var(--cybr-s0));
+  background-image: linear-gradient(var(--cn-document-rule),var(--cn-document-rule)), linear-gradient(var(--cn-document-rule),var(--cn-document-rule));
+  background-size: calc(50% - 55px) 1px, calc(50% - 55px) 1px;
+  background-position: left center, right center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  user-select: none;
+}
+/* No metadata, or explicitly hidden in Reading View: separator follows title. */
+body.theme-dark:not(:is(.is-mobile,.is-phone,.is-tablet).cn-mobile-classic):not(.cn-document-interface-classic,.cybernetic-plain-document) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)):not(:has(.metadata-container:not(.is-hidden,.mod-hidden,[hidden],[style*="display: none"],[style*="display:none"]):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)))) .inline-title:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)),
+body.theme-dark.cybrcore-hide-properties-reading:not(:is(.is-mobile,.is-phone,.is-tablet).cn-mobile-classic):not(.cn-document-interface-classic,.cybernetic-plain-document) .workspace-leaf-content[data-type="markdown"] .markdown-preview-view:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .inline-title:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) { margin-block-end: 2.7rem; }
+body.theme-dark:not(:is(.is-mobile,.is-phone,.is-tablet).cn-mobile-classic):not(.cn-document-interface-classic,.cybernetic-plain-document) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)):not(:has(.metadata-container:not(.is-hidden,.mod-hidden,[hidden],[style*="display: none"],[style*="display:none"]):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)))) .inline-title:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *))::after,
+body.theme-dark.cybrcore-hide-properties-reading:not(:is(.is-mobile,.is-phone,.is-tablet).cn-mobile-classic):not(.cn-document-interface-classic,.cybernetic-plain-document) .workspace-leaf-content[data-type="markdown"] .markdown-preview-view:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .inline-title:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *))::after {
+  content: "CONTENT //";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(100% + .55rem);
+  height: 1.15rem;
+  line-height: 1.15rem;
+  font: 500 10px/1.15rem var(--font-interface);
+  letter-spacing: .16em;
+  text-align: center;
+  color: var(--cn-ui-accent, var(--cybr-s0));
+  background-image: linear-gradient(var(--cn-document-rule),var(--cn-document-rule)), linear-gradient(var(--cn-document-rule),var(--cn-document-rule));
+  background-size: calc(50% - 55px) 1px, calc(50% - 55px) 1px;
+  background-position: left center, right center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  user-select: none;
+}
+/* Gutter colors only. Native line-number widths and editor positioning are retained. */
+body.theme-dark:not(:is(.is-mobile,.is-phone,.is-tablet).cn-mobile-classic):not(.cn-document-interface-classic,.cybernetic-plain-document) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .cm-editor .cm-gutters {
+  background-color: color-mix(in srgb, var(--cn-ui-surface, #0b1118) 74%, transparent);
+  border-inline-end: 1px solid var(--cn-document-rule);
+}
+body.theme-dark:not(:is(.is-mobile,.is-phone,.is-tablet).cn-mobile-classic):not(.cn-document-interface-classic,.cybernetic-plain-document) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .cm-editor .cm-lineNumbers .cm-gutterElement {
+  color: color-mix(in srgb, var(--cn-ui-muted, #9aa8b6) 65%, var(--cn-document-accent)) !important;
+  font-variant-numeric: tabular-nums;
+}
+body.theme-dark:not(:is(.is-mobile,.is-phone,.is-tablet).cn-mobile-classic):not(.cn-document-interface-classic,.cybernetic-plain-document) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .cm-editor .cm-lineNumbers .cm-gutterElement.cm-activeLineGutter {
+  color: var(--cn-document-accent) !important;
+  background-color: color-mix(in srgb, var(--cn-document-accent) 9%, transparent);
+}
+body.theme-dark:not(:is(.is-mobile,.is-phone,.is-tablet).cn-mobile-classic):not(.cn-document-interface-classic,.cybernetic-plain-document) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .cm-editor .cm-line.cm-active:not(.HyperMD-header,.HyperMD-codeblock,.HyperMD-frontmatter,.HyperMD-quote,.HyperMD-table-row) {
+  background-color: color-mix(in srgb, var(--cn-document-accent) 5%, transparent);
+}
+/* Reduce decorative overhead on phones, without altering title size or native gestures. */
+body.theme-dark.is-phone:not(.cn-mobile-classic,.cn-document-interface-classic,.cybernetic-plain-document) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view) { --cn-document-step: 42px; }
+/* Preserve the original mobile appearance if its opt-out is active. */
+/* #endregion */
+
+
+/* #region DOCUMENT FINISH — 0.9.3 */
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-document-interface-classic,.cybernetic-plain-document,.cybernetic-properties-classic) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-container:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) {
+  --cn-metadata-surface: color-mix(in srgb, var(--cn-document-accent) 7%, var(--cn-ui-surface, #0b1118));
+  background-color: transparent;
+  box-shadow: none;
+  background-image:
+    linear-gradient(var(--cn-document-accent),var(--cn-document-accent)),
+    linear-gradient(135deg, transparent 4.7px, var(--cn-metadata-surface) 5px),
+    linear-gradient(var(--cn-metadata-surface),var(--cn-metadata-surface)),
+    linear-gradient(315deg, transparent 4.7px, var(--cn-metadata-surface) 5px);
+  background-size: 2px calc(100% - 7px), 100% 7px, 100% calc(100% - 14px), 100% 7px;
+  background-position: left bottom, left top, center, left bottom;
+  background-repeat: no-repeat;
+  /* Do not clip dropdowns, collapse controls, or the CONTENT separator. */
+  clip-path: none;
+}
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-document-interface-classic,.cybernetic-plain-document) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.is-live-preview,.markdown-preview-view):not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .cm-editor .cm-lineNumbers .cm-gutterElement:not(.cm-activeLineGutter) {
+  color: color-mix(in srgb, var(--cn-ui-text, #d5d9e2) 60%, var(--cn-document-accent)) !important;
+}
+/* #endregion */
+
+/* 0.9.22 — desktop metadata disclosure alignment. */
+/* Keep the native disclosure and title in one horizontal row, even when
+   the native disclosure is absolutely positioned or the heading is block-level. */
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-document-interface-classic,.cybernetic-plain-document,.cybernetic-properties-classic) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view,.markdown-preview-view) .metadata-container:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-properties-heading {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 8px;
+  padding-inline-start: 10px !important;
+  min-height: 28px;
+  box-sizing: border-box;
+}
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-document-interface-classic,.cybernetic-plain-document,.cybernetic-properties-classic) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view,.markdown-preview-view) .metadata-container:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-properties-heading .metadata-properties-title {
+  min-width: 0;
+  margin: 0;
+}
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-document-interface-classic,.cybernetic-plain-document,.cybernetic-properties-classic) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view,.markdown-preview-view) .metadata-container:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-properties-heading .metadata-properties-title:has(.collapse-indicator) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal):not(.cn-document-interface-classic,.cybernetic-plain-document,.cybernetic-properties-classic) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view,.markdown-preview-view) .metadata-container:not(:where(.markdown-embed *, .internal-embed *, .canvas-node *)) .metadata-properties-heading .collapse-indicator {
+  position: static !important;
+  transform: none !important;
+  inset: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 24px;
+  box-sizing: border-box;
+}

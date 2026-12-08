@@ -1,0 +1,4 @@
+tinycss2>=1.4,<2
+PyYAML>=6,<7
+fonttools[woff]>=4.55,<5
+brotli>=1,<2

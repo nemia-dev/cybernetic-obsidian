@@ -1,0 +1,9 @@
+/* Cybernetic plugin integration: style-settings */
+body.theme-dark:not(.cn-plugins-classic) .style-settings-heading { border-bottom-color: var(--cn-pl-border); }
+body.theme-dark:not(.cn-plugins-classic) .style-settings-heading :is(.setting-item-name,h1,h2,h3,h4) { color: var(--cn-pl-accent); }
+body.theme-dark:not(.cn-plugins-classic) .style-settings-heading[data-level="0"] :is(.setting-item-name,h1,h2,h3,h4) { color: var(--cn-pl-primary); }
+body.theme-dark:not(.cn-plugins-classic) .style-settings-collapse-indicator { color: var(--cn-pl-accent); }
+body.theme-dark:not(.cn-plugins-classic) .style-settings-heading:hover { background-color: color-mix(in srgb,var(--cn-pl-accent) 6%,transparent); }
+body.theme-dark:not(.cn-plugins-classic) .style-settings-filter-result-count { color: var(--cn-pl-muted); }
+body.theme-dark:not(.cn-plugins-classic) .style-settings-error { color: var(--cybr-re0); background-color: color-mix(in srgb,var(--cybr-re0) 12%,var(--cn-pl-surface)); }
+body.theme-dark:not(.cn-plugins-classic) .style-settings-import-label { color: var(--cn-pl-accent); }

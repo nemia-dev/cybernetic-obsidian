@@ -1,0 +1,159 @@
+/* #region CYBERNETIC CANVAS — tactical board, native layout */
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] {
+  --canvas-dot-pattern: var(--cn-color-canvas-cyan-24, rgba(41, 190, 204, 0.24));
+  --cybernetic-canvas-surface: var(--cn-color-canvas-control, #0b151d);
+  --cybernetic-canvas-outline: var(--cn-color-canvas-cyan-38, rgba(41, 190, 204, 0.38));
+}
+
+body.theme-dark.cybernetic-canvas-no-grid:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] {
+  --canvas-dot-pattern: transparent;
+}
+
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-wrapper {
+  background-color: var(--cn-color-canvas-surface, #080c12);
+}
+
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node-container {
+  border-radius: 0;
+  background-image: linear-gradient(135deg, var(--cn-color-canvas-cyan-7, rgba(41,190,204,.07)), transparent 38%);
+  box-shadow: inset 0 1px 0 var(--cn-color-canvas-cyan-22, rgba(41,190,204,.22));
+}
+
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node-label {
+  color: var(--cybr-s0);
+  letter-spacing: 0.025em;
+}
+
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node:is(.is-selected, .is-focused, .mod-selected, .mod-focused) .canvas-node-container {
+  box-shadow: inset 0 0 0 1px var(--cn-color-canvas-red-72, rgba(242,72,72,.72));
+}
+
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node-group .canvas-node-container {
+  border-style: dashed;
+  background-image: none;
+}
+
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] :is(.canvas-control-group, .canvas-card-menu) {
+  background-color: var(--cybernetic-canvas-surface);
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1px var(--cybernetic-canvas-outline);
+}
+
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] :is(.canvas-control-item, .canvas-card-menu-button, .canvas-zoom-button) {
+  color: var(--cybr-s0);
+  border-radius: 0;
+}
+
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] :is(.canvas-control-item, .canvas-card-menu-button, .canvas-zoom-button):hover {
+  color: var(--cybr-s0);
+  background-color: var(--cn-color-canvas-cyan-14, rgba(41, 190, 204, 0.14));
+}
+
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] :is(.canvas-control-item, .canvas-card-menu-button, .canvas-zoom-button):focus-visible {
+  outline: 1px solid var(--cybr-s0);
+  outline-offset: -2px;
+}
+
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-selection {
+  border-color: var(--cn-color-canvas-red-72, rgba(242,72,72,.72));
+  background-color: var(--cn-color-canvas-red-8, rgba(242,72,72,.08));
+}
+/* #endregion */
+
+
+/* #region CYBERNETIC CANVAS — tactical card frames (0.3.2) */
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] {
+  --cybernetic-canvas-card: var(--cn-color-surface, #10151b);
+  --cybernetic-canvas-accent: var(--cn-secondary, var(--cybr-cy0, #29BECC));
+  --cybernetic-canvas-cut: 12px;
+  --cybernetic-canvas-frame: 2px;
+}
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node.mod-canvas-color-1 { --cybernetic-canvas-accent: var(--cybr-re0); }
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node.mod-canvas-color-2 { --cybernetic-canvas-accent: var(--cybr-or0); }
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node.mod-canvas-color-3 { --cybernetic-canvas-accent: var(--cybr-ye0); }
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node.mod-canvas-color-4 { --cybernetic-canvas-accent: var(--cybr-gr0); }
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node.mod-canvas-color-5 { --cybernetic-canvas-accent: var(--cybr-cy0); }
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node.mod-canvas-color-6 { --cybernetic-canvas-accent: var(--cybr-vi0); }
+
+/* Clip the inner visual surface, never the outer node, toolbar or drag handles. */
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node:not(.canvas-group, .canvas-node-group, .mod-canvas-color-custom):not(:has(.canvas-group-label)) > .canvas-node-container {
+  --cybernetic-card-shape: polygon(var(--cybernetic-canvas-cut) 0, 100% 0, 100% calc(100% - var(--cybernetic-canvas-cut)), calc(100% - var(--cybernetic-canvas-cut)) 100%, 0 100%, 0 var(--cybernetic-canvas-cut));
+  background: var(--cybernetic-canvas-card) !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  clip-path: var(--cybernetic-card-shape);
+  position: relative;
+}
+/* Paint a true diagonal frame over the surface; the interior remains interactive. */
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node:not(.canvas-group, .canvas-node-group, .mod-canvas-color-custom):not(:has(.canvas-group-label)) > .canvas-node-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: var(--cybernetic-canvas-accent);
+  clip-path: polygon(evenodd,
+    12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px, 12px 0,
+    13px 2px, 2px 13px, 2px calc(100% - 2px), calc(100% - 13px) calc(100% - 2px), calc(100% - 2px) calc(100% - 13px), calc(100% - 2px) 2px, 13px 2px, 12px 0);
+}
+/* A slim color rail is always present, even on cards without a title. */
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node:not(.canvas-group, .canvas-node-group, .mod-canvas-color-custom):not(:has(.canvas-group-label)) > .canvas-node-container::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  z-index: 3;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--cybernetic-canvas-accent) 46%, var(--cybernetic-canvas-card));
+}
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node:not(.canvas-group, .canvas-node-group, .mod-canvas-color-custom):not(:has(.canvas-group-label)) > .canvas-node-container > .canvas-node-content {
+  background-color: var(--cybernetic-canvas-card) !important;
+}
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node:not(.canvas-group, .canvas-node-group, .mod-canvas-color-custom):not(:has(.canvas-group-label)) .canvas-node-label {
+  color: var(--cybernetic-canvas-accent) !important;
+  background: color-mix(in srgb, var(--cybernetic-canvas-accent) 18%, var(--cybernetic-canvas-card));
+  border-radius: 0;
+  padding-inline: 5px;
+}
+/* Existing first Markdown heading or native inline note title becomes the header. */
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node:not(.canvas-group, .canvas-node-group, .mod-canvas-color-custom):not(:has(.canvas-group-label)) .canvas-node-content .markdown-preview-section > :is(.el-h1,.el-h2,.el-h3):first-child > :is(h1,h2,h3),
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node:not(.canvas-group, .canvas-node-group, .mod-canvas-color-custom):not(:has(.canvas-group-label)) .canvas-node-content .markdown-preview-section > .markdown-preview-pusher + :is(.el-h1,.el-h2,.el-h3) > :is(h1,h2,h3),
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node:not(.canvas-group, .canvas-node-group, .mod-canvas-color-custom):not(:has(.canvas-group-label)) .canvas-node-content .markdown-preview-section > :is(h1,h2,h3):first-child,
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node:not(.canvas-group, .canvas-node-group, .mod-canvas-color-custom):not(:has(.canvas-group-label)) .canvas-node-content .markdown-preview-section > .markdown-preview-pusher + :is(h1,h2,h3),
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node:not(.canvas-group, .canvas-node-group, .mod-canvas-color-custom):not(:has(.canvas-group-label)) .canvas-node-content .inline-title {
+  color: var(--cybernetic-canvas-accent) !important;
+  background: color-mix(in srgb, var(--cybernetic-canvas-accent) 22%, var(--cybernetic-canvas-card)) !important;
+  font-size: 1.05em !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  padding: .6em .75em !important;
+  margin: 0 0 .65em !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node:not(.canvas-group, .canvas-node-group, .mod-canvas-color-custom):not(:has(.canvas-group-label)) .canvas-node-content .markdown-preview-section > :is(.el-h1,.el-h2,.el-h3):first-child > :is(h1,h2,h3)::before,
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node:not(.canvas-group, .canvas-node-group, .mod-canvas-color-custom):not(:has(.canvas-group-label)) .canvas-node-content .markdown-preview-section > :is(.el-h1,.el-h2,.el-h3):first-child > :is(h1,h2,h3)::after,
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node:not(.canvas-group, .canvas-node-group, .mod-canvas-color-custom):not(:has(.canvas-group-label)) .canvas-node-content .markdown-preview-section > .markdown-preview-pusher + :is(.el-h1,.el-h2,.el-h3) > :is(h1,h2,h3)::before,
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node:not(.canvas-group, .canvas-node-group, .mod-canvas-color-custom):not(:has(.canvas-group-label)) .canvas-node-content .markdown-preview-section > .markdown-preview-pusher + :is(.el-h1,.el-h2,.el-h3) > :is(h1,h2,h3)::after,
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node:not(.canvas-group, .canvas-node-group, .mod-canvas-color-custom):not(:has(.canvas-group-label)) .canvas-node-content .markdown-preview-section > :is(h1,h2,h3):first-child::before,
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node:not(.canvas-group, .canvas-node-group, .mod-canvas-color-custom):not(:has(.canvas-group-label)) .canvas-node-content .markdown-preview-section > :is(h1,h2,h3):first-child::after,
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node:not(.canvas-group, .canvas-node-group, .mod-canvas-color-custom):not(:has(.canvas-group-label)) .canvas-node-content .markdown-preview-section > .markdown-preview-pusher + :is(h1,h2,h3)::before,
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node:not(.canvas-group, .canvas-node-group, .mod-canvas-color-custom):not(:has(.canvas-group-label)) .canvas-node-content .markdown-preview-section > .markdown-preview-pusher + :is(h1,h2,h3)::after,
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node:not(.canvas-group, .canvas-node-group, .mod-canvas-color-custom):not(:has(.canvas-group-label)) .canvas-node-content .inline-title::before,
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node:not(.canvas-group, .canvas-node-group, .mod-canvas-color-custom):not(:has(.canvas-group-label)) .canvas-node-content .inline-title::after { content: none !important; }
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-node:not(.canvas-group, .canvas-node-group, .mod-canvas-color-custom):not(:has(.canvas-group-label)):is(.is-selected,.is-focused,.mod-selected,.mod-focused) > .canvas-node-container::after {
+  background: color-mix(in srgb, var(--cybernetic-canvas-accent) 72%, white);
+}
+/* Default edge appearance only. Explicit edge colors and hit paths stay native. */
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-edges > g:not([class*="mod-canvas-color"]) path.canvas-display-path {
+  stroke: var(--cn-secondary, var(--cybr-cy0, #29BECC));
+}
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-edges > g:not([class*="mod-canvas-color"]) .canvas-path-end,
+body.theme-dark:not(.cybernetic-canvas-classic) .workspace-leaf-content[data-type="canvas"] .canvas-edges > g:not([class*="mod-canvas-color"]) .canvas-path-end * {
+  fill: var(--cn-secondary, var(--cybr-cy0, #29BECC));
+}
+/* #endregion */
+
+

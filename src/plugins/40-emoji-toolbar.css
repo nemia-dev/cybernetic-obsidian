@@ -1,0 +1,5 @@
+/* Cybernetic plugin integration: emoji-toolbar */
+body.theme-dark:not(.cn-plugins-classic) #emoji-modal { --text-normal: var(--cn-pl-text); --text-muted: var(--cn-pl-muted); --background-primary: var(--cn-pl-surface); --background-secondary: var(--cn-pl-raised); background-color: var(--cn-pl-surface) !important; }
+body.theme-dark:not(.cn-plugins-classic) #emoji-modal :is(input[type="search"],input[type="text"]) { color: var(--cn-pl-text) !important; background-color: var(--cn-pl-field) !important; }
+body.theme-dark:not(.cn-plugins-classic) #emoji-modal .button:hover { background-color: var(--cn-pl-field); box-shadow: inset 0 0 0 1px var(--cn-pl-border); }
+body.theme-dark:not(.cn-plugins-classic) #emoji-modal .button:focus-visible { outline: 1px solid var(--cn-pl-accent); outline-offset: -1px; }

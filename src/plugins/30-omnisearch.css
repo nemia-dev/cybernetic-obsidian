@@ -1,0 +1,29 @@
+/* Cybernetic plugin integration: omnisearch */
+body.theme-dark:not(.cn-plugins-classic) .omnisearch-modal { --text-normal: var(--cn-pl-text); --text-muted: var(--cn-pl-muted); --text-faint: var(--cn-pl-muted); background-color: var(--cn-pl-surface) !important; }
+body.theme-dark:not(.cn-plugins-classic) .omnisearch-modal .omnisearch-input-container { background-color: var(--cn-pl-field); box-shadow: inset 0 -1px var(--cn-pl-accent); }
+body.theme-dark:not(.cn-plugins-classic) .omnisearch-modal .omnisearch-input-field { color: var(--cn-pl-text) !important; caret-color: var(--cybr-gr0); }
+body.theme-dark:not(.cn-plugins-classic) .omnisearch-modal .omnisearch-result { background-color: var(--cn-pl-raised); box-shadow: inset 2px 0 var(--cn-pl-border); }
+body.theme-dark:not(.cn-plugins-classic) .omnisearch-modal .omnisearch-result:not(.is-selected) .omnisearch-result__title { color: var(--cn-pl-accent); }
+body.theme-dark:not(.cn-plugins-classic) .omnisearch-modal .omnisearch-result:not(.is-selected) .omnisearch-result__body { color: var(--cn-pl-text); }
+body.theme-dark:not(.cn-plugins-classic) .omnisearch-modal .omnisearch-result:not(.is-selected) .omnisearch-result__counter { color: var(--cn-pl-muted); }
+body.theme-dark:not(.cn-plugins-classic) .omnisearch-modal .omnisearch-result:hover { box-shadow: inset 2px 0 var(--cn-pl-accent); }
+body.theme-dark:not(.cn-plugins-classic) .omnisearch-modal .omnisearch-result.is-selected { background-color: var(--cn-pl-field) !important; color: var(--cn-pl-text) !important; box-shadow: inset 3px 0 var(--cn-pl-accent); }
+body.theme-dark:not(.cn-plugins-classic) .omnisearch-modal .omnisearch-result.is-selected :is(.omnisearch-result__title,.omnisearch-result__body,.omnisearch-result__counter) { color: var(--cn-pl-text); }
+body.theme-dark:not(.cn-plugins-classic) .omnisearch-modal .omnisearch-highlight { color: var(--cybr-ye0) !important; background-color: color-mix(in srgb,var(--cybr-ye0) 12%,transparent); font-weight: 600; }
+
+/* Selected results use a dark surface, not the bright native prompt selection.
+   Match the Interface System's specificity and override its dark foreground. */
+body.theme-dark:not(.cn-plugins-classic) .omnisearch-modal .omnisearch-result.is-selected :is(.omnisearch-result__title,.omnisearch-result__body,.suggestion-title,.suggestion-note) {
+  color: var(--cn-pl-text) !important;
+}
+body.theme-dark:not(.cn-plugins-classic) .omnisearch-modal .omnisearch-result.is-selected :is(.omnisearch-result__counter,.suggestion-flair,.suggestion-hotkey) {
+  color: var(--cn-pl-muted) !important;
+}
+body.theme-dark:not(.cn-plugins-classic) .omnisearch-modal .omnisearch-result.is-selected .svg-icon {
+  color: var(--cn-pl-accent) !important;
+}
+body.theme-dark:not(.cn-plugins-classic) .omnisearch-modal .omnisearch-result.is-selected :is(.omnisearch-highlight,.suggestion-highlight) {
+  color: var(--cybr-ye0) !important;
+  background-color: color-mix(in srgb,var(--cybr-ye0) 12%,transparent);
+  font-weight: 600;
+}

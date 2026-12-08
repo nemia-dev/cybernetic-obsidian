@@ -1,0 +1,1325 @@
+/* #region STYLE SETTINGS */
+
+/* @settings
+
+name: Cybernetic
+id: cybrcore
+settings:
+
+  - id: s-cn-color-system
+    title: Cybernetic Color System
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: cn-color-scheme
+    title: Color scheme
+    description: Choose the visual identity. Every preset supports Dark and Light using the Protocol selector below. Custom uses separate dark and light color pickers.
+    type: class-select
+    default: cn-scheme-default
+    options:
+      - label: Cybernetic (Titanium in Light)
+        value: cn-scheme-default
+      - label: Netrunner
+        value: cn-scheme-netrunner
+      - label: Arasaka
+        value: cn-scheme-arasaka
+      - label: Militech
+        value: cn-scheme-militech
+      - label: Cyber Goth
+        value: cn-scheme-cyber-goth
+      - label: Ghost
+        value: cn-scheme-ghost
+      - label: Amber Terminal
+        value: cn-scheme-amber-terminal
+      - label: White Protocol
+        value: cn-scheme-white-protocol
+      - label: Custom
+        value: cn-scheme-custom
+
+  - id: cn-protocol
+    title: Protocol
+    description: Dark and Light override the visual mode without changing Obsidian Appearance. Follow Appearance uses the native mode. Select independently of Color scheme.
+    type: class-select
+    default: cn-protocol-follow
+    options:
+      - label: Follow Appearance (default)
+        value: cn-protocol-follow
+      - label: Dark
+        value: cn-protocol-dark
+      - label: Light
+        value: cn-protocol-light
+
+  - id: cn-gradient-style
+    title: Ambient gradient style
+    description: Applies to Local ambient and Samurai wallpapers. None and Solid Background retain their existing behavior.
+    type: class-select
+    default: cn-gradient-horizon
+    options:
+      - label: Horizon (default)
+        value: cn-gradient-horizon
+      - label: Diagonal
+        value: cn-gradient-diagonal
+      - label: Radial
+        value: cn-gradient-radial
+      - label: Solid
+        value: cn-gradient-solid
+      - label: Dual Tone
+        value: cn-gradient-dual
+      - label: Blackout
+        value: cn-gradient-blackout
+
+  - id: cn-custom-primary
+    title: Custom primary
+    description: Used only when Color scheme is Custom and the effective Protocol is Dark.
+    type: variable-color
+    format: hex
+    default: '#F24848'
+
+  - id: cn-custom-secondary
+    title: Custom secondary
+    description: Used only when Color scheme is Custom and the effective Protocol is Dark.
+    type: variable-color
+    format: hex
+    default: '#29BECC'
+
+  - id: cn-custom-tertiary
+    title: Custom tertiary
+    description: Used only when Color scheme is Custom and the effective Protocol is Dark.
+    type: variable-color
+    format: hex
+    default: '#30F291'
+
+  - id: cn-custom-background
+    title: Custom ambient color
+    description: Used only when Color scheme is Custom and the effective Protocol is Dark.
+    type: variable-color
+    format: hex
+    default: '#39151D'
+
+  - id: s-cn-light-protocol
+    title: Light Protocol — Custom colors
+    description: Used when Color scheme is Custom and the effective Protocol is Light.
+    type: heading
+    level: 1
+    collapsed: false
+
+  - id: cn-light-custom-workspace
+    title: Custom light workspace
+    description: Applies only to the Custom light preset.
+    type: variable-color
+    format: hex
+    default: '#BFC5C9'
+
+  - id: cn-light-custom-sidebar
+    title: Custom light sidebar
+    description: Applies only to the Custom light preset.
+    type: variable-color
+    format: hex
+    default: '#ABB4BB'
+
+  - id: cn-light-custom-surface
+    title: Custom light surface
+    description: Applies only to the Custom light preset.
+    type: variable-color
+    format: hex
+    default: '#D1D6D9'
+
+  - id: cn-light-custom-ink
+    title: Custom light text
+    description: Applies only to the Custom light preset.
+    type: variable-color
+    format: hex
+    default: '#202D38'
+
+  - id: cn-light-custom-primary
+    title: Custom light primary accent
+    description: Applies only to the Custom light preset.
+    type: variable-color
+    format: hex
+    default: '#932637'
+
+  - id: cn-light-custom-accent
+    title: Custom light secondary accent
+    description: Applies only to the Custom light preset.
+    type: variable-color
+    format: hex
+    default: '#00576A'
+
+  - id: cn-light-custom-tertiary
+    title: Custom light tertiary accent
+    description: Applies only to the Custom light preset.
+    type: variable-color
+    format: hex
+    default: '#006C45'
+
+  - id: s-wp
+    title: Wallpaper
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: cybrcore-wallpaper
+    title: Wallpaper
+    type: class-select
+    default: cybernetic-wp-local
+    options:
+      - label: None
+        value: cybr-wp-none
+      - label: Local ambient (default, offline)
+        value: cybernetic-wp-local
+      - label: Samurai (smooth, offline)
+        value: cybr-wp-samurai
+
+  - id: cybr-refined-wallpaper-strength
+    title: Wallpaper intensity
+    description: Controls visibility of the wallpaper or local gradient.
+    type: class-select
+    default: cybr-refined-wp-medium
+    options:
+      - label: Soft (40%)
+        value: cybr-refined-wp-soft
+      - label: Medium (65%, default)
+        value: cybr-refined-wp-medium
+      - label: Original (100%)
+        value: cybr-refined-wp-full
+
+  - id: cybrcore-solid-bg
+    title: Solid Background
+    description: "Replaces wallpaper with a flat color"
+    type: class-toggle
+    default: false
+
+  - id: cybr-bg-sel
+    title: Background Color
+    type: class-select
+    default: cybr-bg-no
+    options:
+      - label: Black (default)
+        value: cybr-bg-no
+      - label: Red
+        value: cybr-bg-re
+      - label: Green
+        value: cybr-bg-gr
+      - label: Yellow
+        value: cybr-bg-ye
+      - label: Blue
+        value: cybr-bg-bl
+      - label: Violet
+        value: cybr-bg-vi
+      - label: Cyan
+        value: cybr-bg-cy
+      - label: White
+        value: cybr-bg-wh
+      - label: Grey
+        value: cybr-bg-me
+      - label: Orange
+        value: cybr-bg-or
+      - label: Pink
+        value: cybr-bg-pi
+
+  - id: s-colors
+    title: Colors
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: cybrcore-primary
+    title: Primary
+    description: "User text · headings · tags · active state bg"
+    type: class-select
+    default: cybr-p-re
+    options:
+      - label: Red (default)
+        value: cybr-p-re
+      - label: Green
+        value: cybr-p-gr
+      - label: Yellow
+        value: cybr-p-ye
+      - label: Blue
+        value: cybr-p-bl
+      - label: Violet
+        value: cybr-p-vi
+      - label: Cyan
+        value: cybr-p-cy
+      - label: Orange
+        value: cybr-p-or
+      - label: Pink
+        value: cybr-p-pi
+      - label: White
+        value: cybr-p-wh
+      - label: Grey
+        value: cybr-p-me
+      - label: Black
+        value: cybr-p-no
+
+  - id: cybrcore-secondary
+    title: Secondary
+    description: "Internal interactive · nav · buttons"
+    type: class-select
+    default: cybr-s-cy
+    options:
+      - label: Red
+        value: cybr-s-re
+      - label: Green
+        value: cybr-s-gr
+      - label: Yellow
+        value: cybr-s-ye
+      - label: Blue
+        value: cybr-s-bl
+      - label: Violet
+        value: cybr-s-vi
+      - label: Cyan (default)
+        value: cybr-s-cy
+      - label: Orange
+        value: cybr-s-or
+      - label: Pink
+        value: cybr-s-pi
+      - label: White
+        value: cybr-s-wh
+      - label: Grey
+        value: cybr-s-me
+      - label: Black
+        value: cybr-s-no
+
+  - id: cybrcore-tertiary
+    title: Tertiary
+    description: "External links · outgoing actions"
+    type: class-select
+    default: cybr-t-gr
+    options:
+      - label: Red
+        value: cybr-t-re
+      - label: Green (default)
+        value: cybr-t-gr
+      - label: Yellow
+        value: cybr-t-ye
+      - label: Blue
+        value: cybr-t-bl
+      - label: Violet
+        value: cybr-t-vi
+      - label: Cyan
+        value: cybr-t-cy
+      - label: Orange
+        value: cybr-t-or
+      - label: Pink
+        value: cybr-t-pi
+      - label: White
+        value: cybr-t-wh
+      - label: Grey
+        value: cybr-t-me
+      - label: Black
+        value: cybr-t-no
+
+  - id: cybr-caret-sel
+    title: Caret
+    type: class-select
+    default: cybr-caret-gr
+    options:
+      - label: Red
+        value: cybr-caret-re
+      - label: Green (default)
+        value: cybr-caret-gr
+      - label: Yellow
+        value: cybr-caret-ye
+      - label: Blue
+        value: cybr-caret-bl
+      - label: Violet
+        value: cybr-caret-vi
+      - label: Cyan
+        value: cybr-caret-cy
+      - label: Orange
+        value: cybr-caret-or
+      - label: Pink
+        value: cybr-caret-pi
+
+  - id: cybr-prop-sel
+    title: Properties
+    type: class-select
+    default: cybr-prop-p
+    options:
+      - label: Primary (default)
+        value: cybr-prop-p
+      - label: Secondary
+        value: cybr-prop-s
+      - label: Tertiary
+        value: cybr-prop-t
+      - label: Red
+        value: cybr-prop-re
+      - label: Green
+        value: cybr-prop-gr
+      - label: Yellow
+        value: cybr-prop-ye
+      - label: Blue
+        value: cybr-prop-bl
+      - label: Violet
+        value: cybr-prop-vi
+      - label: Cyan
+        value: cybr-prop-cy
+      - label: White
+        value: cybr-prop-wh
+      - label: Grey
+        value: cybr-prop-me
+      - label: Orange
+        value: cybr-prop-or
+      - label: Pink
+        value: cybr-prop-pi
+
+  - id: cybr-bq-sel
+    title: Blockquote
+    type: class-select
+    default: cybr-bq-cy
+    options:
+      - label: Primary
+        value: cybr-bq-p
+      - label: Secondary
+        value: cybr-bq-s
+      - label: Tertiary
+        value: cybr-bq-t
+      - label: Red
+        value: cybr-bq-re
+      - label: Green
+        value: cybr-bq-gr
+      - label: Yellow
+        value: cybr-bq-ye
+      - label: Blue
+        value: cybr-bq-bl
+      - label: Violet
+        value: cybr-bq-vi
+      - label: Cyan (default)
+        value: cybr-bq-cy
+      - label: White
+        value: cybr-bq-wh
+      - label: Grey
+        value: cybr-bq-me
+      - label: Orange
+        value: cybr-bq-or
+      - label: Pink
+        value: cybr-bq-pi
+
+  # ── Headings ───────────────────────────────────────────────
+
+  - id: s-headings
+    title: Headings
+    type: heading
+    level: 2
+    collapsed: true
+
+  - id: cybr-h1-sel
+    title: H1
+    type: class-select
+    default: cybr-h1-p
+    options:
+      - label: Primary (default)
+        value: cybr-h1-p
+      - label: Secondary
+        value: cybr-h1-s
+      - label: Tertiary
+        value: cybr-h1-t
+      - label: Red
+        value: cybr-h1-re
+      - label: Green
+        value: cybr-h1-gr
+      - label: Yellow
+        value: cybr-h1-ye
+      - label: Blue
+        value: cybr-h1-bl
+      - label: Violet
+        value: cybr-h1-vi
+      - label: Cyan
+        value: cybr-h1-cy
+      - label: White
+        value: cybr-h1-wh
+      - label: Grey
+        value: cybr-h1-me
+      - label: Orange
+        value: cybr-h1-or
+      - label: Pink
+        value: cybr-h1-pi
+
+  - id: cybr-h2-sel
+    title: H2
+    type: class-select
+    default: cybr-h2-s
+    options:
+      - label: Primary
+        value: cybr-h2-p
+      - label: Secondary (default)
+        value: cybr-h2-s
+      - label: Tertiary
+        value: cybr-h2-t
+      - label: Red
+        value: cybr-h2-re
+      - label: Green
+        value: cybr-h2-gr
+      - label: Yellow
+        value: cybr-h2-ye
+      - label: Blue
+        value: cybr-h2-bl
+      - label: Violet
+        value: cybr-h2-vi
+      - label: Cyan
+        value: cybr-h2-cy
+      - label: White
+        value: cybr-h2-wh
+      - label: Grey
+        value: cybr-h2-me
+      - label: Orange
+        value: cybr-h2-or
+      - label: Pink
+        value: cybr-h2-pi
+
+  - id: cybr-h3-sel
+    title: H3
+    type: class-select
+    default: cybr-h3-t
+    options:
+      - label: Primary
+        value: cybr-h3-p
+      - label: Secondary
+        value: cybr-h3-s
+      - label: Tertiary (default)
+        value: cybr-h3-t
+      - label: Red
+        value: cybr-h3-re
+      - label: Green
+        value: cybr-h3-gr
+      - label: Yellow
+        value: cybr-h3-ye
+      - label: Blue
+        value: cybr-h3-bl
+      - label: Violet
+        value: cybr-h3-vi
+      - label: Cyan
+        value: cybr-h3-cy
+      - label: White
+        value: cybr-h3-wh
+      - label: Grey
+        value: cybr-h3-me
+      - label: Orange
+        value: cybr-h3-or
+      - label: Pink
+        value: cybr-h3-pi
+
+  - id: cybr-h4-sel
+    title: H4
+    type: class-select
+    default: cybr-h4-ye
+    options:
+      - label: Primary
+        value: cybr-h4-p
+      - label: Secondary
+        value: cybr-h4-s
+      - label: Tertiary
+        value: cybr-h4-t
+      - label: Red
+        value: cybr-h4-re
+      - label: Green
+        value: cybr-h4-gr
+      - label: Yellow (default)
+        value: cybr-h4-ye
+      - label: Blue
+        value: cybr-h4-bl
+      - label: Violet
+        value: cybr-h4-vi
+      - label: Cyan
+        value: cybr-h4-cy
+      - label: White
+        value: cybr-h4-wh
+      - label: Grey
+        value: cybr-h4-me
+      - label: Orange
+        value: cybr-h4-or
+      - label: Pink
+        value: cybr-h4-pi
+
+  - id: cybr-h5-sel
+    title: H5
+    type: class-select
+    default: cybr-h5-vi
+    options:
+      - label: Primary
+        value: cybr-h5-p
+      - label: Secondary
+        value: cybr-h5-s
+      - label: Tertiary
+        value: cybr-h5-t
+      - label: Red
+        value: cybr-h5-re
+      - label: Green
+        value: cybr-h5-gr
+      - label: Yellow
+        value: cybr-h5-ye
+      - label: Blue
+        value: cybr-h5-bl
+      - label: Violet (default)
+        value: cybr-h5-vi
+      - label: Cyan
+        value: cybr-h5-cy
+      - label: White
+        value: cybr-h5-wh
+      - label: Grey
+        value: cybr-h5-me
+      - label: Orange
+        value: cybr-h5-or
+      - label: Pink
+        value: cybr-h5-pi
+
+  - id: cybr-h6-sel
+    title: H6
+    type: class-select
+    default: cybr-h6-me
+    options:
+      - label: Primary
+        value: cybr-h6-p
+      - label: Secondary
+        value: cybr-h6-s
+      - label: Tertiary
+        value: cybr-h6-t
+      - label: Red
+        value: cybr-h6-re
+      - label: Green
+        value: cybr-h6-gr
+      - label: Yellow
+        value: cybr-h6-ye
+      - label: Blue
+        value: cybr-h6-bl
+      - label: Violet
+        value: cybr-h6-vi
+      - label: Cyan
+        value: cybr-h6-cy
+      - label: White
+        value: cybr-h6-wh
+      - label: Grey (default)
+        value: cybr-h6-me
+      - label: Orange
+        value: cybr-h6-or
+      - label: Pink
+        value: cybr-h6-pi
+
+  # ── Folders ────────────────────────────────────────────────
+
+  - id: s-nav-colors
+    title: Folders
+    description: "Independent explorer palettes for the first six top-level folders. Select Individual colors to restore the previous per-folder settings."
+    type: heading
+    level: 2
+    collapsed: true
+
+  - id: cn-folder-palette
+    title: Folder palette
+    description: Presets override the first six individual colors. Folder 7 and 8 retain their previous settings. Choose Individual colors to use the original per-position controls.
+    type: class-select
+    default: cn-folder-palette-neon
+    options:
+      - label: Neon Spectrum
+        value: cn-folder-palette-neon
+      - label: Tactical Spectrum
+        value: cn-folder-palette-tactical
+      - label: Cyberpunk Spectrum
+        value: cn-folder-palette-cyberpunk
+      - label: Original
+        value: cn-folder-palette-original
+      - label: Individual colors (legacy)
+        value: cn-folder-palette-individual
+
+  - id: cybr-folder-1
+    title: Folder 1
+    type: class-select
+    default: cybr-fc1-gr
+    options:
+      - label: Primary
+        value: cybr-fc1-p
+      - label: Secondary
+        value: cybr-fc1-s
+      - label: Tertiary
+        value: cybr-fc1-t
+      - label: Red
+        value: cybr-fc1-re
+      - label: Green (default)
+        value: cybr-fc1-gr
+      - label: Yellow
+        value: cybr-fc1-ye
+      - label: Blue
+        value: cybr-fc1-bl
+      - label: Violet
+        value: cybr-fc1-vi
+      - label: Cyan
+        value: cybr-fc1-cy
+      - label: White
+        value: cybr-fc1-wh
+      - label: Grey
+        value: cybr-fc1-me
+      - label: Orange
+        value: cybr-fc1-or
+      - label: Pink
+        value: cybr-fc1-pi
+
+  - id: cybr-folder-2
+    title: Folder 2
+    type: class-select
+    default: cybr-fc2-cy
+    options:
+      - label: Primary
+        value: cybr-fc2-p
+      - label: Secondary
+        value: cybr-fc2-s
+      - label: Tertiary
+        value: cybr-fc2-t
+      - label: Red
+        value: cybr-fc2-re
+      - label: Green
+        value: cybr-fc2-gr
+      - label: Yellow
+        value: cybr-fc2-ye
+      - label: Blue
+        value: cybr-fc2-bl
+      - label: Violet
+        value: cybr-fc2-vi
+      - label: Cyan (default)
+        value: cybr-fc2-cy
+      - label: White
+        value: cybr-fc2-wh
+      - label: Grey
+        value: cybr-fc2-me
+      - label: Orange
+        value: cybr-fc2-or
+      - label: Pink
+        value: cybr-fc2-pi
+
+  - id: cybr-folder-3
+    title: Folder 3
+    type: class-select
+    default: cybr-fc3-bl
+    options:
+      - label: Primary
+        value: cybr-fc3-p
+      - label: Secondary
+        value: cybr-fc3-s
+      - label: Tertiary
+        value: cybr-fc3-t
+      - label: Red
+        value: cybr-fc3-re
+      - label: Green
+        value: cybr-fc3-gr
+      - label: Yellow
+        value: cybr-fc3-ye
+      - label: Blue (default)
+        value: cybr-fc3-bl
+      - label: Violet
+        value: cybr-fc3-vi
+      - label: Cyan
+        value: cybr-fc3-cy
+      - label: White
+        value: cybr-fc3-wh
+      - label: Grey
+        value: cybr-fc3-me
+      - label: Orange
+        value: cybr-fc3-or
+      - label: Pink
+        value: cybr-fc3-pi
+
+  - id: cybr-folder-4
+    title: Folder 4
+    type: class-select
+    default: cybr-fc4-me
+    options:
+      - label: Primary
+        value: cybr-fc4-p
+      - label: Secondary
+        value: cybr-fc4-s
+      - label: Tertiary
+        value: cybr-fc4-t
+      - label: Red
+        value: cybr-fc4-re
+      - label: Green
+        value: cybr-fc4-gr
+      - label: Yellow
+        value: cybr-fc4-ye
+      - label: Blue
+        value: cybr-fc4-bl
+      - label: Violet
+        value: cybr-fc4-vi
+      - label: Cyan
+        value: cybr-fc4-cy
+      - label: White
+        value: cybr-fc4-wh
+      - label: Amber (default)
+        value: cybr-fc4-me
+      - label: Light gray
+        value: cybr-fc4-gray
+      - label: Orange
+        value: cybr-fc4-or
+      - label: Pink
+        value: cybr-fc4-pi
+
+  - id: cybr-folder-5
+    title: Folder 5
+    type: class-select
+    default: cybr-fc5-vi
+    options:
+      - label: Primary
+        value: cybr-fc5-p
+      - label: Secondary
+        value: cybr-fc5-s
+      - label: Tertiary
+        value: cybr-fc5-t
+      - label: Red
+        value: cybr-fc5-re
+      - label: Green
+        value: cybr-fc5-gr
+      - label: Yellow
+        value: cybr-fc5-ye
+      - label: Blue
+        value: cybr-fc5-bl
+      - label: Violet (default)
+        value: cybr-fc5-vi
+      - label: Cyan
+        value: cybr-fc5-cy
+      - label: White
+        value: cybr-fc5-wh
+      - label: Grey
+        value: cybr-fc5-me
+      - label: Orange
+        value: cybr-fc5-or
+      - label: Pink
+        value: cybr-fc5-pi
+
+  - id: cybr-folder-6
+    title: Folder 6
+    type: class-select
+    default: cybr-fc6-ye
+    options:
+      - label: Primary
+        value: cybr-fc6-p
+      - label: Secondary
+        value: cybr-fc6-s
+      - label: Tertiary
+        value: cybr-fc6-t
+      - label: Red
+        value: cybr-fc6-re
+      - label: Green
+        value: cybr-fc6-gr
+      - label: Yellow (default)
+        value: cybr-fc6-ye
+      - label: Blue
+        value: cybr-fc6-bl
+      - label: Violet
+        value: cybr-fc6-vi
+      - label: Cyan
+        value: cybr-fc6-cy
+      - label: White
+        value: cybr-fc6-wh
+      - label: Grey
+        value: cybr-fc6-me
+      - label: Orange
+        value: cybr-fc6-or
+      - label: Pink
+        value: cybr-fc6-pi
+
+  - id: cybr-folder-7
+    title: Folder 7
+    type: class-select
+    default: cybr-fc7-or
+    options:
+      - label: Primary
+        value: cybr-fc7-p
+      - label: Secondary
+        value: cybr-fc7-s
+      - label: Tertiary
+        value: cybr-fc7-t
+      - label: Red
+        value: cybr-fc7-re
+      - label: Green
+        value: cybr-fc7-gr
+      - label: Yellow
+        value: cybr-fc7-ye
+      - label: Blue
+        value: cybr-fc7-bl
+      - label: Violet
+        value: cybr-fc7-vi
+      - label: Cyan
+        value: cybr-fc7-cy
+      - label: White
+        value: cybr-fc7-wh
+      - label: Grey
+        value: cybr-fc7-me
+      - label: Orange (default)
+        value: cybr-fc7-or
+      - label: Pink
+        value: cybr-fc7-pi
+
+  - id: cybr-folder-8
+    title: Folder 8
+    type: class-select
+    default: cybr-fc8-pi
+    options:
+      - label: Primary
+        value: cybr-fc8-p
+      - label: Secondary
+        value: cybr-fc8-s
+      - label: Tertiary
+        value: cybr-fc8-t
+      - label: Red
+        value: cybr-fc8-re
+      - label: Green
+        value: cybr-fc8-gr
+      - label: Yellow
+        value: cybr-fc8-ye
+      - label: Blue
+        value: cybr-fc8-bl
+      - label: Violet
+        value: cybr-fc8-vi
+      - label: Cyan
+        value: cybr-fc8-cy
+      - label: White
+        value: cybr-fc8-wh
+      - label: Grey
+        value: cybr-fc8-me
+      - label: Orange
+        value: cybr-fc8-or
+      - label: Pink (default)
+        value: cybr-fc8-pi
+
+  - id: s-cybernetic-typography
+    title: Cybernetic typography
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: cn-typography-profile
+    title: Typography profile
+    description: Rajdhani uses embedded geometric typography for interface, headings and notes; code remains JetBrains Mono. Other profiles and the native override are preserved.
+    type: class-select
+    default: cn-type-rajdhani
+    options:
+      - label: Rajdhani (default)
+        value: cn-type-rajdhani
+      - label: System
+        value: cn-type-system
+      - label: Industrial — IBM Plex Sans
+        value: cn-type-industrial
+      - label: Terminal — JetBrains Mono
+        value: cn-type-terminal
+      - label: Original — Oxanium and IBM Plex Sans
+        value: cn-type-original
+
+  - id: cybernetic-native-fonts
+    title: Original typography
+    description: Overrides the typography profile and restores Obsidian font settings.
+    type: class-toggle
+    default: false
+
+  - id: cybernetic-native-headings
+    title: Use body font for headings and branding
+    description: Disables the separate display typeface while retaining the embedded body and code fonts.
+    type: class-toggle
+    default: false
+
+  - id: s-cybernetic-document
+    title: Cybernetic document styling
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: cybernetic-plain-document
+    title: Minimal document decorations
+    description: Disables the extra HUD decorations while retaining the semantic text palette.
+    type: class-toggle
+    default: false
+
+  - id: cybernetic-divider-style
+    title: HUD separator style
+    type: class-select
+    default: cybernetic-divider-hud
+    options:
+      - label: HUD circuit (default)
+        value: cybernetic-divider-hud
+      - label: End of section
+        value: cybernetic-divider-label
+      - label: Hazard stripes
+        value: cybernetic-divider-hazard
+      - label: Double diamond
+        value: cybernetic-divider-diamonds
+
+  - id: s-cn-document-interface
+    title: Cybernetic Document Interface
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: cn-document-interface-classic
+    title: Original document header
+    description: Restores the 0.8.2 title, Properties panel and editor gutter. The plain document setting also disables this layer.
+    type: class-toggle
+    default: false
+
+  - id: s-ui
+    title: UI
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: cn-reduced-effects
+    title: Reduced visual effects
+    description: Disables backdrop blur on dialogs, tooltips and popovers. Colors and layouts remain unchanged.
+    type: class-toggle
+    default: false
+
+  - id: cybrcore-underline-internal
+    title: Underline Internal
+    type: class-toggle
+    default: true
+
+  - id: cybrcore-underline-external
+    title: Underline External
+    type: class-toggle
+    default: true
+
+  - id: cybrcore-hide-right-top
+    title: Hide Right Top Bar
+    type: class-toggle
+    default: false
+
+  - id: cybrcore-hide-tabs
+    title: Hide Tab Headers
+    type: class-toggle
+    default: false
+
+  - id: cybrcore-hide-ribbon
+    title: Hide Ribbon
+    type: class-toggle
+    default: false
+
+  - id: cybrcore-hide-bottom-nav
+    title: Hide Vault Profile
+    description: Vault icon and switcher at the base of the left sidebar
+    type: class-toggle
+    default: false
+
+  - id: cybrcore-hide-sidebar-toggle
+    title: Hide Sidebar Toggle Buttons
+    type: class-toggle
+    default: false
+
+  - id: cybrcore-hide-nav-buttons
+    title: Hide File Explorer Buttons
+    type: class-toggle
+    default: false
+
+  - id: cybrcore-hide-system-icons
+    title: Hide System Icons
+    description: OS window controls
+    type: class-toggle
+    default: false
+
+  - id: cybrcore-hide-status-bar
+    title: Hide Status Bar
+    type: class-toggle
+    default: false
+
+  - id: cybr-status-sel
+    title: Status Bar Background Color
+    type: class-select
+    default: cybr-status-p
+    options:
+      - label: Primary (default)
+        value: cybr-status-p
+      - label: Red
+        value: cybr-status-re
+      - label: Green
+        value: cybr-status-gr
+      - label: Yellow
+        value: cybr-status-ye
+      - label: Blue
+        value: cybr-status-bl
+      - label: Violet
+        value: cybr-status-vi
+      - label: Cyan
+        value: cybr-status-cy
+      - label: Orange
+        value: cybr-status-or
+      - label: Pink
+        value: cybr-status-pi
+
+  - id: cybrcore-hide-scrollbars
+    title: Hide Scrollbars
+    type: class-toggle
+    default: false
+
+  - id: cybrcore-hide-tooltips
+    title: Hide Tooltips
+    type: class-toggle
+    default: false
+
+  - id: cybrcore-hide-instructions
+    title: Hide Prompt Instructions
+    type: class-toggle
+    default: false
+
+  - id: cybrcore-hide-search-suggestions
+    title: Hide Search Suggestions
+    type: class-toggle
+    default: false
+
+  - id: cybrcore-hide-search-count
+    title: Hide Search Match Count
+    type: class-toggle
+    default: false
+
+  - id: cybrcore-hide-properties-reading
+    title: Hide Properties in Reading View
+    type: class-toggle
+    default: false
+
+  - id: cybrcore-maximize-media
+    title: Maximize Media
+    type: class-toggle
+    default: true
+
+  - id: cybrcore-image-grids
+    title: Image Grids
+    type: class-toggle
+    default: true
+
+  - id: cybrcore-cards-columns
+    title: Card Columns
+    description: "Add CSS class 'cards' to a note"
+    type: class-select
+    default: cybr-cards-3
+    options:
+      - label: 2
+        value: cybr-cards-2
+      - label: 3 (default)
+        value: cybr-cards-3
+      - label: 4
+        value: cybr-cards-4
+      - label: Auto
+        value: cybr-cards-auto
+
+  - id: s-focus
+    title: Focus Mode
+    type: heading
+    level: 2
+    collapsed: true
+
+  - id: cybrcore-focus-mode
+    title: Focus Mode
+    description: Collapses sidebars. Reveal on hover.
+    type: class-toggle
+    default: false
+    addCommand: true
+
+  - id: cybrcore-focus-reveal-hover
+    title: Reveal on Hover
+    type: class-toggle
+    default: true
+
+  - id: s-cybernetic-interface
+    title: Cybernetic interface system
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: cybernetic-interface-classic
+    title: Original interface styling
+    description: Disables the Interface System layer and restores the appearance from Cybernetic 0.4.0.
+    type: class-toggle
+    default: false
+
+  - id: cybernetic-landing-minimal
+    title: Minimal empty tab
+    description: Removes the Cybernetic emblem and title from the empty tab while retaining the styled native actions.
+    type: class-toggle
+    default: false
+
+  - id: s-cn-tactical-interface
+    title: Cybernetic Interface Expansion
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: cn-interface-density
+    title: Interface preset
+    description: Desktop workspace styling, independent of the color scheme.
+    type: class-select
+    default: cn-interface-tactical
+    options:
+      - label: Minimal (previous interface)
+        value: cn-interface-minimal
+      - label: Tactical (default)
+        value: cn-interface-tactical
+      - label: Full HUD
+        value: cn-interface-full-hud
+
+  - id: s-cybernetic-graph
+    title: Cybernetic graph styling
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: cybernetic-graph-no-grid
+    title: Hide network grid
+    description: Retains the Netrunner graph palette and controls, but removes the technical grid.
+    type: class-toggle
+    default: false
+
+  - id: cybernetic-graph-classic
+    title: Original graph styling
+    description: Restores the graph appearance from Cybernetic 0.1.9.
+    type: class-toggle
+    default: false
+
+  - id: s-cybernetic-canvas
+    title: Cybernetic canvas styling
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: cybernetic-canvas-no-grid
+    title: Hide tactical grid
+    description: Hides the native canvas dot pattern while retaining the tactical card and control styling.
+    type: class-toggle
+    default: false
+
+  - id: cybernetic-canvas-classic
+    title: Original canvas styling
+    description: Restores the Canvas appearance from Cybernetic 0.2.1.
+    type: class-toggle
+    default: false
+
+  - id: s-cybernetic-registry
+    title: Cybernetic data registry
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: cybernetic-properties-classic
+    title: Original Properties styling
+    description: Retains the Properties appearance from Cybernetic 0.3.2.
+    type: class-toggle
+    default: false
+
+  - id: cybernetic-bases-classic
+    title: Original Bases styling
+    description: Disables the new data registry palette for Bases.
+    type: class-toggle
+    default: false
+
+  - id: cybernetic-calendar-classic
+    title: Original Calendar styling
+    description: Retains the previous Calendar palette.
+    type: class-toggle
+    default: false
+
+  - id: s-cn-plugins
+    title: Cybernetic Plugin Integration
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: cn-plugins-classic
+    title: Original plugin styling
+    description: Disables the new plugin-specific styling from 0.7.0. Earlier Calendar and core styles remain intact.
+    type: class-toggle
+    default: false
+
+  - id: cn-excalidraw-classic
+    title: Original Excalidraw colors
+    description: Disables the Excalidraw accent overrides, preserving its own dark-mode UI colors.
+    type: class-toggle
+    default: false
+
+  - id: s-cn-mobile
+    title: Cybernetic Mobile Interface
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: cn-mobile-classic
+    title: Original mobile styling
+    description: Disables the mobile-specific layer introduced in 0.8.0. Desktop styling is unaffected.
+    type: class-toggle
+    default: false
+
+  - id: cn-mobile-compact
+    title: Compact mobile controls
+    description: Reduces touch-row spacing and empty-tab branding on mobile devices only.
+    type: class-toggle
+    default: false
+
+  - id: s-cn-motion
+    title: Cybernetic Motion System
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: cn-motion-off
+    title: Disable animations
+    description: Disables the Cybernetic motion layer. Native Obsidian animations are not modified.
+    type: class-toggle
+    default: false
+
+  - id: cn-motion-boot-off
+    title: Disable boot sequence
+    type: class-toggle
+    default: false
+
+  - id: cn-motion-buttons-off
+    title: Disable button and tree interactions
+    type: class-toggle
+    default: false
+
+  - id: cn-motion-panels-off
+    title: Disable panel and menu entrances
+    type: class-toggle
+    default: false
+
+  - id: cn-motion-speed
+    title: Animation speed
+    type: class-select
+    default: cn-motion-normal
+    options:
+      - label: Fast
+        value: cn-motion-fast
+      - label: Normal
+        value: cn-motion-normal
+      - label: Slow
+        value: cn-motion-slow
+
+  - id: cn-motion-text-off
+    title: Disable text glitch
+    description: Disables the occasional pulse on document interface labels and titles.
+    type: class-toggle
+    default: false
+
+  - id: cn-glitch-intensity
+    title: Glitch intensity
+    type: class-select
+    default: cn-glitch-normal-intensity
+    options:
+      - label: Subtle
+        value: cn-glitch-subtle
+      - label: Normal
+        value: cn-glitch-normal-intensity
+      - label: Strong
+        value: cn-glitch-strong
+
+  - id: cn-glitch-frequency
+    title: Glitch frequency
+    description: Independent of the general animation speed. Each burst lasts about 240 ms.
+    type: class-select
+    default: cn-glitch-normal-frequency
+    options:
+      - label: Rare (32 seconds)
+        value: cn-glitch-rare
+      - label: Normal (16 seconds)
+        value: cn-glitch-normal-frequency
+      - label: Frequent (8 seconds)
+        value: cn-glitch-often
+
+*/
+
+/* #endregion */
+
+
