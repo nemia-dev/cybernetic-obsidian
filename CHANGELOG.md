@@ -1,5 +1,9 @@
 # Cybernetic changelog
 
+## Mobile File Explorer Fix — 2026-12-20
+
+The mobile drawer fade now runs on the active drawer tab wrapper instead of the view container. Animating the view container prevented Obsidian 1.12's virtualized mobile file explorer from rendering its rows. Obsidian 1.15, dark and light protocols, mobile motion opt-outs and desktop behavior are unchanged.
+
 ## 1.0.0 — 2026-12-08
 
 - First stable release; visual baseline: 0.10.8.
