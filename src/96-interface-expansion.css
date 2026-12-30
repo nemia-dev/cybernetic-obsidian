@@ -88,6 +88,9 @@ body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classi
   --nav-indentation-guide-width: 1px;
   --nav-indentation-guide-color: color-mix(in srgb, var(--folder-color,var(--cn-ui-accent)) 44%, transparent) !important;
 }
+body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .nav-files-container .nav-folder:not(.mod-root) > .nav-folder-children > .nav-file > .nav-file-title {
+  padding-inline-start: 0 !important;
+}
 
 body.theme-dark:not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .nav-files-container .nav-folder:not(.mod-root) > .nav-folder-children:has(.nav-file-title.is-active) {
   --nav-indentation-guide-color: color-mix(in srgb, var(--folder-color,var(--cn-ui-accent)) 75%, transparent) !important;

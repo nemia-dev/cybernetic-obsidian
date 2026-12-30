@@ -5540,6 +5540,9 @@ body:is(.cn-protocol-dark,.theme-dark:where(:not(.cn-protocol-light,:is(.cn-sche
   margin-inline-start: 7px;
   padding-inline-start: 3px;
 }
+body:is(.cn-protocol-dark,.theme-dark:where(:not(.cn-protocol-light,:is(.cn-scheme-light-titanium,.cn-scheme-light-silver,.cn-scheme-light-arctic,.cn-scheme-light-custom):where(:not(.cn-protocol-follow,.cn-protocol-dark,.cn-protocol-light))))):is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-children > .nav-file > .nav-file-title {
+  padding-inline-start: 0 !important;
+}
 body:is(.cn-protocol-dark,.theme-dark:where(:not(.cn-protocol-light,:is(.cn-scheme-light-titanium,.cn-scheme-light-silver,.cn-scheme-light-arctic,.cn-scheme-light-custom):where(:not(.cn-protocol-follow,.cn-protocol-dark,.cn-protocol-light))))):is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-file-title:not(.is-active,:hover,.is-selected) { color: var(--cn-ui-text) !important; }
 
 /* Repaint only the native folder disclosure SVG; keep its element and hit target.
@@ -5950,6 +5953,9 @@ body:is(.cn-protocol-dark,.theme-dark:where(:not(.cn-protocol-light,:is(.cn-sche
   padding-inline-start: var(--nav-item-children-padding-start);
   --nav-indentation-guide-width: 1px;
   --nav-indentation-guide-color: color-mix(in srgb, var(--folder-color,var(--cn-ui-accent)) 44%, transparent) !important;
+}
+body:is(.cn-protocol-dark,.theme-dark:where(:not(.cn-protocol-light,:is(.cn-scheme-light-titanium,.cn-scheme-light-silver,.cn-scheme-light-arctic,.cn-scheme-light-custom):where(:not(.cn-protocol-follow,.cn-protocol-dark,.cn-protocol-light))))):not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .nav-files-container .nav-folder:not(.mod-root) > .nav-folder-children > .nav-file > .nav-file-title {
+  padding-inline-start: 0 !important;
 }
 
 body:is(.cn-protocol-dark,.theme-dark:where(:not(.cn-protocol-light,:is(.cn-scheme-light-titanium,.cn-scheme-light-silver,.cn-scheme-light-arctic,.cn-scheme-light-custom):where(:not(.cn-protocol-follow,.cn-protocol-dark,.cn-protocol-light))))):not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .nav-files-container .nav-folder:not(.mod-root) > .nav-folder-children:has(.nav-file-title.is-active) {
@@ -8900,6 +8906,9 @@ body:is(.cn-protocol-light:where(:not(.cn-protocol-dark)),.theme-light:where(:no
   margin-inline-start: 7px;
   padding-inline-start: 3px;
 }
+body:is(.cn-protocol-light:where(:not(.cn-protocol-dark)),.theme-light:where(:not(.cn-protocol-dark)),:is(.cn-scheme-light-titanium,.cn-scheme-light-silver,.cn-scheme-light-arctic,.cn-scheme-light-custom):where(:not(.cn-protocol-follow,.cn-protocol-dark,.cn-protocol-light))):is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-children > .nav-file > .nav-file-title {
+  padding-inline-start: 0 !important;
+}
 body:is(.cn-protocol-light:where(:not(.cn-protocol-dark)),.theme-light:where(:not(.cn-protocol-dark)),:is(.cn-scheme-light-titanium,.cn-scheme-light-silver,.cn-scheme-light-arctic,.cn-scheme-light-custom):where(:not(.cn-protocol-follow,.cn-protocol-dark,.cn-protocol-light))):is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-file-title:not(.is-active,:hover,.is-selected) { color: var(--cn-ui-text) !important; }
 body:is(.cn-protocol-light:where(:not(.cn-protocol-dark)),.theme-light:where(:not(.cn-protocol-dark)),:is(.cn-scheme-light-titanium,.cn-scheme-light-silver,.cn-scheme-light-arctic,.cn-scheme-light-custom):where(:not(.cn-protocol-follow,.cn-protocol-dark,.cn-protocol-light))):is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] {
   --cn-marker-sector-outline: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%221%202%2016%2012%22%3E%3Cpath%20d%3D%22M6%204%20H16%20L12%2012%20H2Z%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22miter%22%2F%3E%3C%2Fsvg%3E");
@@ -9258,6 +9267,9 @@ body:is(.cn-protocol-light:where(:not(.cn-protocol-dark)),.theme-light:where(:no
   padding-inline-start: var(--nav-item-children-padding-start);
   --nav-indentation-guide-width: 1px;
   --nav-indentation-guide-color: color-mix(in srgb, var(--folder-color,var(--cn-ui-accent)) 44%, transparent) !important;
+}
+body:is(.cn-protocol-light:where(:not(.cn-protocol-dark)),.theme-light:where(:not(.cn-protocol-dark)),:is(.cn-scheme-light-titanium,.cn-scheme-light-silver,.cn-scheme-light-arctic,.cn-scheme-light-custom):where(:not(.cn-protocol-follow,.cn-protocol-dark,.cn-protocol-light))):not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .nav-files-container .nav-folder:not(.mod-root) > .nav-folder-children > .nav-file > .nav-file-title {
+  padding-inline-start: 0 !important;
 }
 body:is(.cn-protocol-light:where(:not(.cn-protocol-dark)),.theme-light:where(:not(.cn-protocol-dark)),:is(.cn-scheme-light-titanium,.cn-scheme-light-silver,.cn-scheme-light-arctic,.cn-scheme-light-custom):where(:not(.cn-protocol-follow,.cn-protocol-dark,.cn-protocol-light))):not(.is-mobile,.is-phone,.is-tablet,.cybernetic-interface-classic,.cn-interface-minimal) .nav-files-container .nav-folder:not(.mod-root) > .nav-folder-children:has(.nav-file-title.is-active) {
   --nav-indentation-guide-color: color-mix(in srgb, var(--folder-color,var(--cn-ui-accent)) 75%, transparent) !important;

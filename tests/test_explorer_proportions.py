@@ -6,7 +6,7 @@ from PIL import Image
 from test_hierarchy import HTML, prop, pixels
 ROOT=Path(__file__).resolve().parents[1]
 # Approximate native tree indent tokens and a constrained footer.
-FIXTURE=HTML.replace('</style>', '''.nav-folder-children{margin-inline-start:var(--nav-item-children-margin-start,12px);padding-inline-start:var(--nav-item-children-padding-start,8px)}.workspace-sidedock-vault-profile{display:flex;align-items:center;height:40px;box-sizing:border-box;padding-bottom:4px}</style>''').replace('>Nume</div>', '><span id="vault-label" style="line-height:28px;flex-shrink:0">Nume</span></div>')
+FIXTURE=HTML.replace('</style>', '''.nav-folder-children{margin-inline-start:var(--nav-item-children-margin-start,12px);padding-inline-start:var(--nav-item-children-padding-start,8px)}.nav-file-title{padding-inline-start:8px}.workspace-sidedock-vault-profile{display:flex;align-items:center;height:40px;box-sizing:border-box;padding-bottom:4px}</style>''').replace('>Nume</div>', '><span id="vault-label" style="line-height:28px;flex-shrink:0">Nume</span></div>')
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('baseline',type=Path);p.add_argument('--chromium',default=None);a=p.parse_args()
@@ -29,6 +29,7 @@ def main():
                 assert bounds(after,svg)['x']-bounds(after,'#folder')['x']>=4
                 assert bounds(after,'#custom')['x']>=bounds(after,svg)['x']+bounds(after,svg)['width']-0.1
                 assert prop(after,children,'margin-inline-start')=='7px' and prop(after,children,'padding-inline-start')=='3px'
+                assert prop(after,'#file','padding-inline-start')=='0px'
                 assert bounds(after,'#file')['x']<bounds(before,'#file')['x']
                 assert prop(after,footer,'padding-top')=='24px' and prop(after,footer,'padding-bottom')=='10px'
                 assert bounds(after,footer)['height']>=62

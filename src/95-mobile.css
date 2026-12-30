@@ -325,6 +325,9 @@ body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybe
   margin-inline-start: 7px;
   padding-inline-start: 3px;
 }
+body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .nav-folder-children > .nav-file > .nav-file-title {
+  padding-inline-start: 0 !important;
+}
 body.theme-dark:is(.is-mobile,.is-phone,.is-tablet):not(.cn-mobile-classic,.cybernetic-interface-classic,.cn-interface-minimal) .workspace-leaf-content[data-type="file-explorer"] .nav-file-title:not(.is-active,:hover,.is-selected) { color: var(--cn-ui-text) !important; }
 
 /* Repaint only the native folder disclosure SVG; keep its element and hit target.
