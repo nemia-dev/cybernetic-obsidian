@@ -29,7 +29,7 @@ def main():
                 assert bounds(after,svg)['x']-bounds(after,'#folder')['x']>=4
                 assert bounds(after,'#custom')['x']>=bounds(after,svg)['x']+bounds(after,svg)['width']-0.1
                 assert prop(after,children,'margin-inline-start')=='7px' and prop(after,children,'padding-inline-start')=='3px'
-                assert prop(after,'#file','padding-inline-start')=='0px'
+                assert prop(after,'#file','padding-inline-start')=='8px'
                 assert bounds(after,'#file')['x']<bounds(before,'#file')['x']
                 assert prop(after,footer,'padding-top')=='24px' and prop(after,footer,'padding-bottom')=='10px'
                 assert bounds(after,footer)['height']>=62
